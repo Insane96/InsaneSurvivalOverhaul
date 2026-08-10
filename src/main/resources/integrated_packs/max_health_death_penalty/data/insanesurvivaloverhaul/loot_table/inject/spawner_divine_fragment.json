@@ -7,7 +7,7 @@
             "entries": [
                 {
                     "type": "minecraft:item",
-                    "name": "insanesurvivaloverhaul:heart_of_the_sea"
+                    "name": "minecraft:heart_of_the_sea"
                 }
             ]
         }
