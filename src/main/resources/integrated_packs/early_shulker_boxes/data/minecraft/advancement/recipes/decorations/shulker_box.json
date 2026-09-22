@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "insanelib:feature_enabled",
+      "feature": "Cloth"
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_cloth": {

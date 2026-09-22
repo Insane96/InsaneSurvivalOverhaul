@@ -1,4 +1,10 @@
 {
+	"neoforge:conditions": [
+		{
+			"type": "insanelib:feature_enabled",
+			"feature": "Cloth"
+		}
+	],
 	"display": {
 		"icon": {
 			"id": "minecraft:shulker_box"
