@@ -1,3 +1,6 @@
+# Upcoming
+* Fixed the "Getting an Upgrade" and "Small traces in stone" advancements unlocking on any inventory change instead of when getting a Hoe or an Iron Nugget
+
 # 5.16.9.0
 * Requires Rune Enchanting 1.6.0.0-beta or newer
 * Added Ledge Climbing in the Movement module: players can now step up to 1.1 blocks, but ledges higher than 0.6 blocks are climbed, like a ladder, instead of being stepped up instantly
