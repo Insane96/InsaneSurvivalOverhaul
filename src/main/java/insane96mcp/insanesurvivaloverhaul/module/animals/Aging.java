@@ -135,7 +135,7 @@ public class Aging extends Feature {
 		Age currAge = getAge(ageableMob);
 		//Applied before the stop aging checks so elders that stopped aging (or were saved with the old transient modifier) still get it
 		if (currAge == Age.ELDER)
-			MCUtils.applyModifier(ageableMob, Attributes.MOVEMENT_SPEED, OLD_AGE_MODIFIER, -0.35d, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, true);
+			MCUtils.applyModifier(ageableMob, Attributes.MOVEMENT_SPEED, OLD_AGE_MODIFIER, -0.25d, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, true);
 		if ((stopAgingWithPoisonousPotato && ModNBTData.get(ageableMob, STOP_AGING, Boolean.class))
 				|| (currAge == stopAt && !dieOfOldAge))
 			return;
