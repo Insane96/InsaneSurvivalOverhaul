@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
-@LoadFeature(module = ISOModules.ANIMALS, description = "Animals age, changing size. Elders are slower and, if enabled, die of old age. Configurable via livestock data. Adult and elder sheep drop more wool and, with the Livestock data pack enabled, adults and elders drop more goodies.")
+@LoadFeature(module = ISOModules.ANIMALS, description = "Animals age, changing size. Elders are slower and, if enabled, die of old age. Configurable via livestock data. Adult sheep drop double wool and elder sheep 30% more. With the Livestock data pack enabled, the same applies to the loot of adults and elders.")
 public class Aging extends Feature {
 	public static ResourceLocation OLD_AGE_MODIFIER;
 	public static ResourceLocation SCALE_MODIFIER_ID;
