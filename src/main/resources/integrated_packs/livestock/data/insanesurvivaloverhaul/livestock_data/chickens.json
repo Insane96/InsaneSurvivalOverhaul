@@ -13,7 +13,7 @@
         },
         {
             "id": "insanesurvivaloverhaul:age",
-            "modifier": 0.2,
+            "modifier": 0.25,
             "operation": "multiply",
             "age": "elder"
         },
