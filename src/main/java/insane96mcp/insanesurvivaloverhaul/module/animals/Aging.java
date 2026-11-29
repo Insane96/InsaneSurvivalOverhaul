@@ -57,7 +57,7 @@ public class Aging extends Feature {
 	public static Age stopAt = Age.ELDER;
 
 	@Config(description = "If fed a poisonous potato, animals will stop aging.")
-	public static Boolean stopAgingWithPoisonousPotato = true;
+	public static Boolean stopAgingWithPoisonousPotato = false;
 
 	@Override
 	public void init(Module module, boolean enabledByDefault, boolean canBeDisabled) {

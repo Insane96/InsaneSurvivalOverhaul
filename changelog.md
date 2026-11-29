@@ -24,6 +24,10 @@
 * EMI can now fill Fletching Table recipes from the inventory, and shows them among the craftables while the Fletching Table is open
 * Animals no longer die of old age: once they become elders they stay elders forever (can be re-enabled)
 * Fixed elder animals losing their slowness after reloading the world
+* Feeding a Poisonous Potato to an animal no longer stops its aging (can be re-enabled). Animals that already stopped aging start aging again
+* Taming an Ocelot no longer turns it into a Cat (can be re-enabled)
+* Livestock Data Pack
+  * Donkeys, Mules and Camels now age, with a lifespan as long as Horses and Llamas
 * Added the `Enchanted Items Restrictions` feature in the Items module: enchanted items, and items with runes, can no longer be used in crafting recipes (e.g. an enchanted bow to craft a Dispenser), smelted (e.g. an enchanted Golden Sword into nuggets) or used as fuel. Repairing is not affected
 * Requires Rune Enchanting 1.6.0.0-beta or newer
 
