@@ -2,6 +2,9 @@
     "values": [
         "minecraft:wolf",
         "minecraft:horse",
+        "minecraft:donkey",
+        "minecraft:mule",
+        "minecraft:camel",
         "minecraft:llama",
         "minecraft:trader_llama",
         "minecraft:parrot",
