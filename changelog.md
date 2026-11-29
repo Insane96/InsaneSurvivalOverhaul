@@ -24,6 +24,7 @@
 * EMI can now fill Fletching Table recipes from the inventory, and shows them among the craftables while the Fletching Table is open
 * Animals no longer die of old age: once they become elders they stay elders forever (can be re-enabled)
 * Fixed elder animals losing their slowness after reloading the world
+* Elder animals are now less slow: -25% movement speed instead of -35%
 * Feeding a Poisonous Potato to an animal no longer stops its aging (can be re-enabled). Animals that already stopped aging start aging again
 * Taming an Ocelot no longer turns it into a Cat (can be re-enabled)
 * Livestock Data Pack
