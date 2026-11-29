@@ -2,7 +2,7 @@
 	"parent": "minecraft:story/mine_stone",
 	"criteria": {
 		"hoe": {
-			"neoforge:conditions": {
+			"conditions": {
 				"items": [
 					{
 						"tag": "minecraft:hoes"
