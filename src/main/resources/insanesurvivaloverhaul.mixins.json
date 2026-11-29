@@ -129,6 +129,8 @@
         "module.movement.elytranerf.LivingEntityMixin_ElytraNerf",
         "module.movement.minecarts.AbstractMinecartMixin_Minecarts",
         "module.sleep.tiredness.LivingEntityMixin_Tiredness",
+        "module.sleep.tiredness.PhantomAttackPlayerTargetGoalMixin_Tiredness",
+        "module.sleep.tiredness.PhantomSpawnerMixin_Tiredness",
         "module.sleep.tiredness.ServerLevelMixin_Tiredness",
         "module.world.BaseSpawnerMixin_Spawners",
         "module.world.coalfire.CampfireBlockEntityMixin_CoalFire",
