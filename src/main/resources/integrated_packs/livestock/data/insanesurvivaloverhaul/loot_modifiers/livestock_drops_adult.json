@@ -2,19 +2,9 @@
     "type": "insanelib:drop_multiplier",
     "conditions": [
         {
-            "condition": "minecraft:any_of",
-            "terms": [
-                {
-                    "condition": "insanesurvivaloverhaul:livestock_age",
-                    "entity": "this",
-                    "age": "adult"
-                },
-                {
-                    "condition": "insanesurvivaloverhaul:livestock_age",
-                    "entity": "this",
-                    "age": "elder"
-                }
-            ]
+            "condition": "insanesurvivaloverhaul:livestock_age",
+            "entity": "this",
+            "age": "adult"
         }
     ],
     "multiplier": 2

@@ -27,9 +27,11 @@
 * Elder animals are now less slow: -25% movement speed instead of -35%
 * Feeding a Poisonous Potato to an animal no longer stops its aging (can be re-enabled). Animals that already stopped aging start aging again
 * Taming an Ocelot no longer turns it into a Cat (can be re-enabled)
+* Elder Sheep now drop 30% more wool when sheared, instead of double
 * Livestock Data Pack
   * Donkeys, Mules and Camels now age, with a lifespan as long as Horses and Llamas
   * Elder animals are now more likely to fail breeding (+25%, previously +20%) and Elder Chickens take longer to lay eggs (+25% time, previously +20%)
+  * Elder animals now drop 30% more loot, instead of double
 * Added the `Enchanted Items Restrictions` feature in the Items module: enchanted items, and items with runes, can no longer be used in crafting recipes (e.g. an enchanted bow to craft a Dispenser), smelted (e.g. an enchanted Golden Sword into nuggets) or used as fuel. Repairing is not affected
 * Requires Rune Enchanting 1.6.0.0-beta or newer
 

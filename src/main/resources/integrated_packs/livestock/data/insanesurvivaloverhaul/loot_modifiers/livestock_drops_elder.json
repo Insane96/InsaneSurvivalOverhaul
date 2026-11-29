@@ -1,0 +1,11 @@
+{
+    "type": "insanelib:drop_multiplier",
+    "conditions": [
+        {
+            "condition": "insanesurvivaloverhaul:livestock_age",
+            "entity": "this",
+            "age": "elder"
+        }
+    ],
+    "multiplier": 1.3
+}
