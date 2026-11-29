@@ -1,12 +1,15 @@
-# Upcoming
-* Phantoms spawned by tiredness now only attack tired players, more likely the ones with higher levels of Tired
+# 5.16.9.0
+* Requires Rune Enchanting 1.6.0.0-beta or newer
 * Added Ledge Climbing in the Movement module: players can now step up to 1.1 blocks, but ledges higher than 0.6 blocks are climbed, like a ladder, instead of being stepped up instantly
-* Increased shortbow sockets
+* Added the `Enchanted Items Restrictions` feature in the Items module: enchanted items, and items with runes, can no longer be used in crafting recipes (e.g. an enchanted bow to craft a Dispenser), smelted (e.g. an enchanted Golden Sword into nuggets) or used as fuel. Repairing is not affected
+* Armor worn on the body by mobs (e.g. Horse Armor) now loses durability when they're hurt, like the player's armor. In vanilla only Wolf Armor did
+* Horse Armor is now unvanishable, like Wolf Armor: it no longer breaks, sits at 1 durability and stays on the horse, but no longer gives armor until repaired
+* Weighted Armor no longer slows down animals wearing Horse or Wolf Armor
+* The regenerating absorption of the ridden mount is now shown above its health
 * Armor Rework Data Pack
-  * Iron Armor durability increased (Chestplate 176 -> 208), and reduces sprint speed by 15% instead of 25% with the full set
-  * Iron Armor increased from 11 to 12 total armor (Chestplate 4 -> 4.5, Boots 1.5 -> 2)
-  * Chainmail Armor durability increased (Chestplate 96 -> 128)
   * Copper Armor increased from 9 to 10 total armor (Chestplate 3 -> 3.5, Leggings 2.5 -> 3)
+  * Chainmail Armor durability increased (Chestplate 96 -> 128)
+  * Iron Armor increased from 11 to 12 total armor (Chestplate 4 -> 4.5, Boots 1.5 -> 2) and durability increased (Chestplate 176 -> 208). The full set now reduces sprint speed by 15% instead of 25%
   * Netherite Armor increased from 18 to 20 total armor (+0.5 per piece)
   * Horse Armor now has the stats of a full player armor set of the same material, with a movement speed penalty instead of the sprint speed one
     * Leather: 5 armor, 4 regenerating absorption
@@ -15,25 +18,21 @@
     * Diamond: 16 armor, 0.2 knockback resistance, -6% movement speed
   * Horse Armor now has durability, the same as the Chestplate of the same material, and can be repaired with its material. It no longer stacks
   * Enduring and Curse of Fragility can now be applied to Horse Armor (Rune Enchanting integration)
-* Armor worn on the body by mobs (e.g. Horse Armor) now loses durability when they're hurt, like the player's armor. In vanilla only Wolf Armor did
-* Horse Armor is now unvanishable, like Wolf Armor: it no longer breaks, sits at 1 durability and stays on the horse, but no longer gives armor until repaired
-* Weighted Armor no longer slows down animals wearing Horse or Wolf Armor
-* The regenerating absorption of the ridden mount is now shown above its health
-* Honeycombs from sheared Beehives and Bee Nests now drop out of the front face instead of the clicked one, both when sheared by players and by dispensers. If the front face is obstructed, they drop out of the first free face
-* Reversible Stonecutting can now include non-full blocks (disabled by default)
-* EMI can now fill Fletching Table recipes from the inventory, and shows them among the craftables while the Fletching Table is open
 * Animals no longer die of old age: once they become elders they stay elders forever (can be re-enabled)
-* Fixed elder animals losing their slowness after reloading the world
 * Elder animals are now less slow: -25% movement speed instead of -35%
+* Elder Sheep now drop 30% more wool when sheared, instead of double
 * Feeding a Poisonous Potato to an animal no longer stops its aging (can be re-enabled). Animals that already stopped aging start aging again
 * Taming an Ocelot no longer turns it into a Cat (can be re-enabled)
-* Elder Sheep now drop 30% more wool when sheared, instead of double
 * Livestock Data Pack
   * Donkeys, Mules and Camels now age, with a lifespan as long as Horses and Llamas
   * Elder animals are now more likely to fail breeding (+25%, previously +20%) and Elder Chickens take longer to lay eggs (+25% time, previously +20%)
   * Elder animals now drop 30% more loot, instead of double
-* Added the `Enchanted Items Restrictions` feature in the Items module: enchanted items, and items with runes, can no longer be used in crafting recipes (e.g. an enchanted bow to craft a Dispenser), smelted (e.g. an enchanted Golden Sword into nuggets) or used as fuel. Repairing is not affected
-* Requires Rune Enchanting 1.6.0.0-beta or newer
+* Phantoms spawned by tiredness now only attack tired players, more likely the ones with higher levels of Tired
+* The Shortbow now has 4 sockets instead of 3 (Rune Enchanting integration)
+* Reversible Stonecutting can now include non-full blocks (disabled by default)
+* Honeycombs from sheared Beehives and Bee Nests now drop out of the front face instead of the clicked one, both when sheared by players and by dispensers. If the front face is obstructed, they drop out of the first free face
+* EMI can now fill Fletching Table recipes from the inventory, and shows them among the craftables while the Fletching Table is open
+* Fixed elder animals losing their slowness after reloading the world
 
 # 5.16.8.0
 * Parrots now follow the Animals module rules, like other pets: they die of old age, and with mods that make them breedable (e.g. Vibrant Parrots) they can't be bred manually, but fall in love on their own, more often when fed
