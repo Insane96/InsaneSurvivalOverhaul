@@ -1,4 +1,5 @@
 # Upcoming
+* Phantoms spawned by tiredness now only attack tired players, more likely the ones with higher levels of Tired
 * Added Ledge Climbing in the Movement module: players can now step up to 1.1 blocks, but ledges higher than 0.6 blocks are climbed, like a ladder, instead of being stepped up instantly
 * Increased shortbow sockets
 * Armor Rework Data Pack

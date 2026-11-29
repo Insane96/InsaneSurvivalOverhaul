@@ -43,6 +43,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -68,8 +69,7 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
@@ -87,6 +87,14 @@ public class Tiredness extends JsonFeature {
 			ISORegistries.ATTACHMENT_TYPES.register("tiredness", () -> AttachmentType.builder(() -> 0f)
 					.serialize(Codec.FLOAT, tiredness -> tiredness > 0f)
 					.sync((holder, player) -> holder == player, ByteBufCodecs.FLOAT)
+					.build());
+
+	/**
+	 * Marks the phantoms spawned by tiredness
+	 */
+	public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> TIREDNESS_PHANTOM =
+			ISORegistries.ATTACHMENT_TYPES.register("tiredness_phantom", () -> AttachmentType.builder(() -> false)
+					.serialize(Codec.BOOL, tirednessPhantom -> tirednessPhantom)
 					.build());
 
 	public static final DeferredHolder<MobEffect, MobEffect> TIRED = ISORegistries.MOB_EFFECTS.register("tired", () -> new TirednessEffect(MobEffectCategory.HARMFUL, 0x818894)
@@ -143,6 +151,8 @@ public class Tiredness extends JsonFeature {
 	public static Double fakeSound$wanderRadius = 16d;
 	@Config(description = "Phantoms will no longer spawn based on insomnia, but instead based off tiredness. Will spawn with Tired II+.")
 	public static Boolean tiredTiedPhantoms = true;
+	@Config(description = "Phantoms spawned by tiredness will only target tired players, more likely the ones with higher levels of Tired. Requires 'Tired Tied Phantoms'.")
+	public static Boolean tiredPhantomsTargetTired = true;
     @Config
     public static Boolean allowSleepingEvenWhenNotTired = false;
 	@Config(min = 0, description = "Time skipped in ticks on sleep with Tired I. Vanilla day lasts 24000 ticks.")
@@ -545,6 +555,41 @@ public class Tiredness extends JsonFeature {
 			event.setPhantomsToSpawn(phantomsToSpawn);
 		}
 		event.setResult(PlayerSpawnPhantomsEvent.Result.ALLOW);
+	}
+
+	/**
+	 * Marks the phantom as spawned by tiredness
+	 */
+	public static void markTirednessPhantom(Entity phantom) {
+		if (phantom == null
+				|| !Feature.isEnabled(Tiredness.class)
+				|| !tiredTiedPhantoms)
+			return;
+		phantom.setData(TIREDNESS_PHANTOM, true);
+	}
+
+	/**
+	 * Whether the phantom was spawned by tiredness and must target only tired players
+	 */
+	public static boolean shouldTargetOnlyTired(Phantom phantom) {
+		return Feature.isEnabled(Tiredness.class)
+				&& tiredTiedPhantoms
+				&& tiredPhantomsTargetTired
+				&& phantom.getData(TIREDNESS_PHANTOM);
+	}
+
+	/**
+	 * Removes the non-tired players and randomly orders the others, weighted by their Tired level, so higher levels are more likely to be first
+	 */
+	public static void sortPhantomTargets(List<Player> players, RandomSource random) {
+		players.removeIf(player -> !player.hasEffect(TIRED));
+		//Weighted random order (Efraimidis-Spirakis): the higher the key, the earlier the player
+		Map<Player, Double> keys = new HashMap<>();
+		for (Player player : players) {
+			//noinspection DataFlowIssue
+			keys.put(player, Math.pow(random.nextDouble(), 1d / (player.getEffect(TIRED).getAmplifier() + 1)));
+		}
+		players.sort(Comparator.<Player>comparingDouble(keys::get).reversed());
 	}
 
 	@SubscribeEvent
