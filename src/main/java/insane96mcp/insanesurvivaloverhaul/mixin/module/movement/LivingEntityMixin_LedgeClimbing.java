@@ -34,7 +34,7 @@ public abstract class LivingEntityMixin_LedgeClimbing extends Entity {
     /**
      * While pushing against a ledge that was too high to step up instantly, moves the entity upwards like on a ladder,
      * until its feet reach the top of the ledge.
-     * When the next tick of climbing would go past the top, the movement is set to land exactly on the top instead,
+     * When the next tick of climbing (or of a jump) would go past the top, the movement is set to land exactly on the top instead,
      * and the upward speed left is then removed, so the entity ends on the ledge like when stepping up.
      */
     @ModifyReturnValue(method = "handleRelativeFrictionAndCalculateMovement", at = @At("RETURN"))
@@ -60,13 +60,16 @@ public abstract class LivingEntityMixin_LedgeClimbing extends Entity {
         //travel() subtracts gravity and applies air drag to the returned movement, giving the next tick's vertical movement
         double gravity = this.getGravity();
         double remaining = topY - this.getY();
-        if ((LedgeClimbing.climbSpeed - gravity) * insanesurvivaloverhaul$AIR_DRAG >= remaining) {
-            double snapY = remaining / insanesurvivaloverhaul$AIR_DRAG + gravity;
-            if (original.y >= snapY)
-                return original;
+        double climbY = Math.max(original.y, LedgeClimbing.climbSpeed);
+        if ((climbY - gravity) * insanesurvivaloverhaul$AIR_DRAG >= remaining) {
+            //aiStep() zeroes vertical movements below 0.003, so a tiny remaining is moved instantly
+            if (remaining < 0.003d) {
+                this.setPos(this.getX(), topY, this.getZ());
+                remaining = 0d;
+            }
             this.insanesurvivaloverhaul$snappingToLedge = true;
-            return new Vec3(original.x, snapY, original.z);
+            return new Vec3(original.x, remaining / insanesurvivaloverhaul$AIR_DRAG + gravity, original.z);
         }
-        return new Vec3(original.x, Math.max(original.y, LedgeClimbing.climbSpeed), original.z);
+        return new Vec3(original.x, climbY, original.z);
     }
 }
