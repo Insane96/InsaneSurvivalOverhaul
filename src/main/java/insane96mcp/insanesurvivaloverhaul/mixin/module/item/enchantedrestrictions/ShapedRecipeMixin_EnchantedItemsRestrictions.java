@@ -12,9 +12,11 @@ import org.spongepowered.asm.mixin.injection.At;
 public class ShapedRecipeMixin_EnchantedItemsRestrictions {
 	/**
 	 * Shaped recipes no longer match if any of the ingredients is enchanted (or has runes), so enchanted items can't be wasted in crafting.
+	 * Only applies to the vanilla {@link ShapedRecipe} class, not to its subclasses.
 	 */
 	@ModifyReturnValue(method = "matches(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/world/level/Level;)Z", at = @At("RETURN"))
 	private boolean insanesurvivaloverhaul$noEnchantedIngredients(boolean original, @Local(argsOnly = true) CraftingInput input) {
-		return original && !EnchantedItemsRestrictions.preventsCrafting(input);
+		// Only the vanilla class: subclasses (e.g. other mods' or ISO's recipes that don't consume tools) handle their own ingredients
+		return original && (((Object) this).getClass() != ShapedRecipe.class || !EnchantedItemsRestrictions.preventsCrafting(input));
 	}
 }

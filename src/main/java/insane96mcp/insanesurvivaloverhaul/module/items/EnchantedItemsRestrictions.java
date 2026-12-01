@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 @LoadFeature(module = ISOModules.ITEMS, description = "Prevents enchanted items from being wasted as crafting ingredients, as fuel or by smelting. If Rune Enchanting is installed, items with runes count as enchanted.")
 public class EnchantedItemsRestrictions extends Feature {
 
-	@Config(description = "If true, enchanted items can't be used in crafting recipes (e.g. an enchanted bow to craft a dispenser). Special recipes, such as repairing, are not affected.")
+	@Config(description = "If true, enchanted items can't be used in crafting recipes (e.g. an enchanted bow to craft a dispenser). Only vanilla shaped and shapeless recipes are affected: special recipes (e.g. repairing) and recipes with custom types (e.g. crafting saplings with shears) are not.")
 	public static Boolean noCrafting = true;
 	@Config(description = "If true, enchanted items can't be used as furnace fuel.")
 	public static Boolean noFuel = true;
