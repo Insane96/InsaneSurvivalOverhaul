@@ -130,7 +130,7 @@ public class Tiredness extends JsonFeature {
 			KEEP keeps the current tiredness
 			SET_AT_EFFECT keeps the current tiredness but if higher than 'Tiredness to effect' it's set to that
 			REMOVE_ONE_LEVEL keeps the current tiredness but if higher than 'Tiredness to effect' removes one level of Tired to a minimum of I""")
-	public static OnDeath onDeathBehaviour = OnDeath.SET_AT_EFFECT;
+	public static OnDeath onDeathBehaviour = OnDeath.KEEP;
 	@Config(description = "List of mobs (and optional dimension where they should play) that will have their ambience sound played when the player is tired")
 	public static List<String> fakeSound$mobs = List.of("minecraft:skeleton,minecraft:overworld", "minecraft:zombie,minecraft:overworld", "minecraft:spider,minecraft:overworld", "minecraft:ghast,minecraft:the_nether", "minecraft:zombified_piglin,minecraft:the_nether");
 	public record FakeSoundMob(ObjTag<EntityType<?>> entity, @javax.annotation.Nullable ResourceLocation dimension) {
