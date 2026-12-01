@@ -6,6 +6,7 @@
   * Copper Armor sockets no longer require the Armor Rework Data Pack
 * The durability lost on death no longer breaks items, they're left at 1 durability instead (broken, if unvanishable)
 * Tiredness is now fully kept on death, instead of being lowered to Tired I
+* Enchanted Shears can now be used to craft Saplings from Leaves
 * Fixed unvanishable items being destroyed when dying while using them (e.g. to Rune Enchanting's Curse of Blood Pact while shooting) if the durability lost on death broke them
 
 # 5.16.10.0
