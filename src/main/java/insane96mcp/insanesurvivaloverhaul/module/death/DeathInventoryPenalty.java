@@ -37,7 +37,7 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 @LoadFeature(module = ISOModules.DEATH,
-		description = "Makes you lose a percentage of items and durability and xp on death. By default death_keep_equipment is enabled with a 15% death_durability_penalty, the other game rules are set to 0. Controlled via game rules.\nItems percentage lost can be configured with the insanesurvivaloverhaul:death_lose_items_percentage, insanesurvivaloverhaul:death_durability_penalty and insanesurvivaloverhaul:death_destroy_items game rules.\n insanesurvivaloverhaul:death_experience_lost for the percentage of experience dropped and insanesurvivaloverhaul:death_destroy_experience if the experience should be dropped or destroyed.\ninsanesurvivaloverhaul:death_keep_equipment makes worn armor, the offhand and the hotbar items with durability stay in the inventory (with the death_durability_penalty applied), while everything else drops normally (e.g. into a grave mod). When enabled, the other item and experience game rules are ignored.\nThe feature does nothing if the vanilla keep_inventory game rule is enabled.")
+		description = "Makes you lose a percentage of items and durability and xp on death. By default death_keep_equipment is enabled with a 15% death_durability_penalty, the other game rules are set to 0. Controlled via game rules.\nItems percentage lost can be configured with the insanesurvivaloverhaul:death_lose_items_percentage, insanesurvivaloverhaul:death_durability_penalty and insanesurvivaloverhaul:death_destroy_items game rules.\n insanesurvivaloverhaul:death_experience_lost for the percentage of experience dropped and insanesurvivaloverhaul:death_destroy_experience if the experience should be dropped or destroyed.\ninsanesurvivaloverhaul:death_keep_equipment makes worn armor, the offhand and the hotbar items with durability stay in the inventory (with the death_durability_penalty applied, which never breaks items but leaves them at 1 durability), while everything else drops normally (e.g. into a grave mod). When enabled, the other item and experience game rules are ignored.\nThe feature does nothing if the vanilla keep_inventory game rule is enabled.")
 public class DeathInventoryPenalty extends Feature {
 	public static final GameRules.Key<GameRules.IntegerValue> RULE_DEATHLOSEITEMSPERCENTAGE = GameRules.register("insanesurvivaloverhaul:death_lose_items_percentage", GameRules.Category.PLAYER, GameRulesIntegerValueAccessor.invokeCreate(0, 0, 100, (server, value) -> {}));
 	public static final GameRules.Key<GameRules.IntegerValue> RULE_DEATHDURABILITYPENALTY = GameRules.register("insanesurvivaloverhaul:death_durability_penalty", GameRules.Category.PLAYER, GameRulesIntegerValueAccessor.invokeCreate(15, 0, 100, (server, value) -> {}));
@@ -158,8 +158,8 @@ public class DeathInventoryPenalty extends Feature {
 					|| EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP))
 				continue;
 			inventory.removeItemNoUpdate(slot);
-			if (applyDurabilityPenalty(player, stack, lostDurabilityPercentage))
-				kept.add(new KeptStack(slot, stack));
+			applyDurabilityPenalty(player, stack, lostDurabilityPercentage);
+			kept.add(new KeptStack(slot, stack));
 		}
 		if (!kept.isEmpty())
 			player.setData(KEPT_ON_DEATH, new KeptOnDeath(kept, -1));
@@ -200,19 +200,22 @@ public class DeathInventoryPenalty extends Feature {
 	}
 
 	/**
-	 * Damages the stack by a percentage of its max durability.
-	 * Returns false if the item broke and must be destroyed.
+	 * Damages the stack by a percentage of its max durability. Items are never destroyed, they're left at 1 durability
+	 * (max damage - 1, the broken state of unvanishable items). At max damage vanilla would destroy them on the next {@link ItemStack#hurtAndBreak},
+	 * including the one running when the player dies while the item is being damaged (e.g. Rune Enchanting's Curse of Blood Pact).
+	 * The damage is never lowered, or items with damage over the max (e.g. after removing a rune increasing the durability) would be repaired.
 	 */
-	private static boolean applyDurabilityPenalty(ServerPlayer player, ItemStack stack, int lostDurabilityPercentage) {
+	private static void applyDurabilityPenalty(ServerPlayer player, ItemStack stack, int lostDurabilityPercentage) {
 		if (!stack.getItem().isDamageable(stack))
-			return true;
-		int newDamage = Math.min(stack.getDamageValue() + stack.getMaxDamage() * lostDurabilityPercentage / 100, stack.getMaxDamage());
+			return;
+		int oldDamage = stack.getDamageValue();
+		int newDamage = Math.min(oldDamage + stack.getMaxDamage() * lostDurabilityPercentage / 100, stack.getMaxDamage() - 1);
+		//Already at 1 durability (or less)
+		if (newDamage <= oldDamage)
+			return;
 		stack.setDamageValue(newDamage);
-		if (newDamage >= stack.getMaxDamage()) {
+		if (Feature.isEnabled(UnvanishableItems.class) && UnvanishableItems.isBroken(stack))
 			player.onEquippedItemBroken(stack.getItem(), player.getEquipmentSlotForItem(stack));
-			return Feature.isEnabled(UnvanishableItems.class) && UnvanishableItems.isUnvanishable(stack);
-		}
-		return true;
 	}
 
 	private static void tryDropItems(ServerPlayer player, List<ItemStack> items, RandomSource random, int amount, int lostDurabilityPercentage, boolean destroyItems, @Nullable Consumer<ItemStack> itemDropHandler, Predicate<ItemStack> itemFilter) {
@@ -221,10 +224,7 @@ public class DeathInventoryPenalty extends Feature {
             if (stack.isEmpty() || !itemFilter.test(stack))
                 continue;
 
-            if (!applyDurabilityPenalty(player, stack, lostDurabilityPercentage)) {
-                items.set(i, ItemStack.EMPTY);
-                continue;
-            }
+            applyDurabilityPenalty(player, stack, lostDurabilityPercentage);
 			if (amount >= 100) {
 				items.set(i, ItemStack.EMPTY);
 				dropOrDestroy(player, stack, destroyItems, itemDropHandler);
