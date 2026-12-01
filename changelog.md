@@ -1,4 +1,4 @@
-# Upcoming
+# 5.16.11.0
 * Daggers now count as equipment of their material, like Swords
   * Golden Daggers now have 5 sockets and can have 2 curses, like other Golden equipment (Rune Enchanting integration)
   * Netherite Daggers are now immune to fire, lava and explosions as items, like other Netherite equipment
