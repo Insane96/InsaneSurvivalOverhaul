@@ -1,4 +1,4 @@
-# Upcoming
+# 5.16.10.0
 * Tools and Weapons Rework Data Pack
   * Increased knockback dealt with Hoes (65% -> 70%) and Daggers (50% -> 65%)
 * Armor Rework Data Pack
