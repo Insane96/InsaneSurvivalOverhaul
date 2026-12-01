@@ -1,7 +1,7 @@
 {
     "item": "insanesurvivaloverhaul:copper_boots",
     "components": {
-        "minecraft:max_damage": 65,
+        "minecraft:max_damage": 78,
         "minecraft:attribute_modifiers": {
             "modifiers": [
                 {
