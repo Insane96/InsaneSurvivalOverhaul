@@ -9,11 +9,13 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.Tool;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.client.event.AddAttributeTooltipsEvent;
+import net.neoforged.neoforge.common.util.AttributeUtil;
 
 @ConfigType(ModConfig.Type.CLIENT)
 @LoadFeature(module = ISOModules.MINING, canBeDisabled = false)
@@ -21,11 +23,16 @@ public class MiningMiscClient extends Feature {
 	@Config(description = "Tools with a mining speed set via the minecraft:tool component show it as a tooltip.")
 	public static Boolean miningSpeedTooltip = true;
 
+	/**
+	 * Adds the mining speed line right after the attribute lines, so it stays grouped with them instead of ending up
+	 * after other mods' lines (e.g. runes) appended to the tooltip.
+	 */
 	@SubscribeEvent
-	public void onTooltip(ItemTooltipEvent event) {
+	public void onAttributeTooltips(AddAttributeTooltipsEvent event) {
 		if (!isEnabled(MiningMisc.class) || !miningSpeedTooltip)
 			return;
-		Tool toolComponent = event.getItemStack().get(DataComponents.TOOL);
+		ItemStack stack = event.getStack();
+		Tool toolComponent = stack.get(DataComponents.TOOL);
 		if (toolComponent == null)
 			return;
 		toolComponent.rules().stream()
@@ -33,20 +40,12 @@ public class MiningMiscClient extends Feature {
 				.mapToDouble(r -> r.speed().get())
 				.findFirst()
 				.ifPresent(speed -> {
-					var tips = event.getToolTip();
-					Component line = CommonComponents.space()
+					// Tools without shown main hand attributes (e.g. shears) need the "When in Main Hand:" header
+					if (!event.shouldShow() || AttributeUtil.getSortedModifiers(stack, EquipmentSlotGroup.MAINHAND).isEmpty())
+						event.addTooltipLines(Component.empty(), Component.translatable("item.modifiers." + EquipmentSlotGroup.MAINHAND.getSerializedName()).withStyle(ChatFormatting.GRAY));
+					event.addTooltipLines(CommonComponents.space()
 							.append(Component.translatable("insanesurvivaloverhaul.tool_mining_speed", speed))
-							.withStyle(ChatFormatting.DARK_GREEN);
-					int index = tips.size();
-					for (int i = 1; i < tips.size(); i++) {
-						if (tips.get(i).getContents() instanceof TranslatableContents tc
-								&& tc.getKey().startsWith("insanesurvivaloverhaul.")
-								&& tc.getKey().contains("durability")) {
-							index = i;
-							break;
-						}
-					}
-					tips.add(index, line);
+							.withStyle(ChatFormatting.DARK_GREEN));
 				});
 	}
 }
