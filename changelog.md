@@ -1,3 +1,10 @@
+# Upcoming
+* Daggers now count as equipment of their material, like Swords
+  * Golden Daggers now have 5 sockets and can have 2 curses, like other Golden equipment (Rune Enchanting integration)
+  * Netherite Daggers are now immune to fire, lava and explosions as items, like other Netherite equipment
+* Copper Tools and Weapons (Daggers included) now have 5 sockets instead of 4, like Copper Armor (Rune Enchanting integration)
+  * Copper Armor sockets no longer require the Armor Rework Data Pack
+
 # 5.16.10.0
 * Tools and Weapons Rework Data Pack
   * Increased knockback dealt with Hoes (65% -> 70%) and Daggers (50% -> 65%)

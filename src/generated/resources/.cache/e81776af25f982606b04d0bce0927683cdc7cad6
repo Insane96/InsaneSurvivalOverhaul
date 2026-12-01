@@ -1,9 +1,9 @@
-// 1.21.1	2026-11-17T18:17:03.2424311	Tags for minecraft:entity_type mod id insanesurvivaloverhaul
+// 1.21.1	2026-12-01T12:13:18.311347	Tags for minecraft:entity_type mod id insanesurvivaloverhaul
 7b340ec9bb077e697791c2df49c07cd5c24eb38b data/insanesurvivaloverhaul/tags/entity_type/cats.json
 9e0f43075038904877676e41bc79cbdef8b7c9f4 data/insanesurvivaloverhaul/tags/entity_type/killer_blacklist.json
 79da3f5f668c9f58f6d9e6da9acf27814ed8f44f data/insanesurvivaloverhaul/tags/entity_type/milkable.json
-f1eb465c10b7200ac943367340c90bd349afa085 data/insanesurvivaloverhaul/tags/entity_type/parrots.json
+b55ee06319875d188529b1afb907eb8abfd3988b data/insanesurvivaloverhaul/tags/entity_type/parrots.json
 a73cc7629b559c0bfdd929f04551ac0443aab6c5 data/insanesurvivaloverhaul/tags/entity_type/passive_regen.json
 98edbee9138a3349dd958a73bb6e4c177c20c47e data/insanesurvivaloverhaul/tags/entity_type/pets.json
-afca5642685d9891f545bf5e7123c85bfdf95f01 data/insanesurvivaloverhaul/tags/entity_type/prevent_breeding.json
+d0f2176d55852cfb92fc2fceae11b1710db6137f data/insanesurvivaloverhaul/tags/entity_type/prevent_breeding.json
 3ea79639851217a8aabdbf1b11581141c7643c85 data/insanesurvivaloverhaul/tags/entity_type/wolves.json

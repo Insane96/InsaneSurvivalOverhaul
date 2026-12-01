@@ -1,5 +1,12 @@
-// 1.21.1	2026-11-23T21:38:50.8826635	Tags for minecraft:item mod id insanesurvivaloverhaul
+// 1.21.1	2026-12-01T12:13:18.3038318	Tags for minecraft:item mod id insanesurvivaloverhaul
 eafef6758f2e2535828471f2be608627913b243e data/experiencetweaks/tags/item/repairable_with_amethyst.json
+7dbc2ae8033f0e4cd5cde3eaf6fe9605e0a19c52 data/insanelib/tags/item/equipment/weapons/copper.json
+9aa430bfa457fc4aeb5a996bd48ddf1ce04a8b98 data/insanelib/tags/item/equipment/weapons/diamond.json
+8873ace011038d7b7d3916c849ee7d5c5362fad4 data/insanelib/tags/item/equipment/weapons/golden.json
+cc134355e628b37d04523c012ecbfe686ed542fb data/insanelib/tags/item/equipment/weapons/iron.json
+1634bb2a998be002d916cbb7997fa9ea0bb2992b data/insanelib/tags/item/equipment/weapons/netherite.json
+fb233f5387b387e8f231cd2bcad26a538ade8a9b data/insanelib/tags/item/equipment/weapons/stone.json
+93f30edb9f18f76c3e8eb97d30cf9c74a623c226 data/insanelib/tags/item/equipment/weapons/wooden.json
 6c819db7033f1b53aba70574bfc5dd88d4076475 data/insanelib/tags/item/has_tooltip.json
 a36b18e9a3641bc6b08f99ba1b4bf0f3cc554d45 data/insanesurvivaloverhaul/tags/item/chicken_food_items.json
 ba9125aa546790a0582445879c658b228dbb763c data/insanesurvivaloverhaul/tags/item/combat/attack_sounds/axe.json
