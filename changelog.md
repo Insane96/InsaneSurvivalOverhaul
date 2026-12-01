@@ -1,6 +1,9 @@
 # Upcoming
 * Tools and Weapons Rework Data Pack
   * Increased knockback dealt with Hoes (65% -> 70%) and Daggers (50% -> 65%)
+* Armor Rework Data Pack
+  * Copper Armor durability increased (Chestplate 80 -> 96)
+  * Copper Armor now has 5 sockets instead of 4 (Rune Enchanting integration)
 
 # 5.16.9.1
 * Fixed the "Getting an Upgrade" and "Small traces in stone" advancements unlocking on any inventory change instead of when getting a Hoe or an Iron Nugget

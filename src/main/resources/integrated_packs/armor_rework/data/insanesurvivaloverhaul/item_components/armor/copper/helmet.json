@@ -1,7 +1,7 @@
 {
     "item": "insanesurvivaloverhaul:copper_helmet",
     "components": {
-        "minecraft:max_damage": 55,
+        "minecraft:max_damage": 66,
         "minecraft:attribute_modifiers": {
             "modifiers": [
                 {

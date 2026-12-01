@@ -1,0 +1,8 @@
+{
+    "item": "insanesurvivaloverhaul:copper_boots",
+    "priority": 1,
+    "components": {
+        "runeenchanting:sockets": 5,
+        "runeenchanting:curse_sockets": 1
+    }
+}
