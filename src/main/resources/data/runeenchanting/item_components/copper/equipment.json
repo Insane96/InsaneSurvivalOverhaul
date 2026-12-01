@@ -1,5 +1,5 @@
 {
-    "item": "insanesurvivaloverhaul:copper_helmet",
+    "item": "#insanelib:equipment/copper",
     "priority": 1,
     "components": {
         "runeenchanting:sockets": 5,

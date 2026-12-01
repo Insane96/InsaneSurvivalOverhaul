@@ -1,6 +1,7 @@
 package insane96mcp.insanesurvivaloverhaul.data.generator;
 
 import insane96mcp.insanelib.module.base.items.ItemTooltips;
+import insane96mcp.insanelib.setup.ILTags;
 import insane96mcp.insanesurvivaloverhaul.InsaneSO;
 import insane96mcp.insanesurvivaloverhaul.module.combat.AttackSounds;
 import insane96mcp.insanesurvivaloverhaul.module.combat.bows.Bows;
@@ -68,6 +69,14 @@ public class ISOItemTagsProvider extends ItemTagsProvider {
                 .add(DaggerEquipment.WOODEN_DAGGER.get(), DaggerEquipment.STONE_DAGGER.get(), DaggerEquipment.IRON_DAGGER.get(), DaggerEquipment.GOLDEN_DAGGER.get(), DaggerEquipment.DIAMOND_DAGGER.get(), DaggerEquipment.NETHERITE_DAGGER.get(), DaggerEquipment.COPPER_DAGGER.get());
         tag(ItemTags.WEAPON_ENCHANTABLE).addTag(DAGGERS);
         tag(ItemTags.SHARP_WEAPON_ENCHANTABLE).addTag(DAGGERS);
+        //InsaneLib's material equipment tags (e.g. used by Rune Enchanting's per-material sockets)
+        tag(ILTags.Items.EQUIPMENT_WEAPONS_WOODEN).add(DaggerEquipment.WOODEN_DAGGER.get());
+        tag(ILTags.Items.EQUIPMENT_WEAPONS_STONE).add(DaggerEquipment.STONE_DAGGER.get());
+        tag(ILTags.Items.EQUIPMENT_WEAPONS_COPPER).add(DaggerEquipment.COPPER_DAGGER.get());
+        tag(ILTags.Items.EQUIPMENT_WEAPONS_IRON).add(DaggerEquipment.IRON_DAGGER.get());
+        tag(ILTags.Items.EQUIPMENT_WEAPONS_GOLDEN).add(DaggerEquipment.GOLDEN_DAGGER.get());
+        tag(ILTags.Items.EQUIPMENT_WEAPONS_DIAMOND).add(DaggerEquipment.DIAMOND_DAGGER.get());
+        tag(ILTags.Items.EQUIPMENT_WEAPONS_NETHERITE).add(DaggerEquipment.NETHERITE_DAGGER.get());
         //Daggers aren't in #minecraft:swords (that'd drag in unrelated sword-only behavior), so the enchantments
         //that key off enchantable/sword or enchantable/durability instead of enchantable/weapon need daggers
         //added explicitly: Looting/Knockback/Sweeping Edge (all supported_items: enchantable/sword), Fire Aspect

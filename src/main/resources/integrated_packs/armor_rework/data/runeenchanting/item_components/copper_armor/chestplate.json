@@ -1,8 +1,0 @@
-{
-    "item": "insanesurvivaloverhaul:copper_chestplate",
-    "priority": 1,
-    "components": {
-        "runeenchanting:sockets": 5,
-        "runeenchanting:curse_sockets": 1
-    }
-}
