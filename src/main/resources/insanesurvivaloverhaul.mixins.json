@@ -57,6 +57,8 @@
         "module.combat.sweepoverhaul.PlayerMixin_SweepOverhaul",
         "module.farming.ComposterBlockMixin_BoneMeal",
         "module.farming.FarmBlockMixin_Crops",
+        "module.farming.MangrovePropaguleBlockMixin_PlantsGrowth",
+        "module.farming.SaplingBlockMixin_PlantsGrowth",
         "module.hungerhealth.exhaustion.PlayerMixin_Exhaustion",
         "module.hungerhealth.exhaustion.ServerPlayerMixin_Exhaustion",
         "module.hungerhealth.fooddrinks.FoodDataMixin_FoodDrinks",
