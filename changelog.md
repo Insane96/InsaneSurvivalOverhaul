@@ -8,6 +8,8 @@
 * Tiredness is now fully kept on death, instead of being lowered to Tired I
 * Enchanted Shears can now be used to craft Saplings from Leaves
 * Reduced Stuck Arrows dropped (50% -> 25%)
+* Food Changes Data Pack
+  * Golden Carrots found in loot now have an 80% chance to be replaced by 4-5 Gold Nuggets each
 * Fixed Saplings and Mangrove Propagules growing at vanilla speed instead of slower
 * Fixed Cave Vines growing slower underground, instead of above sea level or when exposed to the sky
 * Fixed unvanishable items being destroyed when dying while using them (e.g. to Rune Enchanting's Curse of Blood Pact while shooting) if the durability lost on death broke them
