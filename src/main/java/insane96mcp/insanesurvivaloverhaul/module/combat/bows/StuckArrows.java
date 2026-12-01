@@ -28,7 +28,7 @@ public class StuckArrows extends Feature {
 	public static ResourceLocation STUCK_ARROWS;
 
 	@Config(min = 0d, max = 1d, description = "Chance, for each arrow stuck in the mob, to be dropped on death.")
-	public static Double dropAmount = 0.5d;
+	public static Double dropAmount = 0.25d;
 
 	@Override
 	public void init(Module module, boolean enabledByDefault, boolean canBeDisabled) {
