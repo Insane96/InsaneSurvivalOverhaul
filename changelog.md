@@ -4,6 +4,8 @@
   * Netherite Daggers are now immune to fire, lava and explosions as items, like other Netherite equipment
 * Copper Tools and Weapons (Daggers included) now have 5 sockets instead of 4, like Copper Armor (Rune Enchanting integration)
   * Copper Armor sockets no longer require the Armor Rework Data Pack
+* The durability lost on death no longer breaks items, they're left at 1 durability instead (broken, if unvanishable)
+* Fixed unvanishable items being destroyed when dying while using them (e.g. to Rune Enchanting's Curse of Blood Pact while shooting) if the durability lost on death broke them
 
 # 5.16.10.0
 * Tools and Weapons Rework Data Pack
