@@ -1,6 +1,4 @@
 # Upcoming
-* Reduced Ghostly duration
-* Ledge Climbing speed now scales with the player's speed: faster when sprinting, slower when sneaking or slowed down, but never slower than ladders
 * Added Client Fixes in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
   * Animated textures no longer animate while the game is paused
   * Enchantment and effect levels above X are shown as roman numerals instead of the raw translation key, and effects above level X show their level in the inventory
@@ -26,6 +24,11 @@
   * The on-fire overlay is lower and is hidden while immune to fire (e.g. Fire Resistance)
   * Night Vision no longer brightens the fog
   * Creepers take the foliage color of the biome they're in
+* Items about to despawn blink during their last 10 seconds, faster and faster as despawn approaches (from Fabrication/Forgery mod)
+* Note Blocks play as long as any of their sides is not covered by a full block, not only when the block above is air. The note comes out of the free side (from Fabrication/Forgery mod)
+* Sneaking and punching a Note Block in Creative now plays it instead of breaking it (from Fabrication/Forgery mod)
+* Reduced Ghostly duration
+* Ledge Climbing speed now scales with the player's speed: faster when sprinting, slower when sneaking or slowed down, but never slower than ladders
 
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords

@@ -387,6 +387,7 @@
     "emi.info.insanesurvivaloverhaul.break_on_fall": "May break when falling onto it.",
     "emi.info.insanesurvivaloverhaul.falling_blocks_damage": "Hurts the entities it falls on.",
     "emi.info.insanesurvivaloverhaul.totem_of_undying": "Also grants Resistance when it saves you.",
+    "emi.info.insanesurvivaloverhaul.note_block": "Plays as long as any of its sides is not covered by a full block, not only the top one.",
     "emi.info.insanesurvivaloverhaul.zombie_villager_cure": "Cures a Zombie Villager weakened by Weakness. Villagers can't breed: curing them is the only way to get new ones.",
     "emi.info.insanesurvivaloverhaul.shulker_box_from_pouches": "The contents of the Pouches used to craft it end up inside.",
     "emi.info.insanesurvivaloverhaul.zombie_villager_cure.convalescence": "Cured Villagers need time to recover before they trade or work again.",

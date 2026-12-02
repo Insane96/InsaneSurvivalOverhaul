@@ -10,6 +10,7 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.Clientboun
 import insane96mcp.insanesurvivaloverhaul.module.mining.blockdefinition.ClientboundBlockDefinitionPacket;
 import insane96mcp.insanesurvivaloverhaul.module.misc.beacon.ServerboundSetBeaconEffectPacket;
 import insane96mcp.insanesurvivaloverhaul.module.misc.tweaks.ClientboundDiscreteNameTagsPacket;
+import insane96mcp.insanesurvivaloverhaul.module.misc.tweaks.ClientboundItemDespawnPacket;
 import insane96mcp.insanesurvivaloverhaul.module.movement.backwardsslowdown.ServerboundBackwardsSlowdownPacket;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -23,6 +24,7 @@ public class NetworkHandler {
         registrar.playToClient(ClientboundInvulnerableTimePacket.TYPE, ClientboundInvulnerableTimePacket.STREAM_CODEC, ClientboundInvulnerableTimePacket::handle);
         registrar.playToClient(UnfairOneShotPacket.TYPE, UnfairOneShotPacket.STREAM_CODEC, UnfairOneShotPacket::handle);
         registrar.playToClient(ClientboundDiscreteNameTagsPacket.TYPE, ClientboundDiscreteNameTagsPacket.STREAM_CODEC, ClientboundDiscreteNameTagsPacket::handle);
+        registrar.playToClient(ClientboundItemDespawnPacket.TYPE, ClientboundItemDespawnPacket.STREAM_CODEC, ClientboundItemDespawnPacket::handle);
         registrar.playToClient(ClientboundSaturationPacket.TYPE, ClientboundSaturationPacket.STREAM_CODEC, ClientboundSaturationPacket::handle);
         registrar.playToClient(ClientboundExhaustionPacket.TYPE, ClientboundExhaustionPacket.STREAM_CODEC, ClientboundExhaustionPacket::handle);
         registrar.playToClient(ClientboundBlockDefinitionPacket.TYPE, ClientboundBlockDefinitionPacket.STREAM_CODEC, ClientboundBlockDefinitionPacket::handle);

@@ -14,37 +14,6 @@ Source: https://falsehoodmc.github.io/ (Fabrication for Fabric, Forgery for Forg
 
 ---
 
-## Common (24)
-
-| Feature | Category | Description | ISO |
-|---|---|---|---|
-| Adventure Tags In Survival | Fixes | `CanDestroy`/`CanPlaceOn` are honored in survival too. Client optional (smoother prediction). | |
-| CanHit | Utility | New `CanHit` item tag restricting which entities melee/bows/crossbows/tridents (and arrows/fireworks) can hit; client shows it in the tooltip. | |
-| Hide Armor | Utility | `/hidearmor` and `/showarmor`. Hiding from others works with vanilla clients, hiding from yourself needs the client. | |
-| Despawning Items Blink | Utility | Items about to despawn blink; despawn timer synced from the server. | |
-| Disable Bees | Utility | No bee nest generation, all bee sounds muted. | |
-| Disable Villagers | Utility | No villages and no zombie villagers. | Villager reintegration plan |
-| Alt Absorption Sound | Tweaks | Damage fully absorbed by Absorption plays a different sound. | `RegeneratingAbsorption` |
-| Less Restrictive Note Blocks | Tweaks | Note blocks play if any adjacent face is non-solid, not only with air above. | |
-| Play Note Blocks In Creative | Tweaks | Sneak-punch plays note blocks in Creative instead of breaking them. | |
-| Channeling Two | Minor Mechanics | Channeling II, works while raining too (not only thunderstorms). | `Thunderstorms` |
-| Crawling | Minor Mechanics | Keybind to enter the crawling stance explicitly. | |
-| Feather Falling V | Minor Mechanics | Feather Falling V, fully negates fall damage (optionally damaging boots). | |
-| Obsidian Tears | Mechanics | Bottle crying obsidian tears; drinking/dispensing them sets your spawn there, in any dimension, no recharge, but you respawn weakened. | `respawn` module |
-| Grindstone Disenchanting | Mechanics | A book in the grindstone's bottom slot receives the removed enchantments. | |
-| Colorful Redstone | Mechanics | Redstone dust on different wool colors doesn't connect. (Side not stated.) | |
-| Disable Prior Work Penalty | Balance | No anvil prior work penalty. | experiencetweaks anvil |
-| Infinity Crossbows | Balance | Infinity on crossbows (plain arrows only). | `Bows` |
-| Infinity Crossbows Modded | Balance | Same, also on modded crossbows. | `Bows` |
-| Tools in Bundles | Balance | Bundles can hold up to 8 non-stackable items if nothing else is inside. | `Pouch` |
-| Faster Obsidian | Balance | Obsidian and related blocks break 3× faster. | `BlockHardness` |
-| Dimensional Tools | Weird Tweaks | Mining Nether blocks deals 50× durability damage to non-gold/netherite tools and 1/50 to gold; nether-wood and blackstone tools get the bonus too. Configurable. | |
-| Disable Equip Sound | Weird Tweaks | Removes the hand item-change "equip" sound. | `Sound` |
-| Endermen Don't Squeal | Weird Tweaks | Angry endermen use normal ambient sounds. | |
-| No Experience | What's Old Is New Again | Removes XP entirely; anvils are free, enchanting only costs lapis. | |
-
----
-
 ## Server (161)
 
 ### Fixes
