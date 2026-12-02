@@ -76,6 +76,7 @@
   * Zombies no longer drop Iron Ingots
 * Crops Data Pack
   * Zombies no longer drop Iron Ingots in place of Carrots and Potatoes
+* Golden Carrots are no longer in the Food & Drinks creative tab if they're not edible (Food Changes Data Pack). They're still in the Ingredients tab
 * Arrows stuck in mobs and name tags are now dropped with the mob's other drops, so other mods can change or collect them (e.g. Rune Enchanting's Telekinesis)
 * Mobs that turn into another mob now keep the name tag and drop it on death, instead of losing it. Villagers turned into Zombie Villagers no longer drop it when they're killed
 * Fixed Iron Golems not dropping Iron Ingots when killed by a player with arrows, thrown tridents or other projectiles
