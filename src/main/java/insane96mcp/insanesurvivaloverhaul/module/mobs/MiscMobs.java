@@ -29,6 +29,9 @@ public class MiscMobs extends Feature {
     @Config(description = "If true, mobs will burn even if there's a block above them in daylight")
     public static Boolean burnInSkyLight = true;
 
+    @Config(description = "Silverfish play their step sound, unused in vanilla")
+    public static Boolean silverfishStepSound = true;
+
     @SubscribeEvent
     public void onLivingTick(EntityTickEvent.Pre event) {
         if (!this.isEnabled()
@@ -43,5 +46,9 @@ public class MiscMobs extends Feature {
 
     public static boolean isBurnInSkyLight() {
         return Feature.isEnabled(MiscMobs.class) && burnInSkyLight;
+    }
+
+    public static boolean doSilverfishPlayStepSound() {
+        return Feature.isEnabled(MiscMobs.class) && silverfishStepSound;
     }
 }

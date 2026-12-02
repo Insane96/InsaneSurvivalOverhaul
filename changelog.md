@@ -27,6 +27,9 @@
 * Items about to despawn blink during their last 10 seconds, faster and faster as despawn approaches (from Fabrication/Forgery mod)
 * Note Blocks play as long as any of their sides is not covered by a full block, not only when the block above is air. The note comes out of the free side (from Fabrication/Forgery mod)
 * Sneaking and punching a Note Block in Creative now plays it instead of breaking it (from Fabrication/Forgery mod)
+* Cacti no longer break when next to other blocks or lava (from Fabrication/Forgery mod)
+  * Farms that rely on cacti breaking when growing next to a block no longer work
+* Silverfish now play their step sound, unused in vanilla (from Fabrication/Forgery mod)
 * Reduced Ghostly duration
 * Ledge Climbing speed now scales with the player's speed: faster when sprinting, slower when sneaking or slowed down, but never slower than ladders
 * Big Ore Veins are now disabled by default
