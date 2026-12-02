@@ -1,0 +1,9 @@
+{
+    "type": "neoforge:remove_features",
+    "biomes": "#insanesurvivaloverhaul:has_bigger_redstone_veins",
+    "features": [
+        "minecraft:ore_redstone",
+        "minecraft:ore_redstone_lower"
+    ],
+    "steps": "underground_ores"
+}

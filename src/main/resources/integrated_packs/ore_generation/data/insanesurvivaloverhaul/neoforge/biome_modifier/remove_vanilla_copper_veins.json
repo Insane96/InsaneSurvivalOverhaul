@@ -1,0 +1,8 @@
+{
+    "type": "neoforge:remove_features",
+    "biomes": "#insanesurvivaloverhaul:has_bigger_copper_veins",
+    "features": [
+        "minecraft:ore_copper"
+    ],
+    "steps": "underground_ores"
+}

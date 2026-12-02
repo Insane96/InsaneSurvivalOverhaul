@@ -1,0 +1,10 @@
+{
+    "type": "neoforge:add_features",
+    "biomes": "#insanesurvivaloverhaul:has_bigger_iron_veins",
+    "features": [
+        "insanesurvivaloverhaul:ore_iron_upper_big",
+        "insanesurvivaloverhaul:ore_iron_middle_big",
+        "insanesurvivaloverhaul:ore_iron_small_big"
+    ],
+    "step": "underground_ores"
+}

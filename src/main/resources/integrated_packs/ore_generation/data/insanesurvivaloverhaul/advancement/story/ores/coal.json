@@ -1,0 +1,38 @@
+{
+    "display": {
+        "icon": {
+            "id": "minecraft:coal_ore"
+        },
+        "title": {
+            "translate": "advancements.insanesurvivaloverhaul.ores.coal.title"
+        },
+        "description": {
+            "translate": "advancements.insanesurvivaloverhaul.ores.coal.description"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "parent": "minecraft:story/mine_stone",
+    "criteria": {
+        "coal": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "minecraft:coal",
+                        "count": {
+                            "min": 64
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "coal"
+        ]
+    ]
+}

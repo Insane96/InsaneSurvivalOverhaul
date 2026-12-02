@@ -1,0 +1,8 @@
+{
+    "type": "neoforge:add_features",
+    "biomes": "#insanesurvivaloverhaul:has_bigger_copper_veins",
+    "features": [
+        "insanesurvivaloverhaul:ore_copper_big"
+    ],
+    "step": "underground_ores"
+}

@@ -1,0 +1,9 @@
+{
+    "type": "neoforge:remove_features",
+    "biomes": "#insanesurvivaloverhaul:has_bigger_coal_veins",
+    "features": [
+        "minecraft:ore_coal_upper",
+        "minecraft:ore_coal_lower"
+    ],
+    "steps": "underground_ores"
+}

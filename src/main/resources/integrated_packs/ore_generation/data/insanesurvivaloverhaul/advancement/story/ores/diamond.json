@@ -1,0 +1,38 @@
+{
+    "display": {
+        "icon": {
+            "id": "minecraft:deepslate_diamond_ore"
+        },
+        "title": {
+            "translate": "advancements.insanesurvivaloverhaul.ores.diamond.title"
+        },
+        "description": {
+            "translate": "advancements.insanesurvivaloverhaul.ores.diamond.description"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "parent": "minecraft:story/mine_diamond",
+    "criteria": {
+        "diamond": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "minecraft:diamond",
+                        "count": {
+                            "min": 64
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "diamond"
+        ]
+    ]
+}
