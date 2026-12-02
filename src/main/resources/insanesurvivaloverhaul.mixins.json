@@ -133,6 +133,7 @@
         "module.movement.elytranerf.FireworkRocketEntityMixin_ElytraNerf",
         "module.movement.elytranerf.FireworkRocketItemMixin_ElytraNerf",
         "module.movement.elytranerf.LivingEntityMixin_ElytraNerf",
+        "module.movement.minecarts.AbstractMinecartContainerMixin_Minecarts",
         "module.movement.minecarts.AbstractMinecartMixin_Minecarts",
         "module.sleep.tiredness.LivingEntityMixin_Tiredness",
         "module.sleep.tiredness.PhantomAttackPlayerTargetGoalMixin_Tiredness",

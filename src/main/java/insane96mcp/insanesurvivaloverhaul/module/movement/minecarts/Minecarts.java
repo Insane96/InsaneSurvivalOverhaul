@@ -8,8 +8,10 @@ import insane96mcp.insanesurvivaloverhaul.module.ISOModules;
 import insane96mcp.insanesurvivaloverhaul.setup.SimpleBlockWithItem;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.AbstractMinecartContainer;
+import net.minecraft.world.entity.vehicle.MinecartFurnace;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -33,8 +35,18 @@ public class Minecarts extends Feature {
 	public static final SimpleBlockWithItem GOLDEN_POWERED_RAIL = SimpleBlockWithItem.register("golden_powered_rail", () -> new ISOPoweredRail(BlockBehaviour.Properties.ofFullCopy(Blocks.POWERED_RAIL), 1f, 0.18f));
 	public static final SimpleBlockWithItem COPPER_POWERED_RAIL = SimpleBlockWithItem.register("copper_powered_rail", () -> new ISOPoweredRail(BlockBehaviour.Properties.ofFullCopy(Blocks.POWERED_RAIL).sound(SoundType.COPPER), 0.4f, 0.05f));
 
+	/**
+	 * Vanilla's max speed. Minecarts moving more than ~0.5 blocks at once hit the blocks holding up the next rail of a
+	 * slope, going back, or the walls around curves, or skip the rail after a curve.
+	 */
+	private static final double MAX_STEP_LENGTH = 0.4d;
+
 	@Config(description = "If true, moving minecarts with entities in them and moving chest minecarts will force load chunks, allowing them to travel in unloaded chunks. Chunks are released as soon as the minecart stops, so a minecart stopped in an unloaded chunk won't move until that chunk is loaded again.")
 	public static Boolean entityAndChestMinecartsForceLoadChunks = true;
+	@Config(description = "If true, all minecarts move on rails at the same speed, whether they're empty, carrying an entity or containing items. In vanilla, minecarts with an entity move 25% slower but lose much less speed over time. Furnace Minecarts are not affected.")
+	public static Boolean uniformSpeed = true;
+	@Config(min = 0d, max = 1d, description = "How much speed minecarts keep each tick on rails, if 'Uniform speed' is enabled. Higher = they travel farther without powered rails. Vanilla is 0.997 with an entity, 0.96 when empty and from 0.98 (full) to 0.995 (empty) for Chest and Hopper Minecarts.")
+	public static Double uniformSpeedRetention = 0.997d;
 
 	/**
 	 * Tickets are owned by the minecart's UUID, so they never interfere with vanilla's forced chunks (e.g. /forceload).
@@ -50,6 +62,25 @@ public class Minecarts extends Feature {
 
 	public static void registerTicketControllers(RegisterTicketControllersEvent event) {
 		event.register(TICKET_CONTROLLER);
+	}
+
+	/**
+	 * Furnace Minecarts are excluded as they have their own push and speed cap.
+	 */
+	public static boolean hasUniformSpeed(AbstractMinecart minecart) {
+		return Feature.isEnabled(Minecarts.class)
+				&& uniformSpeed
+				&& !(minecart instanceof MinecartFurnace);
+	}
+
+	/**
+	 * In how many steps the movement on rails in a single tick must be split, so that none is longer than {@link #MAX_STEP_LENGTH}.
+	 */
+	public static int getMovementSteps(AbstractMinecart minecart) {
+		if (!Feature.isEnabled(Minecarts.class))
+			return 1;
+		double speed = Math.min(minecart.getDeltaMovement().horizontalDistance(), minecart.getCurrentCartSpeedCapOnRail());
+		return Math.max(1, Mth.ceil(speed / MAX_STEP_LENGTH));
 	}
 
 	private boolean qualifies(AbstractMinecart minecart) {

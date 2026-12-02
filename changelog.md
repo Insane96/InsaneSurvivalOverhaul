@@ -30,6 +30,11 @@
 * Cacti no longer break when next to other blocks or lava (from Fabrication/Forgery mod)
   * Farms that rely on cacti breaking when growing next to a block no longer work
 * Silverfish now play their step sound, unused in vanilla (from Fabrication/Forgery mod)
+* Minecarts
+  * All minecarts (except Furnace Minecarts) now move at the same speed, whether they're empty, full or carrying someone
+    * Minecarts with someone in them are faster on powered rails (Golden: 16 -> 20 blocks per second, Copper: 6.4 -> 8)
+    * Empty, Chest, Hopper and TNT Minecarts travel much farther without powered rails
+  * Fixed fast minecarts going back when climbing slopes, stopping at curves with blocks around them and sometimes derailing on curves. Golden Powered Rails can now be used on slopes
 * Reduced Ghostly duration
 * Ledge Climbing speed now scales with the player's speed: faster when sprinting, slower when sneaking or slowed down, but never slower than ladders
 * Big Ore Veins are now disabled by default

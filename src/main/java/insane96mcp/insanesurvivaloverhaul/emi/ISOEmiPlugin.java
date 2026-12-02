@@ -199,6 +199,8 @@ public class ISOEmiPlugin implements EmiPlugin {
 			addInfo(registry, emiIngredientOf(Items.CAKE), "cake", "cake");
 		if (Feature.isEnabled(Sponges.class))
 			addInfo(registry, emiIngredientOf(Items.SPONGE, Items.WET_SPONGE), "sponge", "sponge", Sponges.dryWetWeather ? "sponge.weather" : null);
+		if (Feature.isEnabled(Minecarts.class) && Minecarts.uniformSpeed)
+			addInfo(registry, emiIngredientOf(Items.MINECART, Items.CHEST_MINECART, Items.HOPPER_MINECART, Items.TNT_MINECART), "minecarts", "minecarts");
 		if (Feature.isEnabled(FallingBlocksDamage.class)) {
 			List<EmiIngredient> fallingBlocks = new ArrayList<>();
 			BuiltInRegistries.BLOCK.forEach(block -> {
