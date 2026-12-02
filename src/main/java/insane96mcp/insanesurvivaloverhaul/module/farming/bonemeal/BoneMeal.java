@@ -19,10 +19,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -32,6 +29,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.BonemealEvent;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.Optional;
@@ -72,10 +70,14 @@ public class BoneMeal extends Feature {
     public void onBoneMeal(BonemealEvent event) {
         if (event.isCanceled()
                 || !this.isEnabled()
-                || event.getLevel().isClientSide
                 || event.getStack().is(ITEM_BLACKLIST)
                 || event.getState().is(BLOCK_BLACKLIST))
             return;
+
+        if (event.getLevel().isClientSide) {
+            predictOnClient(event);
+            return;
+        }
 
         tryMakeRichFarmland(event);
         if (event.isCanceled())
@@ -86,40 +88,68 @@ public class BoneMeal extends Feature {
         applyNerfedBoneMeal(event);
 
         if (!event.isCanceled()) {
-            if (boneMealDirtToGrass)
-                tryBoneMealDirt(event, event.getLevel(), event.getState(), event.getPos());
-
+            tryBoneMealDirt(event, event.getLevel(), event.getState(), event.getPos());
             tryBoneMealCanesAndCactus(event, event.getLevel(), event.getState(), event.getPos());
         }
+    }
+
+    /**
+     * Tells the client if the server will use the bone meal on blocks that vanilla doesn't consider valid targets, so the client swings the hand by itself.
+     * Must follow the same order as the server
+     */
+    private static void predictOnClient(BonemealEvent event) {
+        if (getFarmlandToEnrich(event) != null)
+            event.setSuccessful(true);
+        else if (isPreventedByRichFarmland(event))
+            event.setCanceled(true);
+        else if (canTurnDirtToGrass(event.getLevel(), event.getState(), event.getPos())
+                || canGrowCaneOrCactus(event.getLevel(), event.getState(), event.getPos()))
+            event.setSuccessful(true);
     }
 
     public static int composterTimeToProduce(int original) {
         return Feature.isEnabled(BoneMeal.class) ? BoneMeal.composterTimeToProduce : original;
     }
 
-    private void tryMakeRichFarmland(BonemealEvent event) {
+    /**
+     * Returns the position of the farmland that the bone meal will turn into rich farmland, or null if it won't
+     */
+    @Nullable
+    private static BlockPos getFarmlandToEnrich(BonemealEvent event) {
         if (!richFarmland$enable)
-            return;
-        BlockPos farmlandPos = null;
+            return null;
         if (event.getState().is(Blocks.FARMLAND))
-            farmlandPos = event.getPos();
-        else if (event.getLevel().getBlockState(event.getPos().below()).is(Blocks.FARMLAND) && (event.getPlayer() != null && event.getPlayer().isCrouching() || richFarmland$disableBoneMeal))
-            farmlandPos = event.getPos().below();
-        else if (richFarmland$disableBoneMeal && event.getLevel().getBlockState(event.getPos().below()).is(RICH_FARMLAND.block().get())) {
-            event.setCanceled(true);
-        }
+            return event.getPos();
+        if (event.getLevel().getBlockState(event.getPos().below()).is(Blocks.FARMLAND) && (event.getPlayer() != null && event.getPlayer().isCrouching() || richFarmland$disableBoneMeal))
+            return event.getPos().below();
+        return null;
+    }
+
+    private static boolean isPreventedByRichFarmland(BonemealEvent event) {
+        return richFarmland$enable
+                && richFarmland$disableBoneMeal
+                && event.getLevel().getBlockState(event.getPos().below()).is(RICH_FARMLAND.block().get());
+    }
+
+    private void tryMakeRichFarmland(BonemealEvent event) {
+        BlockPos farmlandPos = getFarmlandToEnrich(event);
         if (farmlandPos != null) {
             event.getLevel().setBlockAndUpdate(farmlandPos, RICH_FARMLAND.block().get().defaultBlockState().setValue(FarmBlock.MOISTURE, event.getLevel().getBlockState(farmlandPos).getValue(FarmBlock.MOISTURE)));
-            if (event.getPlayer() != null) {
-                event.getPlayer().swing(event.getPlayer().getMainHandItem().getItem() == event.getStack().getItem() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND, true);
+            if (event.getPlayer() != null)
                 MAKE_RICH_FARMLAND.get().trigger((ServerPlayer) event.getPlayer());
-            }
             event.getStack().shrink(1);
             event.setSuccessful(true);
         }
+        else if (isPreventedByRichFarmland(event))
+            event.setCanceled(true);
     }
 
     private void tryConsumeWithFail(BonemealEvent event) {
+        //Don't waste bone meal on blocks that can't grow
+        if (!event.isValidBonemealTarget()
+                && !canTurnDirtToGrass(event.getLevel(), event.getState(), event.getPos())
+                && !canGrowCaneOrCactus(event.getLevel(), event.getState(), event.getPos()))
+            return;
         Optional<IntegerProperty> oAgeProperty = getAgeProperty(event.getState());
         if (oAgeProperty.isPresent()) {
             int age = event.getState().getValue(oAgeProperty.get());
@@ -170,56 +200,62 @@ public class BoneMeal extends Feature {
         }
     }
 
-    private void tryBoneMealDirt(BonemealEvent event, Level level, BlockState state, BlockPos pos) {
+    /**
+     * Returns true if the block is dirt below tall grass or near a grass block
+     */
+    private static boolean canTurnDirtToGrass(Level level, BlockState state, BlockPos pos) {
 		//noinspection ConstantValue
-		if (!state.is(Blocks.DIRT)
+		if (!boneMealDirtToGrass
+                || !state.is(Blocks.DIRT)
                 || !SpreadingSnowyDirtBlockAccessor.callCanBeGrass(state, level, pos))
-            return;
+            return false;
 
-        if (level.getBlockState(pos.above()).is(ISOBlockTagsProvider.TALL_GRASS)) {
-            growGrassBlock(level, pos, event.getPlayer(), event.getStack(), event);
-            return;
-        }
+        if (level.getBlockState(pos.above()).is(ISOBlockTagsProvider.TALL_GRASS))
+            return true;
         for (int dx = -1; dx <= 1; dx++) {
             for (int dy = -1; dy <= 3; dy++) {
                 for (int dz = -1; dz <= 1; dz++) {
                     if (dx == 0 && dy == 0 && dz == 0)
                         continue;
-                    if (level.getBlockState(pos.offset(dx, dy, dz)).is(Blocks.GRASS_BLOCK)) {
-                        growGrassBlock(level, pos, event.getPlayer(), event.getStack(), event);
-                        return;
-                    }
+                    if (level.getBlockState(pos.offset(dx, dy, dz)).is(Blocks.GRASS_BLOCK))
+                        return true;
                 }
             }
         }
+        return false;
     }
 
-    private void growGrassBlock(Level level, BlockPos pos, Player player, ItemStack stack, BonemealEvent event) {
+    private void tryBoneMealDirt(BonemealEvent event, Level level, BlockState state, BlockPos pos) {
+        if (!canTurnDirtToGrass(level, state, pos))
+            return;
         level.setBlockAndUpdate(pos, Blocks.GRASS_BLOCK.defaultBlockState());
-        if (player != null)
-            player.swing(player.getMainHandItem().getItem() == stack.getItem() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND, true);
-        stack.shrink(1);
+        event.getStack().shrink(1);
         event.setSuccessful(true);
     }
 
-    private void tryBoneMealCanesAndCactus(BonemealEvent event, Level level, BlockState state, BlockPos pos) {
+    /**
+     * Returns true if the block is the top of a sugar cane or cactus that has space to grow and is not at max height
+     */
+    private static boolean canGrowCaneOrCactus(Level level, BlockState state, BlockPos pos) {
+        if (boneMealCanesAndCactus.max <= 0)
+            return false;
         if (!state.is(Blocks.SUGAR_CANE) && !state.is(Blocks.CACTUS))
-            return;
+            return false;
         if (!level.isEmptyBlock(pos.above()))
-            return;
-        int growthAmount = boneMealCanesAndCactus.getIntRandBetween(level.random);
-        if (growthAmount == 0)
-            return;
-        IntegerProperty ageProperty = state.is(Blocks.SUGAR_CANE) ? SugarCaneBlock.AGE : CactusBlock.AGE;
+            return false;
         int height = 1;
         while (level.getBlockState(pos.below(height)).is(Blocks.SUGAR_CANE) || level.getBlockState(pos.below(height)).is(Blocks.CACTUS)) {
             height++;
         }
-        if (height >= 3)
+        return height < 3;
+    }
+
+    private void tryBoneMealCanesAndCactus(BonemealEvent event, Level level, BlockState state, BlockPos pos) {
+        if (!canGrowCaneOrCactus(level, state, pos))
             return;
 
-        int age = state.getValue(ageProperty);
-        age += growthAmount;
+        IntegerProperty ageProperty = state.is(Blocks.SUGAR_CANE) ? SugarCaneBlock.AGE : CactusBlock.AGE;
+        int age = state.getValue(ageProperty) + boneMealCanesAndCactus.getIntRandBetween(level.random);
         if (age >= 15) {
             level.setBlockAndUpdate(pos.above(), state.getBlock().defaultBlockState());
             level.setBlock(pos, state.setValue(ageProperty, age - 15), 4);
@@ -227,8 +263,6 @@ public class BoneMeal extends Feature {
         else {
             level.setBlock(pos, state.setValue(ageProperty, age), 4);
         }
-        if (event.getPlayer() != null)
-            event.getPlayer().swing(event.getPlayer().getMainHandItem().getItem() == event.getStack().getItem() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND, true);
         event.getStack().shrink(1);
         event.setSuccessful(true);
     }
