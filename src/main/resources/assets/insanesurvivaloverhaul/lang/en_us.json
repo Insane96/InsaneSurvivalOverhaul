@@ -445,6 +445,7 @@
     "emi.info.insanesurvivaloverhaul.trident": "Throwing a Trident at a Lever toggles it.",
     "emi.info.insanesurvivaloverhaul.cactus": "Can be placed and grow next to other blocks without breaking.",
     "emi.info.insanesurvivaloverhaul.cactus.dressed": "Touching it doesn't hurt if you're wearing a chestplate, and neither does standing on it if you're wearing boots.",
+    "emi.info.insanesurvivaloverhaul.cactus.item_safe": "Doesn't destroy items and experience.",
     "emi.info.insanesurvivaloverhaul.no_sneak_bypass": "Walking on it has the same effects even while sneaking.",
     "emi.info.insanesurvivaloverhaul.cauldron": "Water and Powder Snow poured into it evaporate in the Nether.",
     "emi.info.insanesurvivaloverhaul.arrows.water": "Fly much farther underwater.",

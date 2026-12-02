@@ -26,10 +26,10 @@ public abstract class CactusBlockMixin_Tweaks {
     }
 
     /**
-     * Cacti don't hurt entities wearing a chestplate (sides) or boots (top).
+     * Cacti don't hurt items, experience orbs and entities wearing a chestplate (sides) or boots (top).
      */
     @WrapWithCondition(method = "entityInside", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
-    private boolean insanesurvivaloverhaul$noDamageIfDressed(Entity entity, DamageSource source, float amount, @Local(argsOnly = true) BlockPos pos) {
+    private boolean insanesurvivaloverhaul$noDamageIfProtected(Entity entity, DamageSource source, float amount, @Local(argsOnly = true) BlockPos pos) {
         return !Tweaks.isProtectedFromCactus(entity, pos);
     }
 }

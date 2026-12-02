@@ -35,6 +35,7 @@
 * Cacti no longer break when next to other blocks or lava (from Fabrication/Forgery mod)
   * Farms that rely on cacti breaking when growing next to a block no longer work
 * Cacti no longer hurt when touching their sides with a chestplate or when standing on them with boots (from Fabrication/Forgery mod)
+* Cacti no longer destroy items and experience (inspired by Fabrication/Forgery mod)
 * Sneaking no longer prevents the effects of walking on blocks (from Fabrication/Forgery mod)
   * Magma Blocks hurt, Turtle Eggs can break, Slime Blocks slow down and Redstone Ores light up even when sneaking
   * Blocks in the `insanesurvivaloverhaul:no_sneak_bypass_blacklist` block tag are not affected
@@ -79,6 +80,7 @@
 * Golden Carrots are no longer in the Food & Drinks creative tab if they're not edible (Food Changes Data Pack). They're still in the Ingredients tab
 * Arrows stuck in mobs and name tags are now dropped with the mob's other drops, so other mods can change or collect them (e.g. Rune Enchanting's Telekinesis)
 * Mobs that turn into another mob now keep the name tag and drop it on death, instead of losing it. Villagers turned into Zombie Villagers no longer drop it when they're killed
+* Fixed Attack Speed Based Invincibility making the Ender Dragon stop hurting and pushing away players in contact with it after being hit by an arrow, until hurt by something else
 * Fixed Iron Golems not dropping Iron Ingots when killed by a player with arrows, thrown tridents or other projectiles
 * Fixed Bundles' tooltip showing a max of 64 items even with increased stack sizes (now shows the max calculated from Stack Sizes feature)
 * Fixed the hand sometimes not swinging when using Bone Meal on Cacti, Sugar Canes, Dirt and Farmland

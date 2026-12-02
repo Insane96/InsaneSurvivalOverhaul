@@ -22,10 +22,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.Ocelot;
@@ -141,6 +138,9 @@ public class Tweaks extends Feature {
     @Config(description = "Cacti no longer deal damage when touching their sides with a chestplate or when standing on them with boots")
     public static Boolean noCactusDamageIfDressed = true;
 
+    @Config(description = "Cacti no longer destroy items and experience orbs")
+    public static Boolean itemSafeCacti = true;
+
     @Config(description = "Sneaking no longer prevents the effects of walking on blocks (e.g. Magma Blocks damage, Turtle Eggs breaking, Slime Blocks slowdown). Blocks in the insanesurvivaloverhaul:no_sneak_bypass_blacklist block tag are not affected.")
     public static Boolean noSneakBypass = true;
 
@@ -173,11 +173,14 @@ public class Tweaks extends Feature {
     }
 
     /**
-     * Returns true if the entity's armor protects it from the cactus at pos: boots when standing on it, chestplate when touching the sides
+     * Returns true if the entity can't be hurt by the cactus at pos: items and experience orbs always are protected, other entities only if their armor protects them (boots when standing on it, chestplate when touching the sides)
      */
     public static boolean isProtectedFromCactus(Entity entity, BlockPos pos) {
-        if (!Feature.isEnabled(Tweaks.class)
-                || !noCactusDamageIfDressed
+        if (!Feature.isEnabled(Tweaks.class))
+            return false;
+        if (entity instanceof ItemEntity || entity instanceof ExperienceOrb)
+            return itemSafeCacti;
+        if (!noCactusDamageIfDressed
                 || !(entity instanceof LivingEntity livingEntity))
             return false;
         boolean isOnTop = entity.getY() >= pos.getY() + CACTUS_HEIGHT - 1.0E-5d;
