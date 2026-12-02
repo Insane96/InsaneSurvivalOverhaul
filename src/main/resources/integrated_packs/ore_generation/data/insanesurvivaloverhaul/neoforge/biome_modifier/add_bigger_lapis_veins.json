@@ -1,0 +1,9 @@
+{
+    "type": "neoforge:add_features",
+    "biomes": "#insanesurvivaloverhaul:has_bigger_lapis_veins",
+    "features": [
+        "insanesurvivaloverhaul:ore_lapis_big",
+        "insanesurvivaloverhaul:ore_lapis_buried_big"
+    ],
+    "step": "underground_ores"
+}

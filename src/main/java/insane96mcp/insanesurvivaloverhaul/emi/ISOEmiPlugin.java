@@ -29,6 +29,7 @@ import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKitRepair
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKits;
 import insane96mcp.insanesurvivaloverhaul.module.items.shulkerboxes.ShulkerBoxesCommon;
 import insane96mcp.insanesurvivaloverhaul.module.items.stonetoolsgone.StoneToolsGoneCommon;
+import insane96mcp.insanesurvivaloverhaul.module.mining.MaterialsAndOresCommon;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilCrafting;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilRecipeReloadListener;
 import insane96mcp.insanesurvivaloverhaul.module.misc.Conduit;
@@ -174,8 +175,17 @@ public class ISOEmiPlugin implements EmiPlugin {
 					EnchantedItemsRestrictions.noFuel ? "enchanted_items_restrictions.fuel" : null);
 		if (Feature.isEnabled(EcologicWood.class))
 			addInfo(registry, EmiIngredient.of(List.of(EmiIngredient.of(ISOItemTagsProvider.WOODEN_HAND_EQUIPMENT), EmiIngredient.of(EcologicWood.WOODEN_SHIELD))), "wooden_equipment", "wooden_equipment");
-		if (Feature.isEnabled(StoneToolsGoneCommon.class) && StoneToolsGoneCommon.dataPack && !Packs.disableAllDataPacks)
-			addInfo(registry, emiIngredientOf(Items.COPPER_ORE, Items.DEEPSLATE_COPPER_ORE), "copper_ore", "copper_ore");
+		boolean oreGeneration = MaterialsAndOresCommon.oreGenerationDataPack();
+		addInfo(registry, emiIngredientOf(Items.COPPER_ORE, Items.DEEPSLATE_COPPER_ORE), "copper_ore",
+				Feature.isEnabled(StoneToolsGoneCommon.class) && StoneToolsGoneCommon.dataPack && !Packs.disableAllDataPacks ? "copper_ore" : null,
+				oreGeneration ? "copper_ore.bigger_veins" : null);
+		if (oreGeneration) {
+			addInfo(registry, emiIngredientOf(Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE), "iron_ore", "iron_ore.bigger_veins");
+			addInfo(registry, emiIngredientOf(Items.COAL_ORE, Items.DEEPSLATE_COAL_ORE), "coal_ore", "coal_ore.bigger_veins");
+			addInfo(registry, emiIngredientOf(Items.DIAMOND_ORE, Items.DEEPSLATE_DIAMOND_ORE), "diamond_ore", "diamond_ore.bigger_veins");
+			addInfo(registry, emiIngredientOf(Items.LAPIS_ORE, Items.DEEPSLATE_LAPIS_ORE), "lapis_ore", "lapis_ore.bigger_veins");
+			addInfo(registry, emiIngredientOf(Items.REDSTONE_ORE, Items.DEEPSLATE_REDSTONE_ORE), "redstone_ore", "redstone_ore.bigger_veins");
+		}
 		if (Feature.isEnabled(Conduit.class))
 			addInfo(registry, emiIngredientOf(Items.CONDUIT), "conduit", "conduit", Conduit.removeHaste ? "conduit.no_haste" : null);
 		if (Feature.isEnabled(LowFish.class))

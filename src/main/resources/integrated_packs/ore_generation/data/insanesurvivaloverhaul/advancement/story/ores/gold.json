@@ -1,0 +1,38 @@
+{
+    "display": {
+        "icon": {
+            "id": "minecraft:gold_ore"
+        },
+        "title": {
+            "translate": "advancements.insanesurvivaloverhaul.ores.gold.title"
+        },
+        "description": {
+            "translate": "advancements.insanesurvivaloverhaul.ores.gold.description"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "parent": "minecraft:story/smelt_iron",
+    "criteria": {
+        "gold": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "minecraft:raw_gold",
+                        "count": {
+                            "min": 64
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "gold"
+        ]
+    ]
+}

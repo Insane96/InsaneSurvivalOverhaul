@@ -1,0 +1,38 @@
+{
+    "display": {
+        "icon": {
+            "id": "minecraft:copper_ore"
+        },
+        "title": {
+            "translate": "advancements.insanesurvivaloverhaul.ores.copper.title"
+        },
+        "description": {
+            "translate": "advancements.insanesurvivaloverhaul.ores.copper.description"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "parent": "minecraft:story/mine_stone",
+    "criteria": {
+        "copper": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "minecraft:raw_copper",
+                        "count": {
+                            "min": 64
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "copper"
+        ]
+    ]
+}

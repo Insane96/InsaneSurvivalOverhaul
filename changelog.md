@@ -29,6 +29,11 @@
 * Sneaking and punching a Note Block in Creative now plays it instead of breaking it (from Fabrication/Forgery mod)
 * Reduced Ghostly duration
 * Ledge Climbing speed now scales with the player's speed: faster when sprinting, slower when sneaking or slowed down, but never slower than ladders
+* Big Ore Veins are now disabled by default
+* Ore Generation Overhaul
+  * Ores now form bigger veins with twice the ore in some biomes: iron in Taigas and Lush Caves, coal in Deserts, copper in Savannas, diamonds in Jungles, lapis in Plains and Meadows, redstone in Oceans
+  * Buried diamonds (the ones that never generate exposed to air) no longer generate, making diamonds around 35% rarer overall
+  * Added advancements for collecting 64 of each ore, telling where it can be mostly found
 
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords

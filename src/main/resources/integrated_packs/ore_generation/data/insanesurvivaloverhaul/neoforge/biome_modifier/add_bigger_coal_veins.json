@@ -1,0 +1,9 @@
+{
+    "type": "neoforge:add_features",
+    "biomes": "#insanesurvivaloverhaul:has_bigger_coal_veins",
+    "features": [
+        "insanesurvivaloverhaul:ore_coal_upper_big",
+        "insanesurvivaloverhaul:ore_coal_lower_big"
+    ],
+    "step": "underground_ores"
+}

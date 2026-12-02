@@ -1,0 +1,27 @@
+{
+    "feature": "insanesurvivaloverhaul:ore_redstone_big",
+    "placement": [
+        {
+            "type": "minecraft:count",
+            "count": 8
+        },
+        {
+            "type": "minecraft:in_square"
+        },
+        {
+            "type": "minecraft:height_range",
+            "height": {
+                "type": "minecraft:trapezoid",
+                "min_inclusive": {
+                    "above_bottom": -32
+                },
+                "max_inclusive": {
+                    "above_bottom": 32
+                }
+            }
+        },
+        {
+            "type": "minecraft:biome"
+        }
+    ]
+}
