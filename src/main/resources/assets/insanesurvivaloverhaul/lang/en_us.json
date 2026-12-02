@@ -32,6 +32,7 @@
     "attribute.name.sprint_speed": "Sprint Speed",
 
     "insanesurvivaloverhaul.shield_blocked_damage": "Blocked damage: %f",
+    "insanesurvivaloverhaul.bees_in_hive": "Bees: %s/%s",
 
     "item.insanesurvivaloverhaul.shortbow": "Shortbow",
 

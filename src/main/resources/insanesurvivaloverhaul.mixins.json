@@ -158,6 +158,7 @@
         "minVersion": "0.5.3"
     },
     "client": [
+        "accessor.EditBoxAccessor",
         "accessor.GuiAccessor",
         "module.death.client.DeathScreenMixin_TimeSinceLastDeath",
         "module.death.respawn.client.LivingEntityRendererMixin_GhostlyEffect",
@@ -178,6 +179,11 @@
         "module.misc.clientfixes.MinecraftMixin_ClientFixes",
         "module.misc.clientfixes.TheEndPortalBlockEntityMixin_ClientFixes",
         "module.misc.clientfixes.TheEndPortalRendererMixin_ClientFixes",
+        "module.misc.clientutility.AbstractWidgetMixin_ClientUtility",
+        "module.misc.clientutility.ChatListenerMixin_ClientUtility",
+        "module.misc.clientutility.CreativeModeInventoryScreenMixin_ClientUtility",
+        "module.misc.clientutility.RecipeBookComponentMixin_ClientUtility",
+        "module.misc.clientutility.SuggestionsListMixin_ClientUtility",
         "module.misc.misc.GameRendererMixin_Misc",
         "module.misc.misc.GuiMixin_Misc",
         "module.misc.misc.LevelRendererMixin_Misc",
