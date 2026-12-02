@@ -35,6 +35,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -49,7 +50,11 @@ import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingUseTotemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import org.jetbrains.annotations.Nullable;
 
 @LoadFeature(module = ISOModules.MISC, description = "Various stuff that doesn't fit in any other Feature.")
 public class Tweaks extends Feature {
@@ -102,6 +107,22 @@ public class Tweaks extends Feature {
     @Config(description = "Honeycombs from sheared Beehives and Bee Nests drop out of a free face (the front one if possible) instead of spawning inside the block")
     public static Boolean honeycombsDropFromFace = true;
 
+    @Config(description = "Items about to despawn blink during their last 10 seconds, faster and faster as despawn approaches.")
+    public static Boolean despawningItemsBlink = true;
+
+    @Config(description = "Note Blocks play if any of their sides isn't covered by a full face, instead of only when the block above is air. The note particle comes out of the free side.")
+    public static Boolean lessRestrictiveNoteBlocks = true;
+
+    @Config(description = "Punching a Note Block while sneaking in Creative plays it instead of breaking it.")
+    public static Boolean playNoteBlocksInCreative = true;
+
+    /**
+     * Item entities blink during these last ticks before despawning
+     */
+    public static final int DESPAWN_BLINK_TICKS = 200;
+    //Sides checked for Less Restrictive Note Blocks, the first free one is used. Up first, as in vanilla
+    private static final Direction[] NOTE_BLOCK_SIDES = {Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.DOWN};
+
     public static boolean areEyesOfEnderUnbreakable() {
         return Feature.isEnabled(Tweaks.class) && unbreakableEyesOfEnder;
     }
@@ -137,6 +158,100 @@ public class Tweaks extends Feature {
     private static boolean isFaceFree(Level level, BlockPos pos, Direction direction) {
         BlockPos neighbour = pos.relative(direction);
         return !level.getBlockState(neighbour).isCollisionShapeFullBlock(level, neighbour);
+    }
+
+    /**
+     * Returns the first side of the note block that isn't covered by a full face, or null if all of them are covered or Less Restrictive Note Blocks is disabled
+     */
+    @Nullable
+    public static Direction getNoteBlockFreeSide(Level level, BlockPos pos) {
+        if (!Feature.isEnabled(Tweaks.class)
+                || !lessRestrictiveNoteBlocks)
+            return null;
+        for (Direction direction : NOTE_BLOCK_SIDES) {
+            BlockPos neighbour = pos.relative(direction);
+            if (!level.getBlockState(neighbour).isFaceSturdy(level, neighbour, direction.getOpposite()))
+                return direction;
+        }
+        return null;
+    }
+
+    /**
+     * Encodes the free side of the note block in the block event parameter. 0 (vanilla) means up
+     */
+    public static int encodeNoteBlockFreeSide(Level level, BlockPos pos) {
+        Direction side = getNoteBlockFreeSide(level, pos);
+        return side == null || side == Direction.UP ? 0 : side.get3DDataValue() + 1;
+    }
+
+    /**
+     * Decodes the free side of the note block from the block event parameter. Returns null for vanilla (up)
+     */
+    @Nullable
+    public static Direction decodeNoteBlockFreeSide(int param) {
+        if (param <= 0 || param > 6)
+            return null;
+        return Direction.from3DDataValue(param - 1);
+    }
+
+    /**
+     * Returns true if the item entity is about to despawn and must not be rendered this frame to make it blink
+     */
+    public static boolean shouldHideDespawningItem(ItemEntity itemEntity) {
+        if (!Feature.isEnabled(Tweaks.class)
+                || !despawningItemsBlink)
+            return false;
+        int ticksLeft = ((IDespawningItem) itemEntity).insanesurvivaloverhaul$getTicksUntilDespawn();
+        if (ticksLeft < 0)
+            return false;
+        //The closer to despawning, the faster the blinking
+        if (ticksLeft < 20)
+            return ticksLeft % 2 == 0;
+        else if (ticksLeft < 40)
+            return (ticksLeft / 5) % 2 == 0;
+        else if (ticksLeft < 100)
+            return ticksLeft % 10 < 5;
+        else if (ticksLeft < DESPAWN_BLINK_TICKS)
+            return ticksLeft % 20 < 5;
+        return false;
+    }
+
+    /**
+     * Sends the time left before despawning to the players tracking items about to despawn, as the age of item entities isn't synced
+     */
+    @SubscribeEvent
+    public void onItemTick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ItemEntity itemEntity)
+                || itemEntity.level().isClientSide
+                || !this.isEnabled()
+                || !despawningItemsBlink
+                //Items that never despawn
+                || itemEntity.getAge() == -32768)
+            return;
+        int ticksLeft = itemEntity.lifespan - itemEntity.getAge();
+        //Synced every 10 ticks, the client counts down in between
+        if (ticksLeft > 0 && ticksLeft <= DESPAWN_BLINK_TICKS && ticksLeft % 10 == 0)
+            PacketDistributor.sendToPlayersTrackingEntity(itemEntity, new ClientboundItemDespawnPacket(itemEntity.getId(), ticksLeft));
+    }
+
+    /**
+     * Sneaking and punching a note block in creative plays it instead of breaking it
+     */
+    @SubscribeEvent
+    public void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
+        if (!this.isEnabled()
+                || !playNoteBlocksInCreative
+                || event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START
+                || !event.getEntity().isCreative()
+                || !event.getEntity().isShiftKeyDown())
+            return;
+        BlockState state = event.getLevel().getBlockState(event.getPos());
+        if (!state.is(Blocks.NOTE_BLOCK))
+            return;
+        //Cancelling it on the client prevents the break prediction, on the server the break
+        event.setCanceled(true);
+        //Only plays on the server
+        state.attack(event.getLevel(), event.getPos(), event.getEntity());
     }
 
     public static boolean discreteNameTags = true;

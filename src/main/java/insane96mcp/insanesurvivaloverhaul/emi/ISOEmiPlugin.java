@@ -227,6 +227,8 @@ public class ISOEmiPlugin implements EmiPlugin {
 			}
 			if (Tweaks.totemResistance)
 				addInfo(registry, emiIngredientOf(Items.TOTEM_OF_UNDYING), "totem_of_undying", "totem_of_undying");
+			if (Tweaks.lessRestrictiveNoteBlocks)
+				addInfo(registry, emiIngredientOf(Items.NOTE_BLOCK), "note_block", "note_block");
 		}
 		if (earlyShulkerBoxes && Feature.isEnabled(Pouch.class))
 			addInfo(registry, emiIngredientOf(Items.SHULKER_BOX), "shulker_box_from_pouches", "shulker_box_from_pouches");
