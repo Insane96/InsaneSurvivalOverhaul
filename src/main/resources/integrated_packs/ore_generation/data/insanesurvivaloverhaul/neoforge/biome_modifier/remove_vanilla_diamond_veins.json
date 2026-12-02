@@ -3,7 +3,6 @@
     "biomes": "#insanesurvivaloverhaul:has_bigger_diamond_veins",
     "features": [
         "minecraft:ore_diamond",
-        "minecraft:ore_diamond_medium",
         "minecraft:ore_diamond_large"
     ],
     "steps": "underground_ores"

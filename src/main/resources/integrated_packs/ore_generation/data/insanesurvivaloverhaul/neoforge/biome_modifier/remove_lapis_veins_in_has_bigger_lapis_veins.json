@@ -1,9 +1,0 @@
-{
-    "type": "neoforge:remove_features",
-    "biomes": "#insanesurvivaloverhaul:has_bigger_lapis_veins",
-    "features": [
-        "minecraft:ore_lapis",
-        "minecraft:ore_lapis_buried"
-    ],
-    "steps": "underground_ores"
-}
