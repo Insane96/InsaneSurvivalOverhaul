@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(targets = "net.minecraft.world.entity.monster.Guardian.GuardianAttackGoal")
+@Mixin(targets = "net.minecraft.world.entity.monster.Guardian$GuardianAttackGoal")
 public class GuardianAttackGoalMixin_MiscMobs {
 
     @Shadow
