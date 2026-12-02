@@ -30,12 +30,15 @@ import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKits;
 import insane96mcp.insanesurvivaloverhaul.module.items.shulkerboxes.ShulkerBoxesCommon;
 import insane96mcp.insanesurvivaloverhaul.module.items.stonetoolsgone.StoneToolsGoneCommon;
 import insane96mcp.insanesurvivaloverhaul.module.mining.MaterialsAndOresCommon;
+import insane96mcp.insanesurvivaloverhaul.module.mining.MiningMisc;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilCrafting;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilRecipeReloadListener;
 import insane96mcp.insanesurvivaloverhaul.module.misc.Conduit;
 import insane96mcp.insanesurvivaloverhaul.module.misc.Packs;
+import insane96mcp.insanesurvivaloverhaul.module.misc.PotionsAndEffects;
 import insane96mcp.insanesurvivaloverhaul.module.misc.lowfish.LowFish;
 import insane96mcp.insanesurvivaloverhaul.module.misc.tweaks.Tweaks;
+import insane96mcp.insanesurvivaloverhaul.module.mobs.MiscMobs;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.MiscMobsCommon;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.villager.Villagers;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.villager.VillagersCommon;
@@ -58,9 +61,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -206,8 +212,29 @@ public class ISOEmiPlugin implements EmiPlugin {
 			addInfo(registry, emiIngredientOf(Items.CAKE), "cake", "cake");
 		if (Feature.isEnabled(Sponges.class))
 			addInfo(registry, emiIngredientOf(Items.SPONGE, Items.WET_SPONGE), "sponge", "sponge", Sponges.dryWetWeather ? "sponge.weather" : null);
-		if (Feature.isEnabled(Minecarts.class) && Minecarts.uniformSpeed)
-			addInfo(registry, emiIngredientOf(Items.MINECART, Items.CHEST_MINECART, Items.HOPPER_MINECART, Items.TNT_MINECART), "minecarts", "minecarts");
+		if (Feature.isEnabled(Minecarts.class)) {
+			if (Minecarts.uniformSpeed)
+				addInfo(registry, emiIngredientOf(Items.MINECART, Items.CHEST_MINECART, Items.HOPPER_MINECART, Items.TNT_MINECART), "minecarts", "minecarts");
+			if (Minecarts.furnaceMinecartsAcceptAnyFuel)
+				addInfo(registry, emiIngredientOf(Items.FURNACE_MINECART), "furnace_minecart", "furnace_minecart");
+		}
+		if (Feature.isEnabled(MiningMisc.class)) {
+			if (MiningMisc.shovelsRemoveSnowLayers)
+				addInfo(registry, EmiIngredient.of(ItemTags.SHOVELS), "shovels", "shovels");
+			if (MiningMisc.sneakToBreakHalfOfDoubleSlabs)
+				addInfo(registry, EmiIngredient.of(ItemTags.SLABS), "slabs", "slabs");
+		}
+		if (Feature.isEnabled(MiscMobs.class)) {
+			List<EmiIngredient> spidersCantClimb = getBlocksInTag(MiscMobs.SPIDERS_CANT_CLIMB);
+			if (MiscMobs.spidersCantClimbGlazedTerracotta && !spidersCantClimb.isEmpty())
+				addInfo(registry, EmiIngredient.of(spidersCantClimb), "spiders_cant_climb", "spiders_cant_climb");
+			if (MiscMobs.unsaddleWithShears)
+				addInfo(registry, emiIngredientOf(Items.SADDLE, Items.SHEARS), "unsaddle", "unsaddle");
+		}
+		if (Feature.isEnabled(PotionsAndEffects.class) && PotionsAndEffects.invisibilitySplashOnInanimates)
+			addInfo(registry, EmiIngredient.of(List.of(
+					EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.INVISIBILITY)),
+					EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.LONG_INVISIBILITY)))), "invisibility_splash", "invisibility_splash");
 		if (Feature.isEnabled(FallingBlocksDamage.class)) {
 			List<EmiIngredient> fallingBlocks = new ArrayList<>();
 			BuiltInRegistries.BLOCK.forEach(block -> {
@@ -235,12 +262,7 @@ public class ISOEmiPlugin implements EmiPlugin {
 		}
 		if (Feature.isEnabled(Tweaks.class)) {
 			if (Tweaks.fallingBreakingGlass) {
-				List<EmiIngredient> breakOnFall = new ArrayList<>();
-				BuiltInRegistries.BLOCK.getTagOrEmpty(Tweaks.BREAK_ON_FALL).forEach(holder -> {
-					Item item = holder.value().asItem();
-					if (item != Items.AIR)
-						breakOnFall.add(EmiStack.of(item));
-				});
+				List<EmiIngredient> breakOnFall = getBlocksInTag(Tweaks.BREAK_ON_FALL);
 				if (!breakOnFall.isEmpty())
 					addInfo(registry, EmiIngredient.of(breakOnFall), "break_on_fall", "break_on_fall");
 			}
@@ -248,7 +270,11 @@ public class ISOEmiPlugin implements EmiPlugin {
 				addInfo(registry, emiIngredientOf(Items.TOTEM_OF_UNDYING), "totem_of_undying", "totem_of_undying");
 			addInfo(registry, emiIngredientOf(Items.NOTE_BLOCK), "note_block",
 					Tweaks.lessRestrictiveNoteBlocks ? "note_block" : null,
-					Tweaks.reverseNoteBlockTuning ? "note_block.reverse_tuning" : null);
+					Tweaks.reverseNoteBlockTuning ? "note_block.reverse_tuning" : null,
+					Tweaks.exactNoteBlockTuning ? "note_block.exact_tuning" : null,
+					Tweaks.noteBlocksPlayOnLanding ? "note_block.landing" : null);
+			if (Tweaks.tridentsToggleLevers)
+				addInfo(registry, emiIngredientOf(Items.TRIDENT, Items.LEVER), "trident", "trident");
 			addInfo(registry, emiIngredientOf(Items.CACTUS), "cactus",
 					Tweaks.stableCacti ? "cactus" : null,
 					Tweaks.noCactusDamageIfDressed ? "cactus.dressed" : null);
@@ -267,6 +293,19 @@ public class ISOEmiPlugin implements EmiPlugin {
 		if (Villagers.isActive())
 			addInfo(registry, EmiIngredient.of(Villagers.CURE_ITEMS), "zombie_villager_cure", "zombie_villager_cure",
 					Villagers.convalescenceDuration > 0 ? "zombie_villager_cure.convalescence" : null);
+	}
+
+	/**
+	 * Returns the blocks in the tag that have an item
+	 */
+	private static List<EmiIngredient> getBlocksInTag(TagKey<Block> tag) {
+		List<EmiIngredient> blocks = new ArrayList<>();
+		BuiltInRegistries.BLOCK.getTagOrEmpty(tag).forEach(holder -> {
+			Item item = holder.value().asItem();
+			if (item != Items.AIR)
+				blocks.add(EmiStack.of(item));
+		});
+		return blocks;
 	}
 
 	/**

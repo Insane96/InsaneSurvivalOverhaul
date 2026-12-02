@@ -5,9 +5,14 @@ import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import insane96mcp.insanesurvivaloverhaul.module.misc.PotionsAndEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.ThrownPotion;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ThrownPotion.class)
 public class ThrownPotionMixin_PotionsAndEffects {
@@ -34,5 +39,21 @@ public class ThrownPotionMixin_PotionsAndEffects {
     @ModifyExpressionValue(method = "applySplash", at = @At(value = "MIXINEXTRAS:EXPRESSION"))
     public double insanesurvivaloverhaul$applySplashDistanceModifier(double original) {
         return PotionsAndEffects.streamlineSplashPotions() ? PotionsAndEffects.STREAMLINE_SPLASH_POTION_MULTIPLIER : original;
+    }
+
+    /**
+     * Makes non-living entities invisible, as vanilla only affects living ones.
+     */
+    @Inject(method = "applySplash", at = @At("TAIL"))
+    private void insanesurvivaloverhaul$splashInvisibilityOnInanimates(Iterable<MobEffectInstance> effects, @Nullable Entity hitEntity, CallbackInfo ci) {
+        PotionsAndEffects.splashInvisibilityOnInanimates((ThrownPotion) (Object) this, effects);
+    }
+
+    /**
+     * Splash Water Bottles make non-living entities visible again.
+     */
+    @Inject(method = "applyWater", at = @At("TAIL"))
+    private void insanesurvivaloverhaul$splashWaterOnInanimates(CallbackInfo ci) {
+        PotionsAndEffects.splashWaterOnInanimates((ThrownPotion) (Object) this);
     }
 }

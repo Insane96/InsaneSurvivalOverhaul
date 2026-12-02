@@ -12,6 +12,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.AbstractMinecartContainer;
 import net.minecraft.world.entity.vehicle.MinecartFurnace;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -41,12 +42,23 @@ public class Minecarts extends Feature {
 	 */
 	private static final double MAX_STEP_LENGTH = 0.4d;
 
+	/**
+	 * In vanilla, coal burns for 1600 ticks in furnaces and for 3600 in Furnace Minecarts.
+	 */
+	private static final double FURNACE_MINECART_FUEL_MULTIPLIER = 3600d / 1600d;
+	/**
+	 * Enough for a Lava Bucket even with the increased burn time of the Misc Tweaks data pack. Vanilla is 32000.
+	 */
+	private static final int FURNACE_MINECART_MAX_FUEL = 144000;
+
 	@Config(description = "If true, moving minecarts with entities in them and moving chest minecarts will force load chunks, allowing them to travel in unloaded chunks. Chunks are released as soon as the minecart stops, so a minecart stopped in an unloaded chunk won't move until that chunk is loaded again.")
 	public static Boolean entityAndChestMinecartsForceLoadChunks = true;
 	@Config(description = "If true, all minecarts move on rails at the same speed, whether they're empty, carrying an entity or containing items. In vanilla, minecarts with an entity move 25% slower but lose much less speed over time. Furnace Minecarts are not affected.")
 	public static Boolean uniformSpeed = true;
 	@Config(min = 0d, max = 1d, description = "How much speed minecarts keep each tick on rails, if 'Uniform speed' is enabled. Higher = they travel farther without powered rails. Vanilla is 0.997 with an entity, 0.96 when empty and from 0.98 (full) to 0.995 (empty) for Chest and Hopper Minecarts.")
 	public static Double uniformSpeedRetention = 0.997d;
+	@Config(description = "If true, Furnace Minecarts accept everything that burns in a Furnace, instead of only Coal and Charcoal, and can hold more fuel. The better the fuel, the longer it lasts.")
+	public static Boolean furnaceMinecartsAcceptAnyFuel = true;
 
 	/**
 	 * Tickets are owned by the minecart's UUID, so they never interfere with vanilla's forced chunks (e.g. /forceload).
@@ -71,6 +83,28 @@ public class Minecarts extends Feature {
 		return Feature.isEnabled(Minecarts.class)
 				&& uniformSpeed
 				&& !(minecart instanceof MinecartFurnace);
+	}
+
+	/**
+	 * Returns for how many ticks the item fuels Furnace Minecarts, 0 if it's not a fuel. Coal and Charcoal always last as in vanilla.
+	 */
+	public static int getFurnaceMinecartFuel(ItemStack stack, boolean isVanillaFuel, int vanillaTicks) {
+		if (isVanillaFuel)
+			return vanillaTicks;
+		if (!Feature.isEnabled(Minecarts.class)
+				|| !furnaceMinecartsAcceptAnyFuel)
+			return 0;
+		return (int) (stack.getBurnTime(null) * FURNACE_MINECART_FUEL_MULTIPLIER);
+	}
+
+	/**
+	 * An empty Furnace Minecart always accepts the fuel, even if it lasts longer than the limit (e.g. from other mods).
+	 */
+	public static int getFurnaceMinecartMaxFuel(int original, int fuelTicks) {
+		if (!Feature.isEnabled(Minecarts.class)
+				|| !furnaceMinecartsAcceptAnyFuel)
+			return original;
+		return Math.max(FURNACE_MINECART_MAX_FUEL, fuelTicks);
 	}
 
 	/**
