@@ -9,9 +9,11 @@ import insane96mcp.insanesurvivaloverhaul.module.misc.tweaks.TweaksClient;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.NoteBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -45,5 +47,16 @@ public abstract class NoteBlockMixin_Tweaks {
         }
         //xSpeed is the note color
         TweaksClient.addNoteParticle(pos, side, xSpeed);
+    }
+
+    /**
+     * Tuning while sneaking goes to the previous note instead of the next one.
+     */
+    @ModifyExpressionValue(method = "useWithoutItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;cycle(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Object;"))
+    private Object insanesurvivaloverhaul$reverseTuning(Object original, @Local(argsOnly = true) BlockState state, @Local(argsOnly = true) Player player) {
+        if (!Tweaks.isNoteBlockTuningReversed(player))
+            return original;
+        int notes = NoteBlock.NOTE.getPossibleValues().size();
+        return state.setValue(NoteBlock.NOTE, (state.getValue(NoteBlock.NOTE) + notes - 1) % notes);
     }
 }

@@ -31,6 +31,8 @@ public class Bows extends Feature {
 	public static Double crossbowInaccuracy = 0.2d;
 	@Config(description = "If true, arrows will not trigger invincibility frames, like Combat Test Snapshots")
 	public static Boolean noArrowInvincibilityFrames = true;
+	@Config(min = 0d, max = 1d, description = "How much speed arrows keep each tick while in water. Vanilla is 0.6, Tridents have 0.99")
+	public static Double arrowsWaterInertia = 0.9d;
 	//TODO Reduce arrow knockback when bow spamming
 
 	public static final DeferredHolder<Item, ShortbowItem> SHORTBOW = ISORegistries.ITEMS.register("shortbow", () -> new ShortbowItem(new Item.Properties().durability(127)));
@@ -53,6 +55,12 @@ public class Bows extends Feature {
 		if (!Feature.isEnabled(Bows.class))
 			return original;
 		return crossbowInaccuracy.floatValue();
+	}
+
+	public static float getArrowsWaterInertia(float original) {
+		if (!Feature.isEnabled(Bows.class))
+			return original;
+		return arrowsWaterInertia.floatValue();
 	}
 
 	@SubscribeEvent

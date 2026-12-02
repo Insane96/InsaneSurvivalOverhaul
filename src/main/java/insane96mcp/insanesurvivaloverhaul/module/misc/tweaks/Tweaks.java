@@ -21,7 +21,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.animal.Cat;
@@ -67,6 +69,7 @@ public class Tweaks extends Feature {
     }));
 
     public static final TagKey<Block> BREAK_ON_FALL = ISOBlockTagsProvider.create("break_on_fall");
+    public static final TagKey<Block> NO_SNEAK_BYPASS_BLACKLIST = ISOBlockTagsProvider.create("no_sneak_bypass_blacklist");
     public static final TagKey<Item> WORLD_IMMUNE = ISOItemTagsProvider.create("world_immune");
 
     @Config(description = "Falling on glass has a chance of breaking it. The higher the fall, the higher the chance. insanesurvivaloverhaul:fall_on_break block tag can be used to add more blocks that break when falling onto them.")
@@ -117,13 +120,24 @@ public class Tweaks extends Feature {
     @Config(description = "Punching a Note Block while sneaking in Creative plays it instead of breaking it.")
     public static Boolean playNoteBlocksInCreative = true;
 
+    @Config(description = "Tuning a Note Block while sneaking (with empty hands) lowers the pitch instead of raising it.")
+    public static Boolean reverseNoteBlockTuning = true;
+
     @Config(description = "Cacti no longer break when next to other blocks or lava, so they can be placed and can grow anywhere there's sand. Farms that rely on cacti breaking when growing next to a block no longer work. World generation is not affected.")
     public static Boolean stableCacti = true;
+
+    @Config(description = "Cacti no longer deal damage when touching their sides with a chestplate or when standing on them with boots")
+    public static Boolean noCactusDamageIfDressed = true;
+
+    @Config(description = "Sneaking no longer prevents the effects of walking on blocks (e.g. Magma Blocks damage, Turtle Eggs breaking, Slime Blocks slowdown). Blocks in the insanesurvivaloverhaul:no_sneak_bypass_blacklist block tag are not affected.")
+    public static Boolean noSneakBypass = true;
 
     /**
      * Item entities blink during these last ticks before despawning
      */
     public static final int DESPAWN_BLINK_TICKS = 200;
+    //Height of the collision shape of cacti, entities stand at this height
+    private static final double CACTUS_HEIGHT = 15d / 16d;
     //Sides checked for Less Restrictive Note Blocks, the first free one is used. Up first, as in vanilla
     private static final Direction[] NOTE_BLOCK_SIDES = {Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.DOWN};
 
@@ -136,6 +150,26 @@ public class Tweaks extends Feature {
      */
     public static boolean areCactiStable(LevelReader level) {
         return level instanceof Level && Feature.isEnabled(Tweaks.class) && stableCacti;
+    }
+
+    /**
+     * Returns true if the entity's armor protects it from the cactus at pos: boots when standing on it, chestplate when touching the sides
+     */
+    public static boolean isProtectedFromCactus(Entity entity, BlockPos pos) {
+        if (!Feature.isEnabled(Tweaks.class)
+                || !noCactusDamageIfDressed
+                || !(entity instanceof LivingEntity livingEntity))
+            return false;
+        boolean isOnTop = entity.getY() >= pos.getY() + CACTUS_HEIGHT - 1.0E-5d;
+        return !livingEntity.getItemBySlot(isOnTop ? EquipmentSlot.FEET : EquipmentSlot.CHEST).isEmpty();
+    }
+
+    public static boolean isSneakBypassPrevented(BlockState state) {
+        return Feature.isEnabled(Tweaks.class) && noSneakBypass && !state.is(NO_SNEAK_BYPASS_BLACKLIST);
+    }
+
+    public static boolean isNoteBlockTuningReversed(Player player) {
+        return Feature.isEnabled(Tweaks.class) && reverseNoteBlockTuning && player.isSecondaryUseActive();
     }
 
     public static boolean doHoneycombsDropFromFace() {

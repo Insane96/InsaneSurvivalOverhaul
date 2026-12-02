@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-23T08:01:53.0791771	Tags for minecraft:block mod id insanesurvivaloverhaul
+// 1.21.1	2026-12-02T19:52:07.1330255	Tags for minecraft:block mod id insanesurvivaloverhaul
 04cebeb2d742fe55d77908d1bb3829e25f9a8549 data/insanesurvivaloverhaul/tags/block/break_on_fall.json
 6dfa83db3fbbf26eed43a02c76785ea559daca31 data/insanesurvivaloverhaul/tags/block/can_scythe.json
 f3081a90ede721a500009f0839d228a8667fd262 data/insanesurvivaloverhaul/tags/block/depth_multiplier_blacklist.json
@@ -6,6 +6,7 @@ f3081a90ede721a500009f0839d228a8667fd262 data/insanesurvivaloverhaul/tags/block/
 8487d7b397b851933e60859c4adbe8d15830e94f data/insanesurvivaloverhaul/tags/block/harder_crops.json
 f3081a90ede721a500009f0839d228a8667fd262 data/insanesurvivaloverhaul/tags/block/hardness_blacklist.json
 980fb382e4e43127ab4f203ad91112e667aa2582 data/insanesurvivaloverhaul/tags/block/infested.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/insanesurvivaloverhaul/tags/block/no_sneak_bypass_blacklist.json
 858b4736f63a64046a40e9dbd025c709c79d7cb2 data/insanesurvivaloverhaul/tags/block/obsidians.json
 548833ed56d6bcdbb5ec3020a94bfba7c8d47310 data/insanesurvivaloverhaul/tags/block/ore_rocks.json
 6709e029dcdb781bc96e92c5e95ef69620b94c99 data/insanesurvivaloverhaul/tags/block/portal_corners.json

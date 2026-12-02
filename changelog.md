@@ -27,9 +27,18 @@
 * Items about to despawn blink during their last 10 seconds, faster and faster as despawn approaches (from Fabrication/Forgery mod)
 * Note Blocks play as long as any of their sides is not covered by a full block, not only when the block above is air. The note comes out of the free side (from Fabrication/Forgery mod)
 * Sneaking and punching a Note Block in Creative now plays it instead of breaking it (from Fabrication/Forgery mod)
+* Tuning a Note Block while sneaking (with empty hands) now goes to the previous note (from Fabrication/Forgery mod)
 * Cacti no longer break when next to other blocks or lava (from Fabrication/Forgery mod)
   * Farms that rely on cacti breaking when growing next to a block no longer work
+* Cacti no longer hurt when touching their sides with a chestplate or when standing on them with boots (from Fabrication/Forgery mod)
+* Sneaking no longer prevents the effects of walking on blocks (from Fabrication/Forgery mod)
+  * Magma Blocks hurt, Turtle Eggs can break, Slime Blocks slow down and Redstone Ores light up even when sneaking
+  * Blocks in the `insanesurvivaloverhaul:no_sneak_bypass_blacklist` block tag are not affected
+* Water and Powder Snow poured into cauldrons now evaporate in the Nether (from Fabrication/Forgery mod)
+* Arrows are slowed down much less by water (from Fabrication/Forgery mod)
+* Ghasts outside the Nether now scream, with a sound unused in vanilla (from Fabrication/Forgery mod)
 * Silverfish now play their step sound, unused in vanilla (from Fabrication/Forgery mod)
+* Shulker bullets stop following their target and fall when the Shulker that shot them dies (inspired by Fabrication/Forgery mod)
 * Minecarts
   * All minecarts (except Furnace Minecarts) now move at the same speed, whether they're empty, full or carrying someone
     * Minecarts with someone in them are faster on powered rails (Golden: 16 -> 20 blocks per second, Copper: 6.4 -> 8)
@@ -56,6 +65,7 @@
 * Fixed Bundles' tooltip showing a max of 64 items even with increased stack sizes (now shows the max calculated from Stack Sizes feature)
 * Fixed the hand sometimes not swinging when using Bone Meal on Cacti, Sugar Canes, Dirt and Farmland
 * Fixed Bone Meal being wasted on plants that can't grow, like Cacti and Sugar Canes at max height or Cave Vines with berries
+* Fixed Rune Enchanting's Sweeping Edge Rune not being disabled by the Sweep Overhaul data pack: it could still be found, even if it can't be applied to any item
 
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords

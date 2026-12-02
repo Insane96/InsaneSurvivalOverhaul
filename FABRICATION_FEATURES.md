@@ -16,35 +16,6 @@ Source: https://falsehoodmc.github.io/ (Fabrication for Fabric, Forgery for Forg
 
 ## Server (161)
 
-### Fixes
-
-| Feature | Description | ISO |
-|---|---|---|
-| Stable Cacti Break Vanilla Compat | Also no breaking when growing next to blocks (breaks cactus farms). | |
-| Silverfish Step | Silverfish play their step sound. | |
-
-### Utility
-
-| Feature | Description | ISO |
-|---|---|---|
-| Ping Privacy | No server list ping data to IPs that didn't log in recently. | |
-
-### Tweaks
-
-| Feature | Description | ISO |
-|---|---|---|
-| Arrows Work In Water | Less arrow drag underwater. | `Bows` |
-| Bush Walk Doesn't Hurt When Sneaking | ... when sneaking. | `Berries` |
-| Bush Walk Doesn't Hurt With Armor | ... with leggings and boots. | `Berries` |
-| Cactus Brush Doesn't Hurt With Chest | Touching a cactus side doesn't hurt with a chestplate. | |
-| Cactus Walk Doesn't Hurt With Boots | Standing on a cactus doesn't hurt with boots. | |
-| Cracking Spawn Eggs | Spawn eggs crack with particles and sound. | |
-| Ghast Panic | Ghasts outside the Nether play the unused scream. | |
-| Nether Cauldron | Water poured into a cauldron in the Nether evaporates. | `Nether` |
-| No Sneak Bypass | Blocks that ignore sneaking players (magma, etc.) affect them. | |
-| Reverse Note Block Tuning | Sneak-tuning lowers the pitch. | |
-| Shulker Bullets Despawn On Death | Bullets vanish when their shulker dies. | |
-
 ### Minor Mechanics
 
 | Feature | Description | ISO |
