@@ -1,5 +1,18 @@
 # Upcoming
 * Reduced Ghostly duration
+* Added Client Fixes in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
+  * Animated textures no longer animate while the game is paused
+  * Enchantment and effect levels above X are shown as roman numerals instead of the raw translation key, and effects above level X show their level in the inventory
+  * Item breaking particles are tinted like the item (e.g. dyed leather armor)
+  * Upwards bubble columns pop with particles and sounds at the water surface
+  * End Portals render their sides when exposed
+  * The Nether Portal overlay is shown even with Nausea
+  * Ghasts swell up while charging a fireball, like in Beta
+  * Minecarts, boats and other non-living entities flagged as invisible are no longer rendered
+  * Pasting multiple lines in a sign fills the following lines, and Ctrl+Shift+C copies all the sign lines
+  * The player in the inventory keeps following the cursor outside the game window
+  * Inventories can be opened while standing in a Nether Portal
+  * Menus are no longer capped at 60 FPS
 
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords
