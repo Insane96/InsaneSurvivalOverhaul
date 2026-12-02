@@ -45,40 +45,22 @@
             "entries": [
                 {
                     "type": "minecraft:item",
-                    "name": "minecraft:spider_eye",
-                    "functions": [
-                        {
-                            "function": "minecraft:set_count",
-                            "count": {
-                                "type": "minecraft:uniform",
-                                "min": -1,
-                                "max": 1
-                            },
-                            "add": false
-                        },
-                        {
-                            "function": "minecraft:set_count",
-                            "count": 1,
-                            "add": true,
-                            "conditions": [
-                                {
-                                    "condition": "minecraft:random_chance_with_enchanted_bonus",
-                                    "enchantment": "minecraft:looting",
-                                    "unenchanted_chance": 0,
-                                    "enchanted_chance": {
-                                        "type": "minecraft:linear",
-                                        "base": 0.333,
-                                        "per_level_above_first": 0.333
-                                    }
-                                }
-                            ]
-                        }
-                    ]
+                    "name": "minecraft:spider_eye"
                 }
             ],
             "conditions": [
                 {
                     "condition": "minecraft:killed_by_player"
+                },
+                {
+                    "condition": "minecraft:random_chance_with_enchanted_bonus",
+                    "enchantment": "minecraft:looting",
+                    "unenchanted_chance": 0.333,
+                    "enchanted_chance": {
+                        "type": "minecraft:linear",
+                        "base": 0.483,
+                        "per_level_above_first": 0.15
+                    }
                 }
             ]
         }
