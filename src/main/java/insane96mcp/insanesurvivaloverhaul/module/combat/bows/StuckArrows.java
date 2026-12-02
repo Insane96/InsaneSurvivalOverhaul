@@ -18,9 +18,10 @@ import net.minecraft.world.item.ArrowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 
 @LoadFeature(module = ISOModules.COMBAT,
 		description = "Mobs hit by pickupable arrows remember them, and drop a percentage of those arrows on death. Any arrow type is dropped back as a normal arrow.")
@@ -60,8 +61,9 @@ public class StuckArrows extends Feature {
 		ModNBTData.put(mob, STUCK_ARROWS, stuckArrows);
 	}
 
-	@SubscribeEvent
-	public void onEntityDeath(LivingDeathEvent event) {
+	//HIGH so that other mods can change or collect the arrows like any other drop
+	@SubscribeEvent(priority = EventPriority.HIGH)
+	public void onEntityDrops(LivingDropsEvent event) {
 		if (!this.isEnabled()
 				|| !(event.getEntity() instanceof Mob mob)
 				|| mob.level().isClientSide
@@ -82,7 +84,7 @@ public class StuckArrows extends Feature {
 				continue;
 			ItemEntity item = new ItemEntity(level, mob.getX(), mob.getY(), mob.getZ(), stack);
 			item.setDefaultPickUpDelay();
-			level.addFreshEntity(item);
+			event.getDrops().add(item);
 		}
 	}
 }
