@@ -47,25 +47,6 @@ Source: https://falsehoodmc.github.io/ (Fabrication for Fabric, Forgery for Forg
 
 ## Client (62)
 
-### Fixes
-
-| Feature | Description | ISO |
-|---|---|---|
-| Better Pause Freezing | Animated textures stop while paused. | |
-| Boundless Levels | Roman numerals for potion/enchant levels of any size. | |
-| Colored Crack Particles | Item crack particles honor item tint (e.g. dyed leather). | |
-| Bubble Column Pop | Bubble columns pop with particle and sound at the top. | |
-| Fix End Portal Render | End portal renders from every side. | |
-| Fix Nether Portal Nausea | Portal overlay still rendered while having Nausea. | `Nausea` |
-| Ghast Charging | Restores the ghast "charging" face before shooting. | |
-| Inanimates Can Be Invisible | Non-living entities honor the invisible flag. | |
-| Multiline Sign Paste | Paste multiple lines into a sign; Shift+copy copies all lines. | |
-| No Night Vision Flashing | Night Vision fades out instead of flashing. | `Light` |
-| Omniscent Player | Inventory player model follows the cursor outside the window too. | |
-| Open Inventories in Nether Portals | Inventories can be opened while standing in a portal. | |
-| Uncap Menu FPS | Menus use the normal FPS cap instead of 60. | |
-| Use Player List Name In Tag | Name tags use the player list name (nickname mods). | |
-
 ### Utility
 
 | Feature | Description | ISO |

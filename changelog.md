@@ -14,6 +14,12 @@
   * The player in the inventory keeps following the cursor outside the game window
   * Inventories can be opened while standing in a Nether Portal
   * Menus are no longer capped at 60 FPS
+* Added Client Utility in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
+  * Player chat messages support markdown: `**bold**` or `__bold__`, `*italic*` or `_italic_`, `~underline~` and `~~strikethrough~~`
+  * Links in player chat messages can be clicked
+  * Pressing Enter applies the highlighted command suggestion before sending the command
+  * Right clicking a text field clears it
+  * Bee Nests and Beehives show how many bees they contain in the tooltip
 
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords
