@@ -3,6 +3,7 @@
     "entries": [
         "insanesurvivaloverhaul:reduced_no_player_kill_drop",
         "insanesurvivaloverhaul:bogged_extra_drops",
+        "insanesurvivaloverhaul:no_iron_ingot_from_zombie",
         "insanesurvivaloverhaul:snow_golem_pumpkin_drop"
     ]
 }

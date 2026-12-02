@@ -48,6 +48,7 @@
 * Shears can now be used on saddled Pigs and Striders to take the Saddle back (inspired by Fabrication/Forgery mod)
 * Splash Potions of Invisibility now also make Item Frames, Armor Stands, Minecarts, Boats and other objects invisible, until they get wet from water, rain or a Splash Water Bottle (from Fabrication/Forgery mod)
 * Thrown Tridents now toggle the Levers they hit (from Fabrication/Forgery mod)
+* Thrown Ender Pearls now break after 30 seconds or when the chunk they're in is unloaded, so they can no longer be stored to teleport later, e.g. in bubble columns (inspired by Fabrication/Forgery mod)
 * Breaking a double slab while sneaking only breaks the half you're looking at, in half the time (inspired by Fabrication/Forgery mod)
 * Using a Shovel on snow now removes one layer at a time, without consuming durability (inspired by Fabrication/Forgery mod)
 * Minecarts
@@ -72,8 +73,12 @@
   * Looting now increases the chance to get Spider Eyes (Spiders and Cave Spiders) and Magma Cream by 15% per level, instead of the amount dropped
   * Reduced Wither Skeleton Skull drop chance (15% -> 10%, still +5% per level of Looting)
   * Snow Golems no longer drop reduced loot if not killed by a player
+  * Zombies no longer drop Iron Ingots
+* Crops Data Pack
+  * Zombies no longer drop Iron Ingots in place of Carrots and Potatoes
 * Arrows stuck in mobs and name tags are now dropped with the mob's other drops, so other mods can change or collect them (e.g. Rune Enchanting's Telekinesis)
 * Mobs that turn into another mob now keep the name tag and drop it on death, instead of losing it. Villagers turned into Zombie Villagers no longer drop it when they're killed
+* Fixed Iron Golems not dropping Iron Ingots when killed by a player with arrows, thrown tridents or other projectiles
 * Fixed Bundles' tooltip showing a max of 64 items even with increased stack sizes (now shows the max calculated from Stack Sizes feature)
 * Fixed the hand sometimes not swinging when using Bone Meal on Cacti, Sugar Canes, Dirt and Farmland
 * Fixed Bone Meal being wasted on plants that can't grow, like Cacti and Sugar Canes at max height or Cave Vines with berries

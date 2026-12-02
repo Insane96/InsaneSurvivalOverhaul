@@ -1,0 +1,14 @@
+{
+  "type": "insanelib:drop_multiplier",
+  "conditions": [
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type": "minecraft:zombie"
+      }
+    }
+  ],
+  "item": "minecraft:carrot",
+  "multiplier": 0.0
+}
