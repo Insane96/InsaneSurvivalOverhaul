@@ -20,6 +20,7 @@ import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.Cloth;
 import insane96mcp.insanesurvivaloverhaul.module.world.Berries;
 import insane96mcp.insanesurvivaloverhaul.module.world.CyanFlower;
+import insane96mcp.insanesurvivaloverhaul.module.world.Sextant;
 import insane96mcp.insanesurvivaloverhaul.module.world.coalfire.CoalFire;
 import insane96mcp.insanesurvivaloverhaul.setup.SimpleBlockWithItem;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -117,6 +118,8 @@ public class ISOItemModelsProvider extends ItemModelProvider {
         basicItem(Pouch.ITEM.get());
 
         basicItem(RepairKits.ITEM.get());
+
+        basicItem(Sextant.ITEM.get());
 
         blockItem(BigOreVeins.IRON_ORE_ROCK);
         blockItem(BigOreVeins.GOLD_ORE_ROCK);

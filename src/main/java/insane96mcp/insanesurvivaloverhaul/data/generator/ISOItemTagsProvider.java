@@ -10,6 +10,7 @@ import insane96mcp.insanesurvivaloverhaul.module.farming.crops.Crops;
 import insane96mcp.insanesurvivaloverhaul.module.hungerhealth.fooddrinks.FoodDrinks;
 import insane96mcp.insanesurvivaloverhaul.module.items.CopperEquipment;
 import insane96mcp.insanesurvivaloverhaul.module.items.dagger.DaggerEquipment;
+import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
 import insane96mcp.insanesurvivaloverhaul.module.items.stacksizes.StackSizes;
 import insane96mcp.insanesurvivaloverhaul.module.items.unvanishableitems.UnvanishableItems;
 import insane96mcp.insanesurvivaloverhaul.module.mining.beegoreveins.BigOreVeins;
@@ -20,6 +21,7 @@ import insane96mcp.insanesurvivaloverhaul.module.movement.TerrainSlowdown;
 import insane96mcp.insanesurvivaloverhaul.module.respawn.echopillar.EchoPillar;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.Tiredness;
 import insane96mcp.insanesurvivaloverhaul.module.world.CyanFlower;
+import insane96mcp.insanesurvivaloverhaul.module.world.Sextant;
 import insane96mcp.insanesurvivaloverhaul.module.world.spawners.Spawners;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import net.minecraft.core.HolderLookup;
@@ -193,6 +195,12 @@ public class ISOItemTagsProvider extends ItemTagsProvider {
         //The Amethyst Repair pack's tag is an explicit list of metal equipment, so the metal daggers must be added here.
         tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("experiencetweaks", "repairable_with_amethyst")))
                 .add(DaggerEquipment.COPPER_DAGGER.get(), DaggerEquipment.IRON_DAGGER.get(), DaggerEquipment.GOLDEN_DAGGER.get(), DaggerEquipment.DIAMOND_DAGGER.get(), DaggerEquipment.NETHERITE_DAGGER.get());
+
+        //Item & Block Info Hud integration (only relevant if the mod is installed, harmless otherwise)
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("itemblockinfohud", "biome")))
+                .add(Sextant.ITEM.get());
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("itemblockinfohud", "searchable_containers")))
+                .add(Pouch.ITEM.get());
 
         tag(ItemTooltips.HAS_TOOLTIP)
                 .add(Items.ARROW, Items.SPECTRAL_ARROW, FletchingFeature.QUARTZ_ARROW_ITEM.get(), FletchingFeature.DIAMOND_ARROW_ITEM.get(),

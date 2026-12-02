@@ -28,6 +28,7 @@ import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
 import insane96mcp.insanesurvivaloverhaul.module.respawn.echopillar.EchoPillar;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.Cloth;
 import insane96mcp.insanesurvivaloverhaul.module.world.CyanFlower;
+import insane96mcp.insanesurvivaloverhaul.module.world.Sextant;
 import insane96mcp.insanesurvivaloverhaul.module.world.coalfire.CoalFire;
 import insane96mcp.insanesurvivaloverhaul.setup.ISORegistries;
 import net.minecraft.client.Minecraft;
@@ -85,6 +86,9 @@ public class Client {
             }
             if (Feature.isEnabled(Pouch.class)) {
                 addAfter(event, Items.LEAD, Pouch.ITEM);
+            }
+            if (Feature.isEnabled(Sextant.class)) {
+                addAfter(event, Items.CLOCK, Sextant.ITEM);
             }
             if (Feature.isEnabled(RepairKits.class) && Minecraft.getInstance().level != null) {
                 // Discover every crafted repair kit variant (any material, from any recipe - including ones

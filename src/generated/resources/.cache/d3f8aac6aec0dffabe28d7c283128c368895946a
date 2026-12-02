@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-01T12:13:18.3038318	Tags for minecraft:item mod id insanesurvivaloverhaul
+// 1.21.1	2026-12-02T17:28:33.1308608	Tags for minecraft:item mod id insanesurvivaloverhaul
 eafef6758f2e2535828471f2be608627913b243e data/experiencetweaks/tags/item/repairable_with_amethyst.json
 7dbc2ae8033f0e4cd5cde3eaf6fe9605e0a19c52 data/insanelib/tags/item/equipment/weapons/copper.json
 9aa430bfa457fc4aeb5a996bd48ddf1ce04a8b98 data/insanelib/tags/item/equipment/weapons/diamond.json
@@ -37,6 +37,8 @@ a9571c9fcea1548bb1be93a0b9ae2839848d9ad4 data/insanesurvivaloverhaul/tags/item/s
 a3073b71c5d9eb0a78ba6f96b43719609acd9ec0 data/insanesurvivaloverhaul/tags/item/stonecutter_reverse_blacklist.json
 987f8109cd35fad4433a84cac08449090260f4ef data/insanesurvivaloverhaul/tags/item/world_immune.json
 cd5800ed49fc5b0c8ea29ea2ef55dc7b98f3808b data/insanesurvivaloverhaul/tags/item/zombie_villager_cure_items.json
+af12d9d618ae94f1aa7ae30844372aa4587417a2 data/itemblockinfohud/tags/item/biome.json
+260a18a9fb4f37dcf8a1abdf71ba30de159ad1a3 data/itemblockinfohud/tags/item/searchable_containers.json
 92378dd4456942cf63f6914b781e08d5a5ad2952 data/minecraft/tags/item/arrows.json
 aa78a9c190fd626f2cb08a2f04dbb0ed3ba97155 data/minecraft/tags/item/axes.json
 c95919a27e2f4a9b5d363df28d15a2cdb0a8dc10 data/minecraft/tags/item/chest_armor.json

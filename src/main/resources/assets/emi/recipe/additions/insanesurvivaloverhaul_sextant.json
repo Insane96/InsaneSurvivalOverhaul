@@ -1,0 +1,9 @@
+{
+    "type": "emi:info",
+    "stacks": [
+        "item:insanesurvivaloverhaul:sextant"
+    ],
+    "text": [
+        "emi.info.insanesurvivaloverhaul.sextant"
+    ]
+}
