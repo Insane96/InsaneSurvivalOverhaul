@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.tags.CatVariantTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
@@ -30,25 +31,27 @@ import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.Ocelot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.BeehiveBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.EffectCures;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingUseTotemEvent;
@@ -123,6 +126,15 @@ public class Tweaks extends Feature {
     @Config(description = "Tuning a Note Block while sneaking (with empty hands) lowers the pitch instead of raising it.")
     public static Boolean reverseNoteBlockTuning = true;
 
+    @Config(description = "Using Sticks on a Note Block tunes it to the note matching the amount of Sticks in the stack: 1 Stick is the lowest note, 25 (or more) the highest. Sticks are not consumed.")
+    public static Boolean exactNoteBlockTuning = true;
+
+    @Config(description = "Note Blocks play, and trigger the Observers facing them, when something lands on them. The higher the fall, the louder the note.")
+    public static Boolean noteBlocksPlayOnLanding = true;
+
+    @Config(description = "Thrown Tridents toggle the Levers they hit")
+    public static Boolean tridentsToggleLevers = true;
+
     @Config(description = "Cacti no longer break when next to other blocks or lava, so they can be placed and can grow anywhere there's sand. Farms that rely on cacti breaking when growing next to a block no longer work. World generation is not affected.")
     public static Boolean stableCacti = true;
 
@@ -140,6 +152,14 @@ public class Tweaks extends Feature {
     private static final double CACTUS_HEIGHT = 15d / 16d;
     //Sides checked for Less Restrictive Note Blocks, the first free one is used. Up first, as in vanilla
     private static final Direction[] NOTE_BLOCK_SIDES = {Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.DOWN};
+    //The block event parameter is synced as an unsigned byte: the lowest 3 bits are the free side, the other 5 the volume
+    private static final int NOTE_BLOCK_SIDE_BITS = 3;
+    private static final int NOTE_BLOCK_SIDE_MASK = (1 << NOTE_BLOCK_SIDE_BITS) - 1;
+    private static final int NOTE_BLOCK_MAX_VOLUME = 31;
+    //Stepping down from slabs doesn't play note blocks, jumping on them does
+    private static final float NOTE_BLOCK_MIN_FALL_DISTANCE = 0.75f;
+    //At this fall distance note blocks play at their normal volume
+    private static final float NOTE_BLOCK_MAX_FALL_DISTANCE = 8f;
 
     public static boolean areEyesOfEnderUnbreakable() {
         return Feature.isEnabled(Tweaks.class) && unbreakableEyesOfEnder;
@@ -234,9 +254,67 @@ public class Tweaks extends Feature {
      */
     @Nullable
     public static Direction decodeNoteBlockFreeSide(int param) {
-        if (param <= 0 || param > 6)
+        int side = param & NOTE_BLOCK_SIDE_MASK;
+        if (side == 0 || side > 6)
             return null;
-        return Direction.from3DDataValue(param - 1);
+        return Direction.from3DDataValue(side - 1);
+    }
+
+    /**
+     * Returns the volume encoded in the block event parameter by landing on the note block, or the original one if it was played in any other way
+     */
+    public static float getNoteBlockVolume(float original, int param) {
+        int volume = param >> NOTE_BLOCK_SIDE_BITS;
+        return volume <= 0 ? original : original * Math.min(volume, NOTE_BLOCK_MAX_VOLUME) / NOTE_BLOCK_MAX_VOLUME;
+    }
+
+    /**
+     * Plays the note block an entity landed on, with a volume based on the fall distance, and triggers the observers facing it
+     */
+    public static void onLandOnNoteBlock(Level level, BlockPos pos, BlockState state, Entity entity, float fallDistance) {
+        if (level.isClientSide
+                || fallDistance < NOTE_BLOCK_MIN_FALL_DISTANCE
+                || !Feature.isEnabled(Tweaks.class)
+                || !noteBlocksPlayOnLanding)
+            return;
+
+        //Same conditions as when played in any other way
+        if (state.getValue(NoteBlock.INSTRUMENT).worksAboveNoteBlock()
+                || level.getBlockState(pos.above()).isAir()
+                || getNoteBlockFreeSide(level, pos) != null) {
+            int volume = Mth.clamp(Math.round(fallDistance / NOTE_BLOCK_MAX_FALL_DISTANCE * NOTE_BLOCK_MAX_VOLUME), 1, NOTE_BLOCK_MAX_VOLUME);
+            level.blockEvent(pos, state.getBlock(), 0, encodeNoteBlockFreeSide(level, pos) | volume << NOTE_BLOCK_SIDE_BITS);
+            level.gameEvent(entity, GameEvent.NOTE_BLOCK_PLAY, pos);
+            if (entity instanceof Player player)
+                player.awardStat(Stats.PLAY_NOTEBLOCK);
+        }
+
+        //The state of the note block doesn't change, so observers must be notified manually
+        for (Direction direction : Direction.values()) {
+            BlockPos observerPos = pos.relative(direction);
+            BlockState observerState = level.getBlockState(observerPos);
+            if (observerState.getBlock() instanceof ObserverBlock)
+                observerState.updateShape(direction.getOpposite(), state, level, observerPos, pos);
+        }
+    }
+
+    public static boolean canTuneNoteBlockWith(ItemStack stack) {
+        return Feature.isEnabled(Tweaks.class) && exactNoteBlockTuning && stack.is(Items.STICK);
+    }
+
+    /**
+     * Returns the note matching the amount of sticks: 1 is the lowest one
+     */
+    public static int getExactNote(ItemStack sticks) {
+        return Math.min(sticks.getCount(), NoteBlock.NOTE.getPossibleValues().size()) - 1;
+    }
+
+    /**
+     * Tells the player which note and instrument the note block they've just tuned or punched is set to
+     */
+    public static void sendNote(@Nullable Entity entity, BlockState state) {
+        if (Feature.isEnabled(Tweaks.class) && entity instanceof ServerPlayer player)
+            PacketDistributor.sendToPlayer(player, new ClientboundNoteBlockPacket(state.getValue(NoteBlock.NOTE), state.getValue(NoteBlock.INSTRUMENT)));
     }
 
     /**
@@ -297,6 +375,28 @@ public class Tweaks extends Feature {
         event.setCanceled(true);
         //Only plays on the server
         state.attack(event.getLevel(), event.getPos(), event.getEntity());
+    }
+
+    /**
+     * Levers have no collision, so tridents go through them and hit the block they're attached to
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onTridentImpact(ProjectileImpactEvent event) {
+        if (!this.isEnabled()
+                || !tridentsToggleLevers
+                || !(event.getProjectile() instanceof ThrownTrident trident)
+                || trident.level().isClientSide
+                || !(event.getRayTraceResult() instanceof BlockHitResult hitResult))
+            return;
+
+        Level level = trident.level();
+        BlockPos pos = hitResult.getBlockPos().relative(hitResult.getDirection());
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof LeverBlock lever)
+                || !trident.mayInteract(level, pos)
+                || !state.getShape(level, pos).bounds().move(pos).inflate(1d / 16d).contains(hitResult.getLocation()))
+            return;
+        lever.pull(state, level, pos, null);
     }
 
     public static boolean discreteNameTags = true;

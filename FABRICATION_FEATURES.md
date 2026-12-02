@@ -20,19 +20,7 @@ Source: https://falsehoodmc.github.io/ (Fabrication for Fabric, Forgery for Forg
 
 | Feature | Description | ISO |
 |---|---|---|
-| Cactus Punching Hurts | Breaking cactus barehanded hurts. | |
-| Exact Note Block Tuning | Right-click with N sticks sets pitch N-1. | |
-| Collision Based Landing Pos | More accurate "block below" (e.g. slime block edges). | Already vanilla? |
 | Spiders Can't Climb While Wet | Wet spiders can't climb. | `BetterClimbable` |
-| Spiders Can't Climb Glazed Terracotta | Spiders can't climb glazed terracotta. | `BetterClimbable` |
-| Furnace Minecart Accepts Any Fuel | Any furnace fuel works. | `Minecarts` |
-| Gradual Block Breaking | Snow layers and double slabs break one layer at a time. | |
-| Invisibility Splash On Inanimates | Invisibility splash makes minecarts/arrows/etc. invisible until wet. | |
-| Note Block Notes | Shows the note name and octave when tuning/playing. | |
-| Note Blocks Play On Landing | Landing on a note block plays it, louder from higher. | |
-| Spreadable Moss | Bone meal on stone near moss spreads moss. | `BoneMeal` isn't this already a thing? |
-| Tridents Activate Levers | Thrown tridents toggle levers. | |
-| Unsaddle Creatures | Shift+right-click empty hand removes a pig/strider saddle. | |
 
 ### Mechanics
 

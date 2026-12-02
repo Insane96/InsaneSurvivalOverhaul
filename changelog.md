@@ -28,6 +28,10 @@
 * Note Blocks play as long as any of their sides is not covered by a full block, not only when the block above is air. The note comes out of the free side (from Fabrication/Forgery mod)
 * Sneaking and punching a Note Block in Creative now plays it instead of breaking it (from Fabrication/Forgery mod)
 * Tuning a Note Block while sneaking (with empty hands) now goes to the previous note (from Fabrication/Forgery mod)
+* Using Sticks on a Note Block tunes it to an exact note: 1 Stick is the lowest note, 25 the highest. Sticks are not consumed (from Fabrication/Forgery mod)
+* Tuning or punching a Note Block shows its note and instrument above the hotbar (from Fabrication/Forgery mod)
+  * Notes are called C, D, E... or Do, Re, Mi... based on the language of the system (not the one of the game). Can be changed in the client config
+* Note Blocks now play, and trigger the Observers facing them, when something lands on them. The higher the fall, the louder the note (from Fabrication/Forgery mod)
 * Cacti no longer break when next to other blocks or lava (from Fabrication/Forgery mod)
   * Farms that rely on cacti breaking when growing next to a block no longer work
 * Cacti no longer hurt when touching their sides with a chestplate or when standing on them with boots (from Fabrication/Forgery mod)
@@ -39,7 +43,15 @@
 * Ghasts outside the Nether now scream, with a sound unused in vanilla (from Fabrication/Forgery mod)
 * Silverfish now play their step sound, unused in vanilla (from Fabrication/Forgery mod)
 * Shulker bullets stop following their target and fall when the Shulker that shot them dies (inspired by Fabrication/Forgery mod)
+* Spiders can't climb Glazed Terracotta, a single row in a wall is enough to stop them (from Fabrication/Forgery mod)
+  * The `insanesurvivaloverhaul:spiders_cant_climb` block tag can be used to change the blocks
+* Shears can now be used on saddled Pigs and Striders to take the Saddle back (inspired by Fabrication/Forgery mod)
+* Splash Potions of Invisibility now also make Item Frames, Armor Stands, Minecarts, Boats and other objects invisible, until they get wet from water, rain or a Splash Water Bottle (from Fabrication/Forgery mod)
+* Thrown Tridents now toggle the Levers they hit (from Fabrication/Forgery mod)
+* Breaking a double slab while sneaking only breaks the half you're looking at, in half the time (inspired by Fabrication/Forgery mod)
+* Using a Shovel on snow now removes one layer at a time, without consuming durability (inspired by Fabrication/Forgery mod)
 * Minecarts
+  * Furnace Minecarts now accept anything that burns in a Furnace as fuel, and can hold more of it. The better the fuel, the longer it lasts (from Fabrication/Forgery mod)
   * All minecarts (except Furnace Minecarts) now move at the same speed, whether they're empty, full or carrying someone
     * Minecarts with someone in them are faster on powered rails (Golden: 16 -> 20 blocks per second, Copper: 6.4 -> 8)
     * Empty, Chest, Hopper and TNT Minecarts travel much farther without powered rails

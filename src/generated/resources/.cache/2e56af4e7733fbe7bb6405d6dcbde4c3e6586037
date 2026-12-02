@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T19:52:07.1330255	Tags for minecraft:block mod id insanesurvivaloverhaul
+// 1.21.1	2026-12-02T21:00:11.3076802	Tags for minecraft:block mod id insanesurvivaloverhaul
 04cebeb2d742fe55d77908d1bb3829e25f9a8549 data/insanesurvivaloverhaul/tags/block/break_on_fall.json
 6dfa83db3fbbf26eed43a02c76785ea559daca31 data/insanesurvivaloverhaul/tags/block/can_scythe.json
 f3081a90ede721a500009f0839d228a8667fd262 data/insanesurvivaloverhaul/tags/block/depth_multiplier_blacklist.json
@@ -12,6 +12,7 @@ f3081a90ede721a500009f0839d228a8667fd262 data/insanesurvivaloverhaul/tags/block/
 6709e029dcdb781bc96e92c5e95ef69620b94c99 data/insanesurvivaloverhaul/tags/block/portal_corners.json
 63fede5e6a8e994ddd505d6664d5af45e6beb06a data/insanesurvivaloverhaul/tags/block/skulls.json
 efb3ca1f32daa2cf5586ec3e635381b706ee9e0f data/insanesurvivaloverhaul/tags/block/sleeping_blocks.json
+ffdac96261356c83f425d9c6cfcf8fa14a1f56df data/insanesurvivaloverhaul/tags/block/spiders_cant_climb.json
 c7f1f90f3bebe72de88b030a493b6a9b48885d99 data/insanesurvivaloverhaul/tags/block/structures/echo_pillar/blocks_to_rot.json
 aa3f45a2b63092c7414f468979a4e4080571be8b data/insanesurvivaloverhaul/tags/block/tall_grass.json
 4ad81a842a3cc78e8cf94502c28e588246330fc3 data/minecraft/tags/block/mineable/axe.json

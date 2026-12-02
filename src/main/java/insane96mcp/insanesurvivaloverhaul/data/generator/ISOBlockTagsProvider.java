@@ -10,6 +10,7 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.blockhardness.BlockHardn
 import insane96mcp.insanesurvivaloverhaul.module.misc.beacon.BeaconFeature;
 import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockFeature;
 import insane96mcp.insanesurvivaloverhaul.module.misc.tweaks.Tweaks;
+import insane96mcp.insanesurvivaloverhaul.module.mobs.MiscMobs;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.spawning.Spawning;
 import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
 import insane96mcp.insanesurvivaloverhaul.module.respawn.echopillar.EchoPillar;
@@ -84,6 +85,8 @@ public class ISOBlockTagsProvider extends BlockTagsProvider {
         tag(Tweaks.BREAK_ON_FALL)
                 .addTags(Tags.Blocks.GLASS_BLOCKS, BlockTags.LEAVES);
         tag(Tweaks.NO_SNEAK_BYPASS_BLACKLIST);
+        tag(MiscMobs.SPIDERS_CANT_CLIMB)
+                .addTag(Tags.Blocks.GLAZED_TERRACOTTAS);
         tag(TALL_GRASS)
                 .add(Blocks.SHORT_GRASS).add(Blocks.TALL_GRASS).add(Blocks.FERN).add(Blocks.LARGE_FERN);
 
