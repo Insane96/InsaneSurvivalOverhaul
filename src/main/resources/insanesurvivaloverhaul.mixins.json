@@ -71,6 +71,7 @@
         "module.hungerhealth.fooddrinks.SmeltItemFunctionMixin_FoodDrink",
         "module.hungerhealth.healthregenhunger.FoodDataMixin_HealthRegenHunger",
         "module.hungerhealth.healthregenhunger.PlayerMixin_HealthRegenHunger",
+        "module.item.BundleItemMixin_StackSizes",
         "module.item.ShulkerBoxBlockMixin_ShulkerBoxes",
         "module.item.enchantedrestrictions.AbstractCookingRecipeMixin_EnchantedItemsRestrictions",
         "module.item.enchantedrestrictions.ShapedRecipeMixin_EnchantedItemsRestrictions",

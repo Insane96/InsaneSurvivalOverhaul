@@ -44,6 +44,16 @@ public class StackSizes extends Feature {
         });
     }
 
+    /**
+     * @return the fullness shown in the tooltip of a full bundle: the vanilla one scaled by the highest between the item
+     * and block multipliers, so that an item with the highest max stack size counts as 1
+     */
+    public static int getBundleTooltipMax(int vanillaMax) {
+        if (!isEnabled(StackSizes.class))
+            return vanillaMax;
+        return Mth.clamp((int) Math.round(vanillaMax * Math.max(itemStackMultiplier, blockStackMultiplier)), 1, ItemComponentsFeature.getStackLimit());
+    }
+
     private static void processItemStackSizes(Map<Item, DataComponentPatch> patches) {
         if (itemStackMultiplier == 1d)
             return;

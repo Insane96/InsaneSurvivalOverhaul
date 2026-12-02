@@ -45,6 +45,7 @@
   * Snow Golems no longer drop reduced loot if not killed by a player
 * Arrows stuck in mobs and name tags are now dropped with the mob's other drops, so other mods can change or collect them (e.g. Rune Enchanting's Telekinesis)
 * Mobs that turn into another mob now keep the name tag and drop it on death, instead of losing it. Villagers turned into Zombie Villagers no longer drop it when they're killed
+* Fixed Bundles' tooltip showing a max of 64 items even with increased stack sizes (now shows the max calculated from Stack Sizes feature)
 
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords
