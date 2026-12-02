@@ -1,3 +1,6 @@
+# Upcoming
+* Reduced Ghostly duration
+
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords
   * Golden Daggers now have 5 sockets and can have 2 curses, like other Golden equipment (Rune Enchanting integration)
