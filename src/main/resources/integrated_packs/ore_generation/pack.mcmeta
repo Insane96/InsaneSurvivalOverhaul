@@ -1,6 +1,6 @@
 {
     "pack": {
-        "description": "Ores are no longer discarded when exposed to air, buried diamonds no longer generate and ores have bigger veins in some biomes.",
+        "description": "Ores are no longer discarded when exposed to air, buried and medium diamond veins no longer generate and ores have bigger veins in some biomes.",
         "pack_format": 48
     }
 }

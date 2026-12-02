@@ -32,7 +32,7 @@
 * Big Ore Veins are now disabled by default
 * Ore Generation Overhaul
   * Ores now form bigger veins with twice the ore in some biomes: iron in Taigas and Lush Caves, coal in Deserts, copper in Savannas, diamonds in Jungles, lapis in Plains and Meadows, redstone in Oceans
-  * Buried diamonds (the ones that never generate exposed to air) no longer generate, making diamonds around 35% rarer overall
+  * Buried (the ones that never generate exposed to air) and medium diamond veins no longer generate, making diamonds around 75% rarer overall, 50% in Jungles
   * Added advancements for collecting 64 of each ore, telling where it can be mostly found
 * Mob Loot Changes Data Pack
   * Blazes now drop 1~2 Blaze Rods instead of 1

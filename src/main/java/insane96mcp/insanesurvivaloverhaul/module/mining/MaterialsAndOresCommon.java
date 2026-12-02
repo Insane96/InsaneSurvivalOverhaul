@@ -15,8 +15,8 @@ import net.neoforged.fml.config.ModConfig;
 public class MaterialsAndOresCommon extends Feature {
 	@Config(description = """
 			Enables a data pack with the following changes:
-			* Ores are no longer discarded if exposed to air. This applies to: coal, diamonds, gold and lapis
-			* Buried diamonds (the ones that never generate exposed to air) no longer generate
+			* Ores are no longer discarded if exposed to air. This applies to: coal, diamonds, gold and lapis (to incentivize cave mining instead of strip mining)
+			* Buried (the ones that never generate exposed to air) and medium diamond veins no longer generate (same)
 			* Ores generate bigger veins with twice the ore in some biomes: iron in Taigas and Lush Caves, coal in Deserts, copper in Savannas, diamonds in Jungles, lapis in Plains and Meadows, redstone in Oceans
 			* Adds advancements telling where each ore is mostly found""")
 	public static Boolean oreGenerationOverhaul = true;
