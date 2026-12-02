@@ -35,6 +35,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.TntRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -199,6 +200,17 @@ public class Client {
                 addAfter(event, Items.GOLD_NUGGET, CopperEquipment.NUGGET);
             }
         }
+    }
+
+    /**
+     * Removes Golden Carrots from the Food &amp; Drinks tab when they're not edible (e.g. Food Changes data pack). They're
+     * still in the Ingredients tab, so the {@code insanelib:creative_removal} item tag can't be used.
+     * Must be registered at {@code EventPriority.LOWEST}, as other mods crash if they add items next to a missing one.
+     */
+    public static void removeInedibleGoldenCarrots(final BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS
+                && !Items.GOLDEN_CARROT.components().has(DataComponents.FOOD))
+            remove(event, Items.GOLDEN_CARROT);
     }
 
     public static void init(FMLClientSetupEvent event) {
