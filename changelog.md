@@ -34,6 +34,12 @@
   * Ores now form bigger veins with twice the ore in some biomes: iron in Taigas and Lush Caves, coal in Deserts, copper in Savannas, diamonds in Jungles, lapis in Plains and Meadows, redstone in Oceans
   * Buried diamonds (the ones that never generate exposed to air) no longer generate, making diamonds around 35% rarer overall
   * Added advancements for collecting 64 of each ore, telling where it can be mostly found
+* Mob Loot Changes Data Pack
+  * Blazes now drop 1~2 Blaze Rods instead of 1
+  * Boggeds now drop 1~2 Arrows and Bones instead of 0~2, like Skeletons and Strays
+  * Looting now increases the chance to get Spider Eyes (Spiders and Cave Spiders) and Magma Cream by 15% per level, instead of the amount dropped
+  * Reduced Wither Skeleton Skull drop chance (15% -> 10%, still +5% per level of Looting)
+  * Snow Golems no longer drop reduced loot if not killed by a player
 
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords

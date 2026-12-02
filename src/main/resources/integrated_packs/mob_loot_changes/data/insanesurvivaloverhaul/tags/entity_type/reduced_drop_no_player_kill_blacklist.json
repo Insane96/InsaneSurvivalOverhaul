@@ -2,6 +2,7 @@
     "values": [
         "minecraft:wither",
         "minecraft:ender_dragon",
+        "minecraft:snow_golem",
         {
             "required": false,
             "id": "progressivebosses:wither"
