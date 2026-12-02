@@ -83,6 +83,7 @@ public class ISOBlockTagsProvider extends BlockTagsProvider {
         //noinspection unchecked
         tag(Tweaks.BREAK_ON_FALL)
                 .addTags(Tags.Blocks.GLASS_BLOCKS, BlockTags.LEAVES);
+        tag(Tweaks.NO_SNEAK_BYPASS_BLACKLIST);
         tag(TALL_GRASS)
                 .add(Blocks.SHORT_GRASS).add(Blocks.TALL_GRASS).add(Blocks.FERN).add(Blocks.LARGE_FERN);
 

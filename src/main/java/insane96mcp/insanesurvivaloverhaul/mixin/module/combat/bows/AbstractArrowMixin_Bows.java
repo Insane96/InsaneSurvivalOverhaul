@@ -1,5 +1,6 @@
 package insane96mcp.insanesurvivaloverhaul.mixin.module.combat.bows;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -89,5 +90,14 @@ public abstract class AbstractArrowMixin_Bows extends Projectile {
     @WrapOperation(method = "<init>(Lnet/minecraft/world/entity/EntityType;DDDLnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;getPiercingCount(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)I"))
     public int insanesurvivaloverhaul$piercingCrossbow(ServerLevel level, ItemStack firedFromWeapon, ItemStack pickupItemStack, Operation<Integer> original) {
         return Bows.piercingCrossbows(original.call(level, firedFromWeapon, this.pickupItemStack), firedFromWeapon);
+    }
+
+    /**
+     * Changes how much speed arrows keep in water. Tridents are unaffected, as they override this method.
+     * @see Bows#arrowsWaterInertia
+     */
+    @ModifyReturnValue(method = "getWaterInertia", at = @At("RETURN"))
+    private float insanesurvivaloverhaul$waterInertia(float original) {
+        return Bows.getArrowsWaterInertia(original);
     }
 }

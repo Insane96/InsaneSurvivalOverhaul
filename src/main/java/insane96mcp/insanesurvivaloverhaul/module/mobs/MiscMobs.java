@@ -7,10 +7,14 @@ import insane96mcp.insanesurvivaloverhaul.InsaneSO;
 import insane96mcp.insanesurvivaloverhaul.module.ISOModules;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Ghast;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import org.jetbrains.annotations.Nullable;
 
 @LoadFeature(module = ISOModules.MOBS)
 public class MiscMobs extends Feature {
@@ -32,6 +36,12 @@ public class MiscMobs extends Feature {
     @Config(description = "Silverfish play their step sound, unused in vanilla")
     public static Boolean silverfishStepSound = true;
 
+    @Config(description = "Shulker bullets stop following their target and fall when the shulker that shot them dies")
+    public static Boolean shulkerBulletsFallOnShulkerDeath = true;
+
+    @Config(description = "Ghasts outside the Nether play their scream sound, unused in vanilla, instead of the ambient one")
+    public static Boolean ghastPanicOutsideNether = true;
+
     @SubscribeEvent
     public void onLivingTick(EntityTickEvent.Pre event) {
         if (!this.isEnabled()
@@ -50,5 +60,19 @@ public class MiscMobs extends Feature {
 
     public static boolean doSilverfishPlayStepSound() {
         return Feature.isEnabled(MiscMobs.class) && silverfishStepSound;
+    }
+
+    public static boolean isGhastPanicking(Ghast ghast) {
+        return Feature.isEnabled(MiscMobs.class) && ghastPanicOutsideNether && !ghast.level().dimension().equals(Level.NETHER);
+    }
+
+    /**
+     * Returns true only if the owner is dead, not if it's missing, as that's also the case for unloaded shulkers
+     */
+    public static boolean shouldShulkerBulletFall(@Nullable Entity owner) {
+        return owner instanceof LivingEntity livingOwner
+                && livingOwner.isDeadOrDying()
+                && Feature.isEnabled(MiscMobs.class)
+                && shulkerBulletsFallOnShulkerDeath;
     }
 }

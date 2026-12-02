@@ -63,6 +63,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Fallable;
 import net.neoforged.fml.ModList;
 
@@ -161,11 +163,16 @@ public class ISOEmiPlugin implements EmiPlugin {
 					Elytra.airResistance < 0.99d ? "elytra.air_resistance" : null,
 					Elytra.fireworkBoostTargetSpeed < 1.5d || Elytra.fireworkBoostLerp < 0.5d ? "elytra.firework_boost" : null,
 					Elytra.fireworkBoostOffGround ? "elytra.off_ground" : null);
-		if (Feature.isEnabled(Bows.class))
+		if (Feature.isEnabled(Bows.class)) {
 			addInfo(registry, emiIngredientOf(Items.CROSSBOW), "crossbow",
 					Bows.piercingCrossbow ? "crossbow.piercing" : null,
 					Bows.crossbowVelocity < 3.15d ? "crossbow.velocity" : null,
 					Bows.crossbowInaccuracy < 1d ? "crossbow.accuracy" : null);
+			if (Bows.arrowsWaterInertia > 0.6d)
+				addInfo(registry, EmiIngredient.of(ItemTags.ARROWS), "arrows", "arrows.water");
+		}
+		if (Feature.isEnabled(Nether.class) && Nether.cauldronWaterEvaporates)
+			addInfo(registry, emiIngredientOf(Items.CAULDRON), "cauldron", "cauldron");
 		if (Feature.isEnabled(Hoes.class))
 			addInfo(registry, EmiIngredient.of(ItemTags.HOES), "hoes", "hoes");
 		if (Feature.isEnabled(EnchantedItemsRestrictions.class))
@@ -239,10 +246,21 @@ public class ISOEmiPlugin implements EmiPlugin {
 			}
 			if (Tweaks.totemResistance)
 				addInfo(registry, emiIngredientOf(Items.TOTEM_OF_UNDYING), "totem_of_undying", "totem_of_undying");
-			if (Tweaks.lessRestrictiveNoteBlocks)
-				addInfo(registry, emiIngredientOf(Items.NOTE_BLOCK), "note_block", "note_block");
-			if (Tweaks.stableCacti)
-				addInfo(registry, emiIngredientOf(Items.CACTUS), "cactus", "cactus");
+			addInfo(registry, emiIngredientOf(Items.NOTE_BLOCK), "note_block",
+					Tweaks.lessRestrictiveNoteBlocks ? "note_block" : null,
+					Tweaks.reverseNoteBlockTuning ? "note_block.reverse_tuning" : null);
+			addInfo(registry, emiIngredientOf(Items.CACTUS), "cactus",
+					Tweaks.stableCacti ? "cactus" : null,
+					Tweaks.noCactusDamageIfDressed ? "cactus.dressed" : null);
+			if (Tweaks.noSneakBypass) {
+				List<EmiIngredient> noSneakBypass = new ArrayList<>();
+				for (Block block : List.of(Blocks.MAGMA_BLOCK, Blocks.SLIME_BLOCK, Blocks.TURTLE_EGG, Blocks.REDSTONE_ORE, Blocks.DEEPSLATE_REDSTONE_ORE)) {
+					if (!block.defaultBlockState().is(Tweaks.NO_SNEAK_BYPASS_BLACKLIST))
+						noSneakBypass.add(EmiStack.of(block));
+				}
+				if (!noSneakBypass.isEmpty())
+					addInfo(registry, EmiIngredient.of(noSneakBypass), "no_sneak_bypass", "no_sneak_bypass");
+			}
 		}
 		if (earlyShulkerBoxes && Feature.isEnabled(Pouch.class))
 			addInfo(registry, emiIngredientOf(Items.SHULKER_BOX), "shulker_box_from_pouches", "shulker_box_from_pouches");
