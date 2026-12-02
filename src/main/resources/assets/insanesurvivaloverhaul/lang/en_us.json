@@ -308,6 +308,8 @@
     "advancements.insanesurvivaloverhaul.ores.emerald.description": "Emeralds can be found only in Mountains. The higher, the better.",
     "advancements.insanesurvivaloverhaul.ores.diamond.title": "Crystals Under Pressure",
     "advancements.insanesurvivaloverhaul.ores.diamond.description": "Diamonds can be mostly found in the depths of the world. Jungles have bigger veins.",
+    "advancements.insanesurvivaloverhaul.sextant.title": "Biomes?",
+    "advancements.insanesurvivaloverhaul.sextant.description": "Some ores form bigger veins in certain biomes. Craft a Sextant to know which biome you're in.",
     "advancements.insanesurvivaloverhaul.seeds.title": "Seedy Business",
     "advancements.insanesurvivaloverhaul.seeds.description": "Obtain seeds from wild crops",
     "advancements.insanesurvivaloverhaul.weapon_sword.title": "Critting",
@@ -342,6 +344,8 @@
     "insanesurvivaloverhaul.no_nether": "The nether is disabled",
 
     "item.insanesurvivaloverhaul.sweet_berry_seeds": "Sweet Berry Seeds",
+
+    "item.insanesurvivaloverhaul.sextant": "Sextant",
 
     "item.insanesurvivaloverhaul.quartz_arrow": "Quartz Arrow",
     "item.insanesurvivaloverhaul.diamond_arrow": "Diamond Arrow",
@@ -432,6 +436,7 @@
     "emi.info.insanesurvivaloverhaul.crossbow.velocity": "Its arrows fly slower than usual.",
     "emi.info.insanesurvivaloverhaul.crossbow.accuracy": "Its arrows are more accurate than usual.",
     "emi.info.insanesurvivaloverhaul.ore_rocks": "Found in groups on the surface. A group marks a big vein of that ore deep underground, below it.",
+    "emi.info.insanesurvivaloverhaul.sextant": "Use it to know the biome you're in, even underground.",
     "emi.info.insanesurvivaloverhaul.cloth": "Dropped by Zombies and the other mobs that used to drop Rotten Flesh, in its place.",
     "emi.info.insanesurvivaloverhaul.pumpkin_pulp": "Using Shears on a Pumpkin drops Pumpkin Pulp instead of Pumpkin Seeds.",
     "emi.info.insanesurvivaloverhaul.solanum_neorossii": "Dropped by Wild Potatoes, which grow in Deserts. Can be placed in a Flower Pot.",

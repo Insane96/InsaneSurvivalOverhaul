@@ -1,0 +1,41 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "insanelib:feature_enabled",
+            "feature": "Sextant"
+        }
+    ],
+    "display": {
+        "icon": {
+            "id": "insanesurvivaloverhaul:sextant"
+        },
+        "title": {
+            "translate": "advancements.insanesurvivaloverhaul.sextant.title"
+        },
+        "description": {
+            "translate": "advancements.insanesurvivaloverhaul.sextant.description"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "parent": "minecraft:story/iron_tools",
+    "criteria": {
+        "sextant": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "insanesurvivaloverhaul:sextant"
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "sextant"
+        ]
+    ]
+}

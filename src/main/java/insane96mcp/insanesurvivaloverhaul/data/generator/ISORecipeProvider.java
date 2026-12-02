@@ -17,6 +17,7 @@ import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockFeature
 import insane96mcp.insanesurvivaloverhaul.module.mobs.spawning.Spawning;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.Cloth;
 import insane96mcp.insanesurvivaloverhaul.module.world.CyanFlower;
+import insane96mcp.insanesurvivaloverhaul.module.world.Sextant;
 import insane96mcp.insanesurvivaloverhaul.setup.ISORegistries;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
@@ -86,6 +87,13 @@ public class ISORecipeProvider extends RecipeProvider {
                 .unlockedBy("has_string", has(Items.STRING))
                 .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
                 .save(recipeOutput.withConditions(new FeatureEnabledCondition("Pouch"), new NotCondition(new FeatureEnabledCondition("Cloth"))), InsaneSO.id("pouch_from_leather"));
+
+        new ShapelessRecipeBuilder(RecipeCategory.TOOLS, Sextant.ITEM.get(), 1)
+                .requires(Items.SPYGLASS)
+                .requires(Items.IRON_INGOT)
+                .requires(Items.GOLD_NUGGET)
+                .unlockedBy("has_spyglass", has(Items.SPYGLASS))
+                .save(recipeOutput.withConditions(new FeatureEnabledCondition("Sextant")));
 
         new ShapelessRecipeBuilder(RecipeCategory.MISC, Items.FLINT, 1)
                 .requires(Items.GRAVEL, 3)

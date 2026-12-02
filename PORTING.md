@@ -6,5 +6,4 @@ Any other ITR/ITE feature not listed here has either already been ported (possib
 ## Items
 * Altimeter (ITR)
 * Blinker (ITR)
-* Sextant (ITR)
 
