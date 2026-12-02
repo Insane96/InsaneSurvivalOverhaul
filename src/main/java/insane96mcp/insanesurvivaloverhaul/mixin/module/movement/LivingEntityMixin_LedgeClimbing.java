@@ -1,6 +1,7 @@
 package insane96mcp.insanesurvivaloverhaul.mixin.module.movement;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanesurvivaloverhaul.module.movement.ILedgeClimber;
 import insane96mcp.insanesurvivaloverhaul.module.movement.LedgeClimbing;
@@ -33,12 +34,12 @@ public abstract class LivingEntityMixin_LedgeClimbing extends Entity {
 
     /**
      * While pushing against a ledge that was too high to step up instantly, moves the entity upwards like on a ladder,
-     * until its feet reach the top of the ledge.
+     * until its feet reach the top of the ledge. The climb speed scales with the entity's movement speed and input.
      * When the next tick of climbing (or of a jump) would go past the top, the movement is set to land exactly on the top instead,
      * and the upward speed left is then removed, so the entity ends on the ledge like when stepping up.
      */
     @ModifyReturnValue(method = "handleRelativeFrictionAndCalculateMovement", at = @At("RETURN"))
-    private Vec3 insanesurvivaloverhaul$climbLedge(Vec3 original) {
+    private Vec3 insanesurvivaloverhaul$climbLedge(Vec3 original, @Local(argsOnly = true) Vec3 input) {
         ILedgeClimber climber = (ILedgeClimber) this;
         double topY = climber.insanesurvivaloverhaul$getLedgeTopY();
         boolean wasSnapping = this.insanesurvivaloverhaul$snappingToLedge;
@@ -60,7 +61,7 @@ public abstract class LivingEntityMixin_LedgeClimbing extends Entity {
         //travel() subtracts gravity and applies air drag to the returned movement, giving the next tick's vertical movement
         double gravity = this.getGravity();
         double remaining = topY - this.getY();
-        double climbY = Math.max(original.y, LedgeClimbing.climbSpeed);
+        double climbY = Math.max(original.y, LedgeClimbing.getClimbSpeed((LivingEntity) (Object) this, input));
         if ((climbY - gravity) * insanesurvivaloverhaul$AIR_DRAG >= remaining) {
             //aiStep() zeroes vertical movements below 0.003, so a tiny remaining is moved instantly
             if (remaining < 0.003d) {
