@@ -20,6 +20,12 @@
   * Pressing Enter applies the highlighted command suggestion before sending the command
   * Right clicking a text field clears it
   * Bee Nests and Beehives show how many bees they contain in the tooltip
+* Added Client Tweaks in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
+  * Shields with a banner use the full resolution banner patterns
+  * Dyed sign text uses the actual dye color instead of a darkened one, making it easier to read
+  * The on-fire overlay is lower and is hidden while immune to fire (e.g. Fire Resistance)
+  * Night Vision no longer brightens the fog
+  * Creepers take the foliage color of the biome they're in
 
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords
