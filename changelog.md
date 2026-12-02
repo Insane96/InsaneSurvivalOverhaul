@@ -1,5 +1,6 @@
 # Upcoming
 * Reduced Ghostly duration
+* Ledge Climbing speed now scales with the player's speed: faster when sprinting, slower when sneaking or slowed down, but never slower than ladders
 * Added Client Fixes in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
   * Animated textures no longer animate while the game is paused
   * Enchantment and effect levels above X are shown as roman numerals instead of the raw translation key, and effects above level X show their level in the inventory
