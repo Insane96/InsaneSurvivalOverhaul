@@ -33,6 +33,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BeehiveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -116,6 +117,9 @@ public class Tweaks extends Feature {
     @Config(description = "Punching a Note Block while sneaking in Creative plays it instead of breaking it.")
     public static Boolean playNoteBlocksInCreative = true;
 
+    @Config(description = "Cacti no longer break when next to other blocks or lava, so they can be placed and can grow anywhere there's sand. Farms that rely on cacti breaking when growing next to a block no longer work. World generation is not affected.")
+    public static Boolean stableCacti = true;
+
     /**
      * Item entities blink during these last ticks before despawning
      */
@@ -125,6 +129,13 @@ public class Tweaks extends Feature {
 
     public static boolean areEyesOfEnderUnbreakable() {
         return Feature.isEnabled(Tweaks.class) && unbreakableEyesOfEnder;
+    }
+
+    /**
+     * Only in actual levels, as in world generation (WorldGenRegion) cacti must still generate away from other blocks
+     */
+    public static boolean areCactiStable(LevelReader level) {
+        return level instanceof Level && Feature.isEnabled(Tweaks.class) && stableCacti;
     }
 
     public static boolean doHoneycombsDropFromFace() {

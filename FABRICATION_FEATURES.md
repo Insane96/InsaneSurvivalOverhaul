@@ -20,65 +20,30 @@ Source: https://falsehoodmc.github.io/ (Fabrication for Fabric, Forgery for Forg
 
 | Feature | Description | ISO |
 |---|---|---|
-| Stable Cacti | Cacti don't break when a block is placed next to them (still break when growing into one). | |
 | Stable Cacti Break Vanilla Compat | Also no breaking when growing next to blocks (breaks cactus farms). | |
-| Fix Charm Amethyst Dupe | Charm-specific dupe fix. *(Not relevant.)* | |
-| Furnace Minecart Pushing | Right-clicking an out-of-fuel furnace cart with a non-fuel gives a little push. | `Minecarts` |
-| Melee Mobs Keep Attacking | Mobs keep searching after reaching the player's last known position. | |
 | Silverfish Step | Silverfish play their step sound. | |
 
 ### Utility
 
 | Feature | Description | ISO |
 |---|---|---|
-| All Damage Is Fatal | Any damage kills. | |
 | Ping Privacy | No server list ping data to IPs that didn't log in recently. | |
-| Weapons Accept Silk | Silk Touch on weapons, incompatible with Looting. | |
-| Extract Furnace Experience | Click the empty furnace output slot to get the stored XP. | |
-| /i And More | `/i`, `/item`, `/more`, `/fenchant`. | |
-| Item Despawn Control | Per-item/tag/enchant/curse/NBT despawn times and invulnerability (ini config). | `UnvanishableItems` |
-| KillMessage | `KillMessage` NBT on entities/items for custom death messages. | |
-| Legacy Command Syntax | Numeric `/gamemode`, `/toggledownfall`, etc. | |
-| Lenient Command Suggestions | Modded IDs suggested without the namespace. | |
-| /mods Command | `/mods` lists server mods. | |
-| Taggable Players | `/fabrication tag` to give per-player features (fireproof, no hunger, ...). | |
-| Yeet Recipes | Remove any recipe via ini. | |
 
 ### Tweaks
 
 | Feature | Description | ISO |
 |---|---|---|
 | Arrows Work In Water | Less arrow drag underwater. | `Bows` |
-| Bush Walk Doesn't Hurt | Berry bushes don't hurt. | `Berries` |
 | Bush Walk Doesn't Hurt When Sneaking | ... when sneaking. | `Berries` |
 | Bush Walk Doesn't Hurt With Armor | ... with leggings and boots. | `Berries` |
 | Cactus Brush Doesn't Hurt With Chest | Touching a cactus side doesn't hurt with a chestplate. | |
 | Cactus Walk Doesn't Hurt With Boots | Standing on a cactus doesn't hurt with boots. | |
-| Campfires Cook Entities | Campfires cook mobs without setting them on fire. | `CoalFire` |
-| Campfires Ignite Entities | Campfires set mobs on fire. | `CoalFire` |
-| Campfires Place Unlit | Campfires are placed unlit, light with flint and steel. | `CoalFire` |
 | Cracking Spawn Eggs | Spawn eggs crack with particles and sound. | |
-| Ender Pearl Sound | Pearls play the enderman teleport sound on landing. | |
-| Can Breathe Water | Players don't lose air underwater. | `Breathing` |
-| Fireproof | Players take no fire damage. | |
-| Invisible To Mobs | Mobs never target players. | |
-| No Hunger | No hunger, food heals directly. | `HungerAndHealthRegen` |
-| No Phantoms | No phantom spawning. | `Tiredness` |
-| No Wandering Trader | No wandering trader spawning. | `MerchantTrades` |
-| Permanent Conduit Power | Players always have Conduit Power. | `Conduit` |
-| Permanent Dolphins Grace | Players always have Dolphin's Grace. | `Swimming` |
-| Scares Creepers | Creepers flee from players. | |
-| Feather Falling No Trample | No farmland trampling with Feather Falling. | `Crops` |
-| No Trample | No farmland trampling at all. | `Crops` |
-| Flammable Cobwebs | Cobwebs burn. | |
 | Ghast Panic | Ghasts outside the Nether play the unused scream. | |
 | Nether Cauldron | Water poured into a cauldron in the Nether evaporates. | `Nether` |
-| No Dinnerlava | No 1-block hidden lava pockets in the Nether. | `Nether` |
-| No Heavy Minecarts | Chest/hopper carts aren't slowed by their contents. | `Minecarts` |
 | No Sneak Bypass | Blocks that ignore sneaking players (magma, etc.) affect them. | |
 | Reverse Note Block Tuning | Sneak-tuning lowers the pitch. | |
 | Shulker Bullets Despawn On Death | Bullets vanish when their shulker dies. | |
-| Tridents In Void Return | Loyalty tridents return from the void. | |
 
 ### Minor Mechanics
 
@@ -86,27 +51,17 @@ Source: https://falsehoodmc.github.io/ (Fabrication for Fabric, Forgery for Forg
 |---|---|---|
 | Cactus Punching Hurts | Breaking cactus barehanded hurts. | |
 | Exact Note Block Tuning | Right-click with N sticks sets pitch N-1. | |
-| Collision Based Landing Pos | More accurate "block below" (e.g. slime block edges). | |
-| Fire Resistance II | Fire Resistance only protects from fire; glowstone version needed for lava. | `PotionsAndEffects` |
-| Launching Pistons | Pistons launch players like slime blocks. | |
-| Observers See Entities (+ Living Only) | Observers with nothing in front detect moving entities. | |
+| Collision Based Landing Pos | More accurate "block below" (e.g. slime block edges). | Already vanilla? |
 | Spiders Can't Climb While Wet | Wet spiders can't climb. | `BetterClimbable` |
 | Spiders Can't Climb Glazed Terracotta | Spiders can't climb glazed terracotta. | `BetterClimbable` |
-| Feather Falling V Damages Boots | Absorbed fall damage damages the boots. | |
-| Fire Aspect Is Flint And Steel | Right-click with a Fire Aspect tool acts as flint and steel. | |
-| Fire Protection On Any Item | Fire Protection on any enchantable item, making it fire/lava proof. | `UnvanishableItems` |
-| Protection On Any Item | Protection on any item: I cactus, II fire, III lava, IV explosions. | `UnvanishableItems` |
 | Furnace Minecart Accepts Any Fuel | Any furnace fuel works. | `Minecarts` |
 | Gradual Block Breaking | Snow layers and double slabs break one layer at a time. | |
-| InfiBows | Infinity bows don't need an arrow. | `Bows` |
 | Invisibility Splash On Inanimates | Invisibility splash makes minecarts/arrows/etc. invisible until wet. | |
-| Mechanism Muffling | Wool next to dispensers/droppers/pistons silences them. | |
 | Note Block Notes | Shows the note name and octave when tuning/playing. | |
 | Note Blocks Play On Landing | Landing on a note block plays it, louder from higher. | |
-| Spreadable Moss | Bone meal on stone near moss spreads moss. | `BoneMeal` |
+| Spreadable Moss | Bone meal on stone near moss spreads moss. | `BoneMeal` isn't this already a thing? |
 | Tridents Activate Levers | Thrown tridents toggle levers. | |
 | Unsaddle Creatures | Shift+right-click empty hand removes a pig/strider saddle. | |
-| Water Fills On Break (+ Strict) | Breaking a block surrounded mostly by water fills it with water. | `Fluids` |
 
 ### Mechanics
 
