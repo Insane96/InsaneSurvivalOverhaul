@@ -19,14 +19,18 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import javax.annotation.Nullable;
@@ -90,8 +94,32 @@ public class NameTags extends Feature {
 
         if (deathMessage)
             sendDeathMessage(event.getEntity());
-        if (!event.getEntity().getType().is(NO_NAME_TAG_DROP))
-            dropNameTag(event.getEntity().level(), event.getEntity());
+    }
+
+    //HIGH so that other mods can change or collect the name tag like any other drop
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void onEntityDrops(LivingDropsEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (!this.isEnabled()
+                || entity.level().isClientSide
+                //Armor Stands keep the name on the dropped item
+                || entity instanceof ArmorStand
+                || !ModNBTData.get(entity, HAS_NAME_TAG, Boolean.class)
+                || entity.getType().is(NO_NAME_TAG_DROP))
+            return;
+
+        event.getDrops().add(createNameTagDrop(entity.level(), entity, entity.getCustomName()));
+    }
+
+    //Converted entities keep the name, so they must keep the name tag too. Villagers turned into Zombie Villagers when killed don't drop anything
+    @SubscribeEvent
+    public void onEntityConversion(LivingConversionEvent.Post event) {
+        if (!this.isEnabled()
+                || event.getEntity().level().isClientSide
+                || !ModNBTData.get(event.getEntity(), HAS_NAME_TAG, Boolean.class))
+            return;
+
+        ModNBTData.put(event.getOutcome(), HAS_NAME_TAG, true);
     }
 
     public static void sendDeathMessage(LivingEntity entity) {
@@ -115,10 +143,14 @@ public class NameTags extends Feature {
     }
 
     public static void dropNameTag(Level level, LivingEntity entity, @Nullable Component name) {
+        level.addFreshEntity(createNameTagDrop(level, entity, name));
+    }
+
+    private static ItemEntity createNameTagDrop(Level level, LivingEntity entity, @Nullable Component name) {
         ItemStack stack = new ItemStack(Items.NAME_TAG);
         stack.set(DataComponents.CUSTOM_NAME, name);
         ItemEntity item = new ItemEntity(level, entity.getX(), entity.getY(), entity.getZ(), stack);
         item.setDefaultPickUpDelay();
-        level.addFreshEntity(item);
+        return item;
     }
 }

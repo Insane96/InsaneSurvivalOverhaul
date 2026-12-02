@@ -43,6 +43,8 @@
   * Looting now increases the chance to get Spider Eyes (Spiders and Cave Spiders) and Magma Cream by 15% per level, instead of the amount dropped
   * Reduced Wither Skeleton Skull drop chance (15% -> 10%, still +5% per level of Looting)
   * Snow Golems no longer drop reduced loot if not killed by a player
+* Arrows stuck in mobs and name tags are now dropped with the mob's other drops, so other mods can change or collect them (e.g. Rune Enchanting's Telekinesis)
+* Mobs that turn into another mob now keep the name tag and drop it on death, instead of losing it. Villagers turned into Zombie Villagers no longer drop it when they're killed
 
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords
