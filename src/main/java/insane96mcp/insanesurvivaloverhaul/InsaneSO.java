@@ -45,6 +45,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -107,6 +108,7 @@ public class InsaneSO {
             eventBus.addListener(RegeneratingAbsorptionClient::registerGuiOverlays);
             eventBus.addListener(UnfairOneShotClient::registerGuiLayers);
             eventBus.addListener(Client::onBuildCreativeModeTabContents);
+            eventBus.addListener(EventPriority.LOWEST, Client::removeInedibleGoldenCarrots);
             eventBus.addListener(Client::registerTooltips);
             eventBus.addListener(Client::registerMenuScreens);
             eventBus.addListener(Client::registerItemColors);

@@ -11,17 +11,6 @@ import org.spongepowered.asm.mixin.injection.At;
 public class LivingEntityMixin_AttackSpeedBasedInvincibility {
 
     /**
-     * Replaces the hardcoded 10-tick invincibility threshold in {@code hurt} with the entity's actual
-     * {@code invulnerableTime - 10}, so that rapid attacks respect the scaled invincibility window.
-     */
-    @ModifyExpressionValue(method = "hurt", at = @At(value = "CONSTANT", args = "intValue=10"))
-    public int insanesurvivaloverhaul$scaledInvincibilityFramesHurt(int original) {
-        if (!Feature.isEnabled(AttackSpeedBasedInvincibility.class))
-            return original;
-        return ((LivingEntity) (Object) this).invulnerableTime - 10;
-    }
-
-    /**
      * Replaces the hardcoded 20-tick invincibility window in {@code handleDamageEvent} with the entity's
      * actual {@code invulnerableTime}, preserving the correct hurt flash duration.
      */

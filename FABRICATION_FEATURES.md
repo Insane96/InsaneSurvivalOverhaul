@@ -27,17 +27,3 @@ Source: https://falsehoodmc.github.io/ (Fabrication for Fabric, Forgery for Forg
 | Feature | Description | ISO |
 |---|---|---|
 | Enhanced Moistness | Entities stay "wet" 5s after leaving water; water splash potions wet; lava dries. | |
-
-### Balance
-
-| Feature | Description | ISO |
-|---|---|---|
-| Disable Storing Thrown Ender Pearls | Pearls forget their owner when unloaded (no stasis chambers). |Non si puo' fare con la gamerule? |
-| Mobs Drop Less Metal | Ingot mob drops become nuggets. |Non l'avevo già disattivato con mob_drop_changes?|
-
-### Weird Tweaks
-
-| Feature | Description | ISO |
-|---|---|---|
-| Source Dependent Invulnerability Frames | I-frames are per damage source. | `AttackSpeedBasedInvincibility` |
-| Item Safe Cactus | Cactus doesn't destroy items. | |

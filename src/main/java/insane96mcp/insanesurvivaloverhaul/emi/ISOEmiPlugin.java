@@ -280,7 +280,8 @@ public class ISOEmiPlugin implements EmiPlugin {
 				addInfo(registry, emiIngredientOf(Items.TRIDENT, Items.LEVER), "trident", "trident");
 			addInfo(registry, emiIngredientOf(Items.CACTUS), "cactus",
 					Tweaks.stableCacti ? "cactus" : null,
-					Tweaks.noCactusDamageIfDressed ? "cactus.dressed" : null);
+					Tweaks.noCactusDamageIfDressed ? "cactus.dressed" : null,
+					Tweaks.itemSafeCacti ? "cactus.item_safe" : null);
 			if (Tweaks.noSneakBypass) {
 				List<EmiIngredient> noSneakBypass = new ArrayList<>();
 				for (Block block : List.of(Blocks.MAGMA_BLOCK, Blocks.SLIME_BLOCK, Blocks.TURTLE_EGG, Blocks.REDSTONE_ORE, Blocks.DEEPSLATE_REDSTONE_ORE)) {
