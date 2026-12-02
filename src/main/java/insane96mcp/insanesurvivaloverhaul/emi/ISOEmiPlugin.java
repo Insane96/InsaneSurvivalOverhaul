@@ -34,6 +34,7 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.MiningMisc;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilCrafting;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilRecipeReloadListener;
 import insane96mcp.insanesurvivaloverhaul.module.misc.Conduit;
+import insane96mcp.insanesurvivaloverhaul.module.misc.Nerfs;
 import insane96mcp.insanesurvivaloverhaul.module.misc.Packs;
 import insane96mcp.insanesurvivaloverhaul.module.misc.PotionsAndEffects;
 import insane96mcp.insanesurvivaloverhaul.module.misc.lowfish.LowFish;
@@ -235,6 +236,8 @@ public class ISOEmiPlugin implements EmiPlugin {
 			addInfo(registry, EmiIngredient.of(List.of(
 					EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.INVISIBILITY)),
 					EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.LONG_INVISIBILITY)))), "invisibility_splash", "invisibility_splash");
+		if (Feature.isEnabled(Nerfs.class) && Nerfs.enderPearlLifespan > 0)
+			addInfo(registry, emiIngredientOf(Items.ENDER_PEARL), "ender_pearl", "ender_pearl");
 		if (Feature.isEnabled(FallingBlocksDamage.class)) {
 			List<EmiIngredient> fallingBlocks = new ArrayList<>();
 			BuiltInRegistries.BLOCK.forEach(block -> {

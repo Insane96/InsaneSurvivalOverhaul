@@ -1,5 +1,5 @@
 {
-  "type": "insanelib:replace_loot",
+  "type": "insanelib:drop_multiplier",
   "conditions": [
     {
       "condition": "minecraft:entity_properties",
@@ -9,6 +9,6 @@
       }
     }
   ],
-  "item_to_replace": "minecraft:potato",
-  "new_item": "minecraft:iron_ingot"
+  "item": "minecraft:potato",
+  "multiplier": 0.0
 }

@@ -26,112 +26,18 @@ Source: https://falsehoodmc.github.io/ (Fabrication for Fabric, Forgery for Forg
 
 | Feature | Description | ISO |
 |---|---|---|
-| Anvil Repair | Right-click an anvil with an iron block to repair one stage. | |
-| Bottled Air | Filling a bottle underwater restores 1 air bubble. | `Breathing` |
-| Broken Gear Drops Components | Broken gear drops part of its materials (configurable). | `Recycling` |
-| Detecting Powered Rails | Comparators/repeaters detect carts on powered rails. | `Minecarts` |
-| Directional Detector Rails | Magenta glazed terracotta below makes detector rails directional. | `Minecarts` |
-| Directional Powered Rails | Magenta glazed terracotta below pushes carts one way, even from a stop. | `Minecarts` |
 | Enhanced Moistness | Entities stay "wet" 5s after leaving water; water splash potions wet; lava dries. | |
-| Swap Conflicting Enchants | Conflicting enchants are stored inactive and swappable on the item. | |
-| Weaponized Pearls | Pearls teleport the entity they hit and pull nearby ones. | |
-| Pursurvers | Observer + purpur detects left-clicks on the watched block. | |
-| Slow Fall Splash On Inanimates | Slow Falling splash makes inanimates ignore gravity until wet. | |
-| Toggleable Furnace Carts | Unpowered powered rails stop furnace carts and save fuel. | `Minecarts` |
-| Wool Protected Sheep | Sheep wool reduces some damage. | |
 
 ### Balance
 
 | Feature | Description | ISO |
 |---|---|---|
-| Anvil No Level Limit | No "Too Expensive". | experiencetweaks anvil |
-| Anvil Rename Always Costs One | Renaming costs 1 level. | experiencetweaks anvil |
-| Anvils Take Damage Only When Falling | Anvils don't degrade from use. | |
-| Anvil Fully Repairs | Any anvil repair restores full durability. | experiencetweaks anvil |
-| Anvil No Xp Cost | Anvils are free. | experiencetweaks anvil |
-| Bedrock-Like Impaling | Impaling hits anything wet. | |
-| Drop More Experience On Death | Players drop 80% of their XP. | `DeathInventoryPenalty` |
-| Environmentally Friendly Creepers | Creeper explosions don't break blocks. | |
-| Block Lit Mob Spawning | Pre-1.18 spawning: block light < 8. | `Spawning`, `Light` |
-| Brittle Shields | Explosions always break shields. | `Shields` |
-| Faulty Shields | Shields halve non-projectile damage instead of blocking it. | `Shields` |
-| Disable Elytra | Elytra unusable. | `Elytra` |
-| Disable Elytra Boost | No firework boosting. | `Elytra` |
-| Disable Mending | Mending does nothing. | |
-| Disable Mending Trade | New villagers don't sell Mending. | `MerchantTrades` |
-| Disable Storing Thrown Ender Pearls | Pearls forget their owner when unloaded (no stasis chambers). | |
-| Ender Dragon Always Spawns Dragon Egg | Egg on every kill. | |
-| Full Ender Dragon XP | First-kill XP on every kill. | |
-| Food Always Edible | Eat even when full. | `HungerAndHealthRegen` |
-| Hunger is Easy / Normal / Hard / Peaceful | Hunger behaves as the chosen difficulty. | `Exhaustion` |
-| Infinity & Mending | Compatible enchantments. | |
-| Interrupting Damage | Taking more than a heart interrupts the current action (eating, drawing, ...). | |
-| Lava Causes Fall Damage | Lava halves fall damage instead of removing it. | `Fluids` |
-| ChunkLoading Furnace Minecart | Fueled furnace carts load chunks. | `Minecarts` |
-| Mobs Drop Less Metal | Ingot mob drops become nuggets. | |
-| No Filled Inventories In Shulkers | Only items without inventories go in shulkers; empty shulkers can be nested. | `ShulkerBoxes` |
-| Pickup Skeleton Arrows | Skeleton arrows can be picked up. | `StuckArrows` |
-| Player Free Spawners | Spawners work without a nearby player. | `Spawners` |
-| Spawners Always Tick | Spawner timers run with no player nearby. | `Spawners` |
-| Static Dragon Egg | Dragon egg doesn't teleport. | |
-| Velocity Based Fall Damage Reset | Fluids reduce fall distance gradually instead of resetting it. | `Fluids` |
-| Hyperspeed Furnace Minecart | Very fast furnace carts, burning fuel faster. | `Minecarts` |
-| Soul Speed Doesn't Damage Boots | No boot damage from Soul Speed. | |
-| Tridents Accept Power | Power on tridents (exclusive with Sharpness/Impaling). | |
-| Tridents Accept Sharpness | Sharpness on tridents (exclusive with Power/Impaling). | |
+| Disable Storing Thrown Ender Pearls | Pearls forget their owner when unloaded (no stasis chambers). |Non si puo' fare con la gamerule? |
+| Mobs Drop Less Metal | Ingot mob drops become nuggets. |Non l'avevo già disattivato con mob_drop_changes?|
 
 ### Weird Tweaks
 
 | Feature | Description | ISO |
 |---|---|---|
-| Blaze Powder Grows Nether Wart | Blaze powder works as bone meal on nether wart. | `BoneMeal` |
-| Chaining Creepers | Creepers hit by explosions explode. | |
-| Drop Experience With keepInventory | With keepInventory, XP is dropped losslessly. | `DeathInventoryPenalty` |
-| Endermen Don't Grief | Endermen don't pick up/place blocks. | |
-| Creepers Explode When On Fire | Burning creepers light their fuse. | |
-| Curable Piglins | Piglins/hoglins: golden apple makes them immune to zombification, or cures them if they have Weakness. | |
-| Disable Lightning Fire | Lightning doesn't start fires. | `Thunderstorms` |
-| Disable Night Skip | Beds don't skip the night. | `Tiredness` |
-| Encroaching Emeralds | Emerald ore in every biome with ores. | `MaterialsAndOres` |
-| Entities Sink In Falling Fluids | Entities sink fast in downward-flowing fluids. | `Fluids` |
-| Flimsy Tripwire | Tripwire breaks after triggering. | |
-| No Dolphin Theft | Dolphins don't pick up items. | |
-| Photoallergic Creepers | Creepers burn in sunlight. | |
-| Photoresistant Mobs | Mobs don't burn in sunlight. | |
 | Source Dependent Invulnerability Frames | I-frames are per damage source. | `AttackSpeedBasedInvincibility` |
-| Thrown Buckets Empty Lava Cauldrons | Thrown buckets pick lava up from cauldrons. | |
-| Underwater Explosions | Explosions break blocks underwater. | |
-| Villager Trades Reset | Villagers reroll trades instead of restocking, one per level. | `MerchantTrades` |
-| Villagers Follow Emerald Blocks | Villagers follow players holding emerald blocks. | `Villagers` |
-| Instant Pickup | Block/entity drops go straight into the inventory. | |
 | Item Safe Cactus | Cactus doesn't destroy items. | |
-| Leaves Grow Grass | Grass can be placed on leaves; bone meal on leaves grows grass. | |
-| Déjà Void | Falling in the void teleports you back to your last ground position with 6 hearts of damage. | |
-
-### What's Old Is New Again
-
-| Feature | Description | ISO |
-|---|---|---|
-| Dropped Items Don't Stack | Dropped items don't merge. | |
-| Full Enchanting Cost | Enchanting consumes all the required levels. | |
-| Instant Bow | Bows fire instantly. | `Bows` |
-| Instant Eat | Eating is instant. | `FoodDrinks` |
-| No Sprint | Sprinting disabled. | `Sprinting` |
-| No Swim | Swimming disabled. | `Swimming` |
-| Old Sheep Shear | Punching sheep drops wool. | |
-| Old Armor | All armor has the same protection. | `ArmorRework` |
-| Old Armor Scale | Armor value drops with durability. | `ArmorRework` |
-
-### Unsafe
-
-| Feature | Description | ISO |
-|---|---|---|
-| Disable Breaking Check | Server skips the "broke too fast" check. | |
-| Disable Moved Too Quickly | Server skips the "moved too quickly" check. | |
-
-### Pedantry
-
-| Feature | Description | ISO |
-|---|---|---|
-| Creepers Can't Climb | Creepers can't use ladders/vines. | `BetterClimbable` |
-| Entities Can't Climb | No entity can climb. | `BetterClimbable` |
