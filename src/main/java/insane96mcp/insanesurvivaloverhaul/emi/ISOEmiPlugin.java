@@ -37,8 +37,9 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilRecip
 import insane96mcp.insanesurvivaloverhaul.module.misc.*;
 import insane96mcp.insanesurvivaloverhaul.module.misc.lowfish.LowFish;
 import insane96mcp.insanesurvivaloverhaul.module.misc.tweaks.Tweaks;
-import insane96mcp.insanesurvivaloverhaul.module.mobs.MiscMobs;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.MiscMobsCommon;
+import insane96mcp.insanesurvivaloverhaul.module.mobs.SpiderProofBlocks;
+import insane96mcp.insanesurvivaloverhaul.module.mobs.UnsaddleWithShears;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.villager.Villagers;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.villager.VillagersCommon;
 import insane96mcp.insanesurvivaloverhaul.module.movement.Elytra;
@@ -223,13 +224,13 @@ public class ISOEmiPlugin implements EmiPlugin {
 			if (MiningMisc.sneakToBreakHalfOfDoubleSlabs)
 				addInfo(registry, EmiIngredient.of(ItemTags.SLABS), "slabs", "slabs");
 		}
-		if (Feature.isEnabled(MiscMobs.class)) {
-			List<EmiIngredient> spidersCantClimb = getBlocksInTag(MiscMobs.SPIDERS_CANT_CLIMB);
-			if (MiscMobs.spidersCantClimbGlazedTerracotta && !spidersCantClimb.isEmpty())
+		if (Feature.isEnabled(SpiderProofBlocks.class)) {
+			List<EmiIngredient> spidersCantClimb = getBlocksInTag(SpiderProofBlocks.SPIDERS_CANT_CLIMB);
+			if (!spidersCantClimb.isEmpty())
 				addInfo(registry, EmiIngredient.of(spidersCantClimb), "spiders_cant_climb", "spiders_cant_climb");
-			if (MiscMobs.unsaddleWithShears)
-				addInfo(registry, emiIngredientOf(Items.SADDLE, Items.SHEARS), "unsaddle", "unsaddle");
 		}
+		if (Feature.isEnabled(UnsaddleWithShears.class))
+			addInfo(registry, emiIngredientOf(Items.SADDLE, Items.SHEARS), "unsaddle", "unsaddle");
 		if (Feature.isEnabled(PotionsAndEffects.class) && PotionsAndEffects.invisibilitySplashOnInanimates)
 			addInfo(registry, EmiIngredient.of(List.of(
 					EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.INVISIBILITY)),

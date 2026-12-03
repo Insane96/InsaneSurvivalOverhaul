@@ -11,17 +11,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrownEnderpearl;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -30,8 +27,6 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 @LoadFeature(module = ISOModules.MISC, description = "Various Nerfs")
 public class Nerfs extends Feature {
 	public static final DeferredHolder<SoundEvent, SoundEvent> FALL_FROM_MOUNT = ISORegistries.SOUND_EVENTS.register("fall_from_mount", () -> SoundEvent.createVariableRangeEvent(InsaneSO.id("fall_from_mount")));
-	@Config(description = "If true, Iron golems will only drop Iron when killed by the player.")
-	public static Boolean ironFromGolemsRequiresPlayer = true;
 	@Config(description = "If true, renderDebugInfo is enabled by default. Requires a world restart.")
 	public static Boolean noCoordinates = true;
 	@Config(description = "If true, maxEntityCramming game rule is set to 6 from 24")
@@ -53,15 +48,6 @@ public class Nerfs extends Feature {
 
 	public static boolean isPistonPhysicsExploitEnabled() {
 		return isEnabled(Nerfs.class) && removePistonPhysicsExploit && !ModList.get().isLoaded("quark");
-	}
-
-	@SubscribeEvent
-	public void onLivingDrop(LivingDropsEvent event) {
-		if (!this.isEnabled())
-			return;
-
-		if (ironFromGolemsRequiresPlayer && event.getEntity() instanceof IronGolem && !(event.getSource().getEntity() instanceof Player))
-			event.getDrops().removeIf(itemEntity -> itemEntity.getItem().is(Items.IRON_INGOT));
 	}
 
 	@SubscribeEvent
