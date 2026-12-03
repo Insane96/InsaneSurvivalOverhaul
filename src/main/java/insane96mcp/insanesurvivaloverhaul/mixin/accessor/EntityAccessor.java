@@ -10,4 +10,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface EntityAccessor {
     @Invoker
     void invokePlayStepSound(BlockPos pos, BlockState state);
+
+    @Invoker
+    int invokeGetFireImmuneTicks();
 }

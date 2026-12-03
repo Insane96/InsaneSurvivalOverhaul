@@ -46,6 +46,10 @@
 * Shulker bullets stop following their target and fall when the Shulker that shot them dies (inspired by Fabrication/Forgery mod)
 * Spiders can't climb Glazed Terracotta, a single row in a wall is enough to stop them (from Fabrication/Forgery mod)
   * The `insanesurvivaloverhaul:spiders_cant_climb` block tag can be used to change the blocks
+* Players and mobs now stay wet for 5 seconds (configurable in InsaneLib) after touching water, rain or being hit by a Splash or Lingering Water Bottle (inspired by Fabrication/Forgery mod)
+  * If they catch fire while wet, the fire goes out and they dry
+  * Wet mobs don't burn in daylight
+  * Wet Spiders can't climb
 * Shears can now be used on saddled Pigs and Striders to take the Saddle back (inspired by Fabrication/Forgery mod)
 * Splash Potions of Invisibility now also make Item Frames, Armor Stands, Minecarts, Boats and other objects invisible, until they get wet from water, rain or a Splash Water Bottle (from Fabrication/Forgery mod)
 * Thrown Tridents now toggle the Levers they hit (from Fabrication/Forgery mod)
