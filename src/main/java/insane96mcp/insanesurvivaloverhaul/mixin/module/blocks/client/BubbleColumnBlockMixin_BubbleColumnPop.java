@@ -1,6 +1,7 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clientfixes;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.blocks.client;
 
-import insane96mcp.insanesurvivaloverhaul.module.misc.clientfixes.ClientFixes;
+import insane96mcp.insanelib.core.feature.Feature;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.BubbleColumnPop;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -15,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BubbleColumnBlock.class)
-public class BubbleColumnBlockMixin_ClientFixes {
+public class BubbleColumnBlockMixin_BubbleColumnPop {
     /**
      * Makes the top block of an upwards bubble column spawn bubble pop particles and play the bubble pop sound at the water surface.
      */
@@ -23,7 +24,7 @@ public class BubbleColumnBlockMixin_ClientFixes {
     private void insanesurvivaloverhaul$bubbleColumnPop(BlockState state, Level level, BlockPos pos, RandomSource random, CallbackInfo ci) {
         if (state.getValue(BubbleColumnBlock.DRAG_DOWN)
                 || !level.isEmptyBlock(pos.above())
-                || !ClientFixes.doBubbleColumnsPop())
+                || !Feature.isEnabled(BubbleColumnPop.class))
             return;
 
         level.addAlwaysVisibleParticle(ParticleTypes.BUBBLE_POP, pos.getX() + random.nextDouble(), pos.getY() + 1d, pos.getZ() + random.nextDouble(), 0d, 0.04d, 0d);

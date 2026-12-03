@@ -1,14 +1,14 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clientfixes;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.mobs.client.ghastcharginganimation;
 
-import insane96mcp.insanesurvivaloverhaul.module.misc.clientfixes.IGhastChargeAnimation;
+import insane96mcp.insanesurvivaloverhaul.module.mobs.ghastcharginganimation.IGhastChargeAnimation;
 import net.minecraft.world.entity.monster.Ghast;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(Ghast.class)
-public class GhastMixin_ClientFixes implements IGhastChargeAnimation {
+public class GhastMixin_GhastChargingAnimation implements IGhastChargeAnimation {
     /**
-     * Client side ticks the ghast has been charging a fireball, counted by ClientFixes
+     * Client side ticks the ghast has been charging a fireball, counted by GhastChargingAnimation
      */
     @Unique
     private int insanesurvivaloverhaul$chargeTicks;

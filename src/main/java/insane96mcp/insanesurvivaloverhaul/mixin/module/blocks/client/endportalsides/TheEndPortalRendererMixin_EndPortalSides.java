@@ -1,9 +1,10 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clientfixes;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.blocks.client.endportalsides;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import insane96mcp.insanesurvivaloverhaul.module.misc.clientfixes.ClientFixes;
+import insane96mcp.insanelib.core.feature.Feature;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.EndPortalSides;
 import net.minecraft.client.renderer.blockentity.TheEndPortalRenderer;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.TheEndPortalBlockEntity;
@@ -14,7 +15,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(TheEndPortalRenderer.class)
-public abstract class TheEndPortalRendererMixin_ClientFixes {
+public abstract class TheEndPortalRendererMixin_EndPortalSides {
     @Shadow protected abstract float getOffsetUp();
 
     @Shadow protected abstract float getOffsetDown();
@@ -25,7 +26,7 @@ public abstract class TheEndPortalRendererMixin_ClientFixes {
      */
     @WrapOperation(method = "renderCube", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/blockentity/TheEndPortalRenderer;renderFace(Lnet/minecraft/world/level/block/entity/TheEndPortalBlockEntity;Lorg/joml/Matrix4f;Lcom/mojang/blaze3d/vertex/VertexConsumer;FFFFFFFFLnet/minecraft/core/Direction;)V"))
     private void insanesurvivaloverhaul$fitSideFaces(TheEndPortalRenderer<?> renderer, TheEndPortalBlockEntity blockEntity, Matrix4f pose, VertexConsumer consumer, float x0, float x1, float y0, float y1, float z0, float z1, float z2, float z3, Direction direction, Operation<Void> original) {
-        if (direction.getAxis().isHorizontal() && ClientFixes.doEndPortalSidesRender()) {
+        if (direction.getAxis().isHorizontal() && Feature.isEnabled(EndPortalSides.class)) {
             y0 = this.insanesurvivaloverhaul$fitSideY(y0);
             y1 = this.insanesurvivaloverhaul$fitSideY(y1);
         }
