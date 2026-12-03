@@ -1,6 +1,7 @@
 # Upcoming
-* Requires InsaneLib 2.5.6.0 or newer
-* Config overhaul
+Requires InsaneLib 2.5.6.0 or newer
+WARNING, configs changed!
+* **Config overhaul**
   * The changes grouped in generic features (Tweaks, Nerfs, Misc, Client Fixes, Potions and Effects, etc) are now separate features, each one can be enabled or disabled on its own
   * Added the Blocks and Effects modules, and moved some features from Misc to the module they belong to
   * Discrete Name Tags can now also be disabled from the config, not only with the game rule
@@ -56,6 +57,8 @@
   * Ghasts outside the Nether now scream, with a sound unused in vanilla
   * Silverfish now play their step sound, unused in vanilla
 * Ledge Climbing speed now scales with the player's speed: faster when sprinting, slower when sneaking or slowed down, but never slower than ladders
+* Ledge Climbing now also works in mid-air: jump against a wall to grab its edge and climb it, up to 2 blocks high (fences and walls included)
+  * Edges can't be grabbed when falling from high enough to take damage
 * Reduced the duration of Ghostly on respawn (150 -> 120 seconds)
 * Mobs that turn into another mob now keep the name tag and drop it on death, instead of losing it. Villagers turned into Zombie Villagers no longer drop it when they're killed
 * Arrows stuck in mobs and name tags are now dropped with the mob's other drops, so other mods can change or collect them (e.g. Rune Enchanting's Telekinesis)
