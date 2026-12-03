@@ -1,4 +1,4 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clienttweaks;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.combat.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -6,7 +6,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import insane96mcp.insanesurvivaloverhaul.module.misc.clienttweaks.ClientTweaks;
+import insane96mcp.insanelib.core.feature.Feature;
+import insane96mcp.insanesurvivaloverhaul.module.combat.FullresBannerShields;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -21,7 +22,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(BannerRenderer.class)
-public abstract class BannerRendererMixin_ClientTweaks {
+public abstract class BannerRendererMixin_FullresBannerShields {
     @Unique
     private static final String RENDER_PATTERNS = "renderPatterns(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/resources/model/Material;ZLnet/minecraft/world/item/DyeColor;Lnet/minecraft/world/level/block/entity/BannerPatternLayers;Z)V";
 
@@ -40,7 +41,7 @@ public abstract class BannerRendererMixin_ClientTweaks {
      */
     @ModifyExpressionValue(method = RENDER_PATTERNS, at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/Sheets;SHIELD_BASE:Lnet/minecraft/client/resources/model/Material;"))
     private static Material insanesurvivaloverhaul$fullresShieldBase(Material original) {
-        return ClientTweaks.areBannerShieldsFullres() ? Sheets.BANNER_BASE : original;
+        return Feature.isEnabled(FullresBannerShields.class) ? Sheets.BANNER_BASE : original;
     }
 
     /**
@@ -48,7 +49,7 @@ public abstract class BannerRendererMixin_ClientTweaks {
      */
     @WrapOperation(method = RENDER_PATTERNS, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/Sheets;getShieldMaterial(Lnet/minecraft/core/Holder;)Lnet/minecraft/client/resources/model/Material;"))
     private static Material insanesurvivaloverhaul$fullresShieldPattern(Holder<BannerPattern> pattern, Operation<Material> original) {
-        return ClientTweaks.areBannerShieldsFullres() ? Sheets.getBannerMaterial(pattern) : original.call(pattern);
+        return Feature.isEnabled(FullresBannerShields.class) ? Sheets.getBannerMaterial(pattern) : original.call(pattern);
     }
 
     /**
@@ -56,7 +57,7 @@ public abstract class BannerRendererMixin_ClientTweaks {
      */
     @WrapOperation(method = RENDER_PATTERNS, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/blockentity/BannerRenderer;renderPatternLayer(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/resources/model/Material;Lnet/minecraft/world/item/DyeColor;)V"))
     private static void insanesurvivaloverhaul$renderFullresShieldLayer(PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay, ModelPart flagPart, Material material, DyeColor color, Operation<Void> original, @Local(argsOnly = true, ordinal = 0) boolean banner) {
-        if (banner || !ClientTweaks.areBannerShieldsFullres()) {
+        if (banner || !Feature.isEnabled(FullresBannerShields.class)) {
             original.call(poseStack, buffer, packedLight, packedOverlay, flagPart, material, color);
             return;
         }

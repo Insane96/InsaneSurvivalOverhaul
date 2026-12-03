@@ -1,4 +1,4 @@
-package insane96mcp.insanesurvivaloverhaul.module.misc.clienttweaks;
+package insane96mcp.insanesurvivaloverhaul.module.mobs.foliagecreepers;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.texture.SimpleTexture;
