@@ -3,6 +3,7 @@
 * Config overhaul
   * The changes grouped in generic features (Tweaks, Nerfs, Misc, Client Fixes, Potions and Effects, etc) are now separate features, each one can be enabled or disabled on its own
   * Added the Blocks and Effects modules, and moved some features from Misc to the module they belong to
+  * Discrete Name Tags can now also be disabled from the config, not only with the game rule
   * **The moved features are reset to their default values, so if you changed them you must do it again.** The previous config files are kept as backups in the same folder, e.g. `server-1.toml.bak`
 * Ore Generation Overhaul
   * Ores now form bigger veins with twice the ore in some biomes: iron in Taigas and Lush Caves, coal in Deserts, copper in Savannas, diamonds in Jungles, lapis in Plains and Meadows, redstone in Oceans
@@ -70,19 +71,19 @@
   * Zombies no longer drop Iron Ingots in place of Carrots and Potatoes
 * Food Changes Data Pack
   * Golden Carrots are no longer in the Food & Drinks creative tab if they're not edible. They're still in the Ingredients tab
-* Added Client Tweaks in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
+* Added some visual changes (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
   * Shields with a banner use the full resolution banner patterns
   * Dyed sign text uses the actual dye color instead of a darkened one, making it easier to read
   * The on-fire overlay is lower and is hidden while immune to fire (e.g. Fire Resistance)
   * Night Vision no longer brightens the fog
   * Creepers take the foliage color of the biome they're in
-* Added Client Utility in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
+* Added some utilities (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
   * Player chat messages support markdown: `**bold**` or `__bold__`, `*italic*` or `_italic_`, `~underline~` and `~~strikethrough~~`
   * Links in player chat messages can be clicked
   * Pressing Enter applies the highlighted command suggestion before sending the command
   * Right clicking a text field clears it
   * Bee Nests and Beehives show how many bees they contain in the tooltip
-* Added Client Fixes in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
+* Added some fixes (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
   * Animated textures no longer animate while the game is paused
   * Enchantment and effect levels above X are shown as roman numerals instead of the raw translation key, and effects above level X show their level in the inventory
   * Item breaking particles are tinted like the item (e.g. dyed leather armor)
