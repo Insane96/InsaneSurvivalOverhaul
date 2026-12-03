@@ -37,10 +37,15 @@ There are no unit tests — testing is done by running the game.
 
 All gameplay changes are implemented as **Features** inside **Modules**. This is the core pattern:
 
-- **Modules** (`ISOModules.java`) — top-level groupings registered in TOML config: `animals`, `combat`, `death`, `farming`, `hunger_health`, `items`, `mining`, `misc`, `mobs`, `movement`, `sleep`, `world`. Modules are SERVER: features without `@ConfigType` go in `server.toml` (synced to clients). There is no separate client module.
+- **Modules** (`ISOModules.java`) — top-level groupings registered in TOML config: `animals`, `blocks`, `combat`, `death`, `effects`, `farming`, `hunger_health`, `items`, `mining`, `misc`, `mobs`, `movement`, `respawn`, `sleep`, `world`. Modules are SERVER: features without `@ConfigType` go in `server.toml` (synced to clients). There is no separate client module.
   - Integrated packs (`addServerPack`/`addClientPack`) are found before the SERVER config is loaded, so their toggles go in a `<Feature>Common` feature with `@ConfigType(ModConfig.Type.COMMON)`.
   - Client-only methods (`@OnlyIn(Dist.CLIENT)`, client events, `Minecraft`, `LocalPlayer`, ...) go in a `<Feature>Client` feature with `@ConfigType(ModConfig.Type.CLIENT)` and `canBeDisabled = false`, checking `isEnabled(<Feature>.class)`. Never use `this.isEnabled()` in a `<Feature>Client`: it also checks the module "Enable" in `client.toml`, letting the client disable what the server enabled. CLIENT features are not loaded on dedicated servers, so SERVER/COMMON features must never reference `<Feature>Client` classes. Features only register their `@SubscribeEvent` instance methods on `NeoForge.EVENT_BUS`: mod bus events (e.g. `RegisterGuiLayersEvent`, `RegisterKeyMappingsEvent`) stay static methods of the `<Feature>Client`, registered in the client branch of the `InsaneSO` constructor.
 - **Features** — classes annotated with `@LoadFeature(module = ISOModules.X)` that extend `Feature` or `JsonFeature`. Each feature auto-registers itself and its `@Config`-annotated fields into the config file. Features subscribe to NeoForge events via `@SubscribeEvent` methods on the class itself.
+  - **One feature per change**: every gameplay change has its own feature, so it can be toggled on its own. Never add options to a catch-all feature (there are no more `Tweaks`, `Nerfs`, `Misc...` features). Only options about the same subject go in the same feature (e.g. `NoteBlocks`, `Cacti`, `IronGolems`).
+    - A change that's only on/off has no `@Config`: the feature itself is the toggle, its description is the one in `@LoadFeature` and changes off by default use `enabledByDefault = false`.
+    - The config name comes from the class name (`WaterFallDamage` -> "Water fall damage"), set `name` only when it doesn't read well. Option names don't repeat the feature's name.
+    - Features go in the module of what they change, `misc` is only for what doesn't fit elsewhere. Purely client changes are standalone `@ConfigType(ModConfig.Type.CLIENT)` features with their own toggle.
+    - Integrated packs are the exception: their toggles stay grouped in `Packs` and in the `<Feature>Common` features (e.g. `MiscMobsCommon`).
 - **JsonFeature** — features that load additional configuration from JSON files in the config folder (e.g., `WeightedArmor` loads `enchantments_weights.json`). These can sync data to clients.
 
 Feature check pattern: `Feature.isEnabled(MyFeature.class)` or `this.isEnabled()` inside a feature.
@@ -50,15 +55,18 @@ Feature check pattern: `Feature.isEnabled(MyFeature.class)` or `this.isEnabled()
 ```
 module/
   animals/      — breeding, well fed, aging, growth, animal products (shared livestock data)
+  blocks/       — note blocks, cacti, signs, pistons, etc.
   combat/       — armor, crits, knockback, piercing, shields, bows, etc.
   death/        — death-related tweaks
+  effects/      — potions and effects changes
   farming/      — crops, bone meal, hoes, plants growth
   hungerhealth/ — exhaustion, food/drinks, health regen
   items/        — disabled items, stack sizes, copper equipment, etc.
-  mining/       — block definitions, materials/ores, mining misc
-  misc/         — nerfs, packs (integrated data packs), tweaks
+  mining/       — block definitions, materials/ores, mining speed
+  misc/         — packs (integrated data packs), GUI/chat changes, what doesn't fit elsewhere
   mobs/         — mob equipment, spawning, zombie siege
   movement/     — terrain slowdown, weighted armor, climbable, swimming, etc.
+  respawn/      — ghostly, respawn range and penalties, echo pillar
   sleep/        — sleep-related tweaks
   world/        — fluids, seasons, etc.
 
@@ -73,7 +81,7 @@ data/generator/ — Data gen providers (tags, recipes, block states, item models
 ### Mixins
 
 - Accessor mixins in `mixin/accessor/` expose private Minecraft internals.
-- Gameplay mixins in `mixin/module/` follow the naming convention `TargetClassMixin_FeatureName.java`.
+- Gameplay mixins in `mixin/module/` follow the naming convention `TargetClassMixin_FeatureName.java`. Features with more than one mixin have them in a subpackage named after the feature; client mixins go in the module's `client/` package.
 - Mixin methods must be prefixed with `insanesurvivaloverhaul$` and have a javadoc explaining what they do.
 - Use MixinExtras injectors (`@ModifyExpressionValue`, `@WrapOperation`, `@WrapWithCondition`, `@ModifyReturnValue`, `@Local`, ...) wherever possible instead of plain Mixin ones (`@Redirect`, `@ModifyVariable`, `@Inject` with `cancellable`, `@Overwrite`), as they're compatible with other mods' mixins on the same target.
 
