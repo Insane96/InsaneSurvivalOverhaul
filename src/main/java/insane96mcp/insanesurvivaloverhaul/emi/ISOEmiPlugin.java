@@ -24,6 +24,7 @@ import insane96mcp.insanesurvivaloverhaul.module.farming.hoes.Hoes;
 import insane96mcp.insanesurvivaloverhaul.module.hungerhealth.fooddrinks.FoodDrinks;
 import insane96mcp.insanesurvivaloverhaul.module.items.EcologicWood;
 import insane96mcp.insanesurvivaloverhaul.module.items.EnchantedItemsRestrictions;
+import insane96mcp.insanesurvivaloverhaul.module.items.EnderPearlLifespan;
 import insane96mcp.insanesurvivaloverhaul.module.items.NameTags;
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKitRepairRecipe;
@@ -243,7 +244,7 @@ public class ISOEmiPlugin implements EmiPlugin {
 					WetEntities.extinguishFire ? "wet_entities.fire" : null,
 					WetEntities.preventSunBurn ? "wet_entities.sun" : null,
 					WetEntities.spidersCantClimb ? "wet_entities.spiders" : null);
-		if (Feature.isEnabled(Nerfs.class) && Nerfs.enderPearlLifespan > 0)
+		if (Feature.isEnabled(EnderPearlLifespan.class))
 			addInfo(registry, emiIngredientOf(Items.ENDER_PEARL), "ender_pearl", "ender_pearl");
 		if (Feature.isEnabled(FallingBlocksDamage.class)) {
 			List<EmiIngredient> fallingBlocks = new ArrayList<>();
