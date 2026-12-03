@@ -1,6 +1,7 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.misc;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.combat.client;
 
-import insane96mcp.insanesurvivaloverhaul.module.misc.Misc;
+import insane96mcp.insanelib.core.feature.Feature;
+import insane96mcp.insanesurvivaloverhaul.module.combat.NoTiltWithNonDirectionalDamage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -11,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(GameRenderer.class)
-public class GameRendererMixin_Misc {
+public class GameRendererMixin_NoTiltWithNonDirectionalDamage {
 
     /**
      * Suppresses the screen-tilt effect for non-directional damage types (magic, wither, fire,
@@ -19,7 +20,7 @@ public class GameRendererMixin_Misc {
      */
     @ModifyVariable(method = "bobHurt", at = @At(value = "STORE"), ordinal = 3)
     public float insanesurvivaloverhaul$suppressNonDirectionalTilt(float tilt) {
-        if (!Misc.shouldDisableTiltingWithNonDirectionalDamageTypes())
+        if (!Feature.isEnabled(NoTiltWithNonDirectionalDamage.class))
             return tilt;
         LivingEntity livingEntity = (LivingEntity) Minecraft.getInstance().cameraEntity;
         DamageSource lastDamageSource = livingEntity.getLastDamageSource();
