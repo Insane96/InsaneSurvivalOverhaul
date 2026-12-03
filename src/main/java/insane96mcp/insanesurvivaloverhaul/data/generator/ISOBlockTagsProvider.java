@@ -1,6 +1,8 @@
 package insane96mcp.insanesurvivaloverhaul.data.generator;
 
 import insane96mcp.insanesurvivaloverhaul.InsaneSO;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.FallingBreaksGlass;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.NoSneakBypass;
 import insane96mcp.insanesurvivaloverhaul.module.farming.bonemeal.BoneMeal;
 import insane96mcp.insanesurvivaloverhaul.module.farming.crops.Crops;
 import insane96mcp.insanesurvivaloverhaul.module.farming.hoes.Hoes;
@@ -9,7 +11,6 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.beegoreveins.BigOreVeins
 import insane96mcp.insanesurvivaloverhaul.module.mining.blockhardness.BlockHardness;
 import insane96mcp.insanesurvivaloverhaul.module.misc.beacon.BeaconFeature;
 import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockFeature;
-import insane96mcp.insanesurvivaloverhaul.module.misc.tweaks.Tweaks;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.SpiderProofBlocks;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.spawning.Spawning;
 import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
@@ -82,9 +83,9 @@ public class ISOBlockTagsProvider extends BlockTagsProvider {
                 .add(Blocks.SCAFFOLDING, Blocks.POINTED_DRIPSTONE)
                 .addTag(BlockTags.ANVIL);
         //noinspection unchecked
-        tag(Tweaks.BREAK_ON_FALL)
+        tag(FallingBreaksGlass.BREAK_ON_FALL)
                 .addTags(Tags.Blocks.GLASS_BLOCKS, BlockTags.LEAVES);
-        tag(Tweaks.NO_SNEAK_BYPASS_BLACKLIST);
+        tag(NoSneakBypass.BLACKLIST);
         tag(SpiderProofBlocks.SPIDERS_CANT_CLIMB)
                 .addTag(Tags.Blocks.GLAZED_TERRACOTTAS);
         tag(TALL_GRASS)
