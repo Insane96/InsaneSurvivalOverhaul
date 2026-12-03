@@ -9,6 +9,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class ISOModules {
 	public static final String ANIMALS = InsaneSO.MOD_ID + ":animals";
+	public static final String BLOCKS = InsaneSO.MOD_ID + ":blocks";
 	public static final String COMBAT = InsaneSO.MOD_ID + ":combat";
 	public static final String DEATH = InsaneSO.MOD_ID + ":death";
 	public static final String FARMING = InsaneSO.MOD_ID + ":farming";
@@ -24,6 +25,7 @@ public class ISOModules {
 
 	public static void init(IEventBus eventBus, ModConfigSpec.Builder builder) {
 		create(ANIMALS, "Animals", eventBus);
+		create(BLOCKS, "Blocks", eventBus);
 		create(COMBAT, "Combat", eventBus);
 		create(DEATH, "Death", eventBus);
 		create(FARMING, "Farming", eventBus);
