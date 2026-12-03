@@ -9,8 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Player.class)
 public class PlayerMixin_NoDamageWhenSpamming {
-
-
     /**
      * When enabled, replaces the 0.2 attack power threshold with 0 so that any attack
      * below full charge deals no damage at all.
@@ -28,5 +26,4 @@ public class PlayerMixin_NoDamageWhenSpamming {
     public float insanesurvivaloverhaul$noDamageWhenSpammingMultiplier(float value) {
         return Feature.isEnabled(NoDamageWhenSpamming.class) ? 1f : value;
     }
-
 }

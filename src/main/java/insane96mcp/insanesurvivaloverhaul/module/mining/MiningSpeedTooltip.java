@@ -3,7 +3,6 @@ package insane96mcp.insanesurvivaloverhaul.module.mining;
 import insane96mcp.insanelib.core.feature.ConfigType;
 import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
-import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.insanesurvivaloverhaul.module.ISOModules;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -18,18 +17,15 @@ import net.neoforged.neoforge.client.event.AddAttributeTooltipsEvent;
 import net.neoforged.neoforge.common.util.AttributeUtil;
 
 @ConfigType(ModConfig.Type.CLIENT)
-@LoadFeature(module = ISOModules.MINING, canBeDisabled = false)
-public class MiningMiscClient extends Feature {
-	@Config(description = "Tools with a mining speed set via the minecraft:tool component show it as a tooltip.")
-	public static Boolean miningSpeedTooltip = true;
-
+@LoadFeature(module = ISOModules.MINING, description = "Tools with a mining speed set via the minecraft:tool component show it as a tooltip.")
+public class MiningSpeedTooltip extends Feature {
 	/**
 	 * Adds the mining speed line right after the attribute lines, so it stays grouped with them instead of ending up
 	 * after other mods' lines (e.g. runes) appended to the tooltip.
 	 */
 	@SubscribeEvent
 	public void onAttributeTooltips(AddAttributeTooltipsEvent event) {
-		if (!isEnabled(MiningMisc.class) || !miningSpeedTooltip)
+		if (!this.isEnabled())
 			return;
 		ItemStack stack = event.getStack();
 		Tool toolComponent = stack.get(DataComponents.TOOL);

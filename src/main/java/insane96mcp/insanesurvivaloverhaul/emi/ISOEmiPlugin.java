@@ -38,8 +38,9 @@ import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKitRepair
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKits;
 import insane96mcp.insanesurvivaloverhaul.module.items.shulkerboxes.ShulkerBoxesCommon;
 import insane96mcp.insanesurvivaloverhaul.module.items.stonetoolsgone.StoneToolsGoneCommon;
+import insane96mcp.insanesurvivaloverhaul.module.mining.BreakSlabHalves;
 import insane96mcp.insanesurvivaloverhaul.module.mining.MaterialsAndOresCommon;
-import insane96mcp.insanesurvivaloverhaul.module.mining.MiningMisc;
+import insane96mcp.insanesurvivaloverhaul.module.mining.ShovelsRemoveSnowLayers;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilCrafting;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilRecipeReloadListener;
 import insane96mcp.insanesurvivaloverhaul.module.misc.*;
@@ -225,12 +226,10 @@ public class ISOEmiPlugin implements EmiPlugin {
 			if (Minecarts.furnaceMinecartsAcceptAnyFuel)
 				addInfo(registry, emiIngredientOf(Items.FURNACE_MINECART), "furnace_minecart", "furnace_minecart");
 		}
-		if (Feature.isEnabled(MiningMisc.class)) {
-			if (MiningMisc.shovelsRemoveSnowLayers)
-				addInfo(registry, EmiIngredient.of(ItemTags.SHOVELS), "shovels", "shovels");
-			if (MiningMisc.sneakToBreakHalfOfDoubleSlabs)
-				addInfo(registry, EmiIngredient.of(ItemTags.SLABS), "slabs", "slabs");
-		}
+		if (Feature.isEnabled(ShovelsRemoveSnowLayers.class))
+			addInfo(registry, EmiIngredient.of(ItemTags.SHOVELS), "shovels", "shovels");
+		if (Feature.isEnabled(BreakSlabHalves.class))
+			addInfo(registry, EmiIngredient.of(ItemTags.SLABS), "slabs", "slabs");
 		if (Feature.isEnabled(SpiderProofBlocks.class)) {
 			List<EmiIngredient> spidersCantClimb = getBlocksInTag(SpiderProofBlocks.SPIDERS_CANT_CLIMB);
 			if (!spidersCantClimb.isEmpty())
