@@ -1,6 +1,7 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.combat.misccombat;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.combat;
 
-import insane96mcp.insanesurvivaloverhaul.module.combat.MiscCombat;
+import insane96mcp.insanelib.core.feature.Feature;
+import insane96mcp.insanesurvivaloverhaul.module.combat.BodyArmorDurability;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -13,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntity.class)
-public abstract class LivingEntityMixin_MiscCombat {
+public abstract class LivingEntityMixin_BodyArmorDurability {
     @Shadow
     protected abstract void doHurtEquipment(DamageSource damageSource, float damageAmount, EquipmentSlot... slots);
 
@@ -27,7 +28,7 @@ public abstract class LivingEntityMixin_MiscCombat {
     @Inject(method = "hurtArmor", at = @At("HEAD"))
     private void insanesurvivaloverhaul$damageBodyArmor(DamageSource damageSource, float damageAmount, CallbackInfo ci) {
         if (!((Object) this instanceof Mob)
-                || !MiscCombat.damageBodyArmor()
+                || !Feature.isEnabled(BodyArmorDurability.class)
                 || !this.getItemBySlot(EquipmentSlot.BODY).isDamageableItem())
             return;
 
