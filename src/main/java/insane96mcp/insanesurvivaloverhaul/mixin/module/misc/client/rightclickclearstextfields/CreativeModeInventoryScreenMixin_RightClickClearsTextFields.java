@@ -1,4 +1,4 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clientutility;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.client.rightclickclearstextfields;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Share;
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.Objects;
 
 @Mixin(CreativeModeInventoryScreen.class)
-public abstract class CreativeModeInventoryScreenMixin_ClientUtility {
+public abstract class CreativeModeInventoryScreenMixin_RightClickClearsTextFields {
     @Shadow private EditBox searchBox;
 
     @Shadow private void refreshSearchResults() {}
