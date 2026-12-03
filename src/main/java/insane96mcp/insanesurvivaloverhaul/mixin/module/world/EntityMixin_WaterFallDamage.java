@@ -1,8 +1,9 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.world.fluids;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.world;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import insane96mcp.insanesurvivaloverhaul.module.world.Fluids;
+import insane96mcp.insanelib.core.feature.Feature;
+import insane96mcp.insanesurvivaloverhaul.module.world.WaterFallDamage;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -14,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 @Mixin(Entity.class)
-public class EntityMixin_Fluid {
+public class EntityMixin_WaterFallDamage {
     @Shadow
     protected Object2DoubleMap<FluidType> forgeFluidTypeHeight;
 
@@ -24,7 +25,7 @@ public class EntityMixin_Fluid {
      */
     @ModifyConstant(method = "updateInWaterStateAndDoFluidPushing", constant = @Constant(floatValue = 1f))
     private float insanesurvivaloverhaul$onFluidFallModifier(float waterFallDamageModifier) {
-        return Fluids.shouldOverrideWaterFallDamageModifier() && this.forgeFluidTypeHeight.object2DoubleEntrySet().stream().anyMatch(e -> e.getKey().equals(NeoForgeMod.WATER_TYPE.value())) ? 0.75f : waterFallDamageModifier;
+        return Feature.isEnabled(WaterFallDamage.class) && this.forgeFluidTypeHeight.object2DoubleEntrySet().stream().anyMatch(e -> e.getKey().equals(NeoForgeMod.WATER_TYPE.value())) ? 0.75f : waterFallDamageModifier;
     }
 
     /**
@@ -33,7 +34,7 @@ public class EntityMixin_Fluid {
      */
     @WrapOperation(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;resetFallDistance()V"))
     private void insanesurvivaloverhaul$onResetFallDistanceInMove(Entity instance, Operation<Void> original) {
-        if (Fluids.shouldOverrideWaterFallDamageModifier())
+        if (Feature.isEnabled(WaterFallDamage.class))
             return;
         original.call(instance);
     }
@@ -44,7 +45,7 @@ public class EntityMixin_Fluid {
      */
     @WrapOperation(method = "updateInWaterStateAndDoWaterCurrentPushing", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;resetFallDistance()V"))
     private void insanesurvivaloverhaul$onResetFallDistanceInUpdateInWaterState(Entity instance, Operation<Void> original) {
-        if (Fluids.shouldOverrideWaterFallDamageModifier())
+        if (Feature.isEnabled(WaterFallDamage.class))
             return;
         original.call(instance);
     }

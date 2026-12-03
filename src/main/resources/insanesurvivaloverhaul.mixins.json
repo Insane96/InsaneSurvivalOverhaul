@@ -154,18 +154,18 @@
         "module.sleep.tiredness.ServerLevelMixin_Tiredness",
         "module.world.AbstractCauldronBlockMixin_EvaporatingCauldrons",
         "module.world.BaseSpawnerMixin_Spawners",
+        "module.world.EntityMixin_WaterFallDamage",
         "module.world.SpringFeatureMixin_NoNetherLavaPockets",
         "module.world.coalfire.CampfireBlockEntityMixin_CoalFire",
         "module.world.coalfire.CampfireBlockMixin_CoalFire",
         "module.world.coalfire.FireBlockMixin_CoalFire",
-        "module.world.fluids.EntityMixin_Fluid",
-        "module.world.fluids.FlowingFluidMixin_Fluid",
-        "module.world.fluids.FluidTypeMixin_Fluid",
-        "module.world.fluids.LavaFluidMixin_Fluid",
-        "module.world.fluids.WaterFluidMixin_Fluid",
+        "module.world.fluidsnoexplosionresistance.LavaFluidMixin_FluidsNoExplosionResistance",
+        "module.world.fluidsnoexplosionresistance.WaterFluidMixin_FluidsNoExplosionResistance",
         "module.world.sponges.BlockBehaviourMixin_Sponges",
         "module.world.sponges.SpongeBlockMixin_Sponges",
-        "module.world.thunderstorms.ServerLevelMixin_Thunderstorms"
+        "module.world.thunderstorms.ServerLevelMixin_Thunderstorms",
+        "module.world.waterpush.FlowingFluidMixin_WaterPush",
+        "module.world.waterpush.FluidTypeMixin_WaterPush"
     ],
     "injectors": {
         "defaultRequire": 1
