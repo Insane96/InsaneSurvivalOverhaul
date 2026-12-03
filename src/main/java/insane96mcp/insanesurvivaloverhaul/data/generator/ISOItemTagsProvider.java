@@ -9,13 +9,13 @@ import insane96mcp.insanesurvivaloverhaul.module.combat.fletching.FletchingFeatu
 import insane96mcp.insanesurvivaloverhaul.module.farming.crops.Crops;
 import insane96mcp.insanesurvivaloverhaul.module.hungerhealth.fooddrinks.FoodDrinks;
 import insane96mcp.insanesurvivaloverhaul.module.items.CopperEquipment;
+import insane96mcp.insanesurvivaloverhaul.module.items.WorldImmuneItems;
 import insane96mcp.insanesurvivaloverhaul.module.items.dagger.DaggerEquipment;
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
 import insane96mcp.insanesurvivaloverhaul.module.items.stacksizes.StackSizes;
 import insane96mcp.insanesurvivaloverhaul.module.items.unvanishableitems.UnvanishableItems;
 import insane96mcp.insanesurvivaloverhaul.module.mining.beegoreveins.BigOreVeins;
 import insane96mcp.insanesurvivaloverhaul.module.mining.reversiblestonecutting.ReversibleStonecutting;
-import insane96mcp.insanesurvivaloverhaul.module.misc.tweaks.Tweaks;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.villager.Villagers;
 import insane96mcp.insanesurvivaloverhaul.module.movement.TerrainSlowdown;
 import insane96mcp.insanesurvivaloverhaul.module.respawn.echopillar.EchoPillar;
@@ -99,7 +99,7 @@ public class ISOItemTagsProvider extends ItemTagsProvider {
                 .add(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM)
                 .addOptional(ResourceLocation.parse("quark:glow_shroom"));
 
-        tag(Tweaks.WORLD_IMMUNE)
+        tag(WorldImmuneItems.WORLD_IMMUNE)
                 .add(Items.NETHERITE_BLOCK, Items.NETHERITE_INGOT)
                 .addOptionalTag(ResourceLocation.parse("insanelib:equipment/netherite"));
 

@@ -13,10 +13,15 @@ import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.module.base.Wetness;
 import insane96mcp.insanesurvivaloverhaul.InsaneSO;
 import insane96mcp.insanesurvivaloverhaul.data.generator.ISOItemTagsProvider;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.Cacti;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.FallingBreaksGlass;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.NoSneakBypass;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.noteblocks.NoteBlocks;
 import insane96mcp.insanesurvivaloverhaul.module.combat.bows.Bows;
 import insane96mcp.insanesurvivaloverhaul.module.combat.fletching.FletchingFeature;
 import insane96mcp.insanesurvivaloverhaul.module.death.DeathMaxHealthPenalty;
 import insane96mcp.insanesurvivaloverhaul.module.death.DeathMaxHealthPenaltyCommon;
+import insane96mcp.insanesurvivaloverhaul.module.effects.TotemResistance;
 import insane96mcp.insanesurvivaloverhaul.module.farming.bonemeal.BoneMeal;
 import insane96mcp.insanesurvivaloverhaul.module.farming.crops.Crops;
 import insane96mcp.insanesurvivaloverhaul.module.farming.crops.CropsCommon;
@@ -26,6 +31,7 @@ import insane96mcp.insanesurvivaloverhaul.module.items.EcologicWood;
 import insane96mcp.insanesurvivaloverhaul.module.items.EnchantedItemsRestrictions;
 import insane96mcp.insanesurvivaloverhaul.module.items.EnderPearlLifespan;
 import insane96mcp.insanesurvivaloverhaul.module.items.NameTags;
+import insane96mcp.insanesurvivaloverhaul.module.items.TridentsToggleLevers;
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKitRepairRecipe;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKits;
@@ -37,7 +43,6 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilCraft
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilRecipeReloadListener;
 import insane96mcp.insanesurvivaloverhaul.module.misc.*;
 import insane96mcp.insanesurvivaloverhaul.module.misc.lowfish.LowFish;
-import insane96mcp.insanesurvivaloverhaul.module.misc.tweaks.Tweaks;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.MiscMobsCommon;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.SpiderProofBlocks;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.UnsaddleWithShears;
@@ -271,34 +276,34 @@ public class ISOEmiPlugin implements EmiPlugin {
 					BoneMeal.boneMealDirtToGrass ? "bone_meal.dirt_to_grass" : null,
 					BoneMeal.boneMealCanesAndCactus.max > 0 ? "bone_meal.canes_and_cactus" : null);
 		}
-		if (Feature.isEnabled(Tweaks.class)) {
-			if (Tweaks.fallingBreakingGlass) {
-				List<EmiIngredient> breakOnFall = getBlocksInTag(Tweaks.BREAK_ON_FALL);
-				if (!breakOnFall.isEmpty())
-					addInfo(registry, EmiIngredient.of(breakOnFall), "break_on_fall", "break_on_fall");
-			}
-			if (Tweaks.totemResistance)
-				addInfo(registry, emiIngredientOf(Items.TOTEM_OF_UNDYING), "totem_of_undying", "totem_of_undying");
+		if (Feature.isEnabled(FallingBreaksGlass.class)) {
+			List<EmiIngredient> breakOnFall = getBlocksInTag(FallingBreaksGlass.BREAK_ON_FALL);
+			if (!breakOnFall.isEmpty())
+				addInfo(registry, EmiIngredient.of(breakOnFall), "break_on_fall", "break_on_fall");
+		}
+		if (Feature.isEnabled(TotemResistance.class))
+			addInfo(registry, emiIngredientOf(Items.TOTEM_OF_UNDYING), "totem_of_undying", "totem_of_undying");
+		if (Feature.isEnabled(NoteBlocks.class))
 			addInfo(registry, emiIngredientOf(Items.NOTE_BLOCK), "note_block",
-					Tweaks.lessRestrictiveNoteBlocks ? "note_block" : null,
-					Tweaks.reverseNoteBlockTuning ? "note_block.reverse_tuning" : null,
-					Tweaks.exactNoteBlockTuning ? "note_block.exact_tuning" : null,
-					Tweaks.noteBlocksPlayOnLanding ? "note_block.landing" : null);
-			if (Tweaks.tridentsToggleLevers)
-				addInfo(registry, emiIngredientOf(Items.TRIDENT, Items.LEVER), "trident", "trident");
+					NoteBlocks.lessRestrictive ? "note_block" : null,
+					NoteBlocks.reverseTuning ? "note_block.reverse_tuning" : null,
+					NoteBlocks.exactTuning ? "note_block.exact_tuning" : null,
+					NoteBlocks.playOnLanding ? "note_block.landing" : null);
+		if (Feature.isEnabled(TridentsToggleLevers.class))
+			addInfo(registry, emiIngredientOf(Items.TRIDENT, Items.LEVER), "trident", "trident");
+		if (Feature.isEnabled(Cacti.class))
 			addInfo(registry, emiIngredientOf(Items.CACTUS), "cactus",
-					Tweaks.stableCacti ? "cactus" : null,
-					Tweaks.noCactusDamageIfDressed ? "cactus.dressed" : null,
-					Tweaks.itemSafeCacti ? "cactus.item_safe" : null);
-			if (Tweaks.noSneakBypass) {
-				List<EmiIngredient> noSneakBypass = new ArrayList<>();
-				for (Block block : List.of(Blocks.MAGMA_BLOCK, Blocks.SLIME_BLOCK, Blocks.TURTLE_EGG, Blocks.REDSTONE_ORE, Blocks.DEEPSLATE_REDSTONE_ORE)) {
-					if (!block.defaultBlockState().is(Tweaks.NO_SNEAK_BYPASS_BLACKLIST))
-						noSneakBypass.add(EmiStack.of(block));
-				}
-				if (!noSneakBypass.isEmpty())
-					addInfo(registry, EmiIngredient.of(noSneakBypass), "no_sneak_bypass", "no_sneak_bypass");
+					Cacti.stable ? "cactus" : null,
+					Cacti.noDamageIfDressed ? "cactus.dressed" : null,
+					Cacti.itemSafe ? "cactus.item_safe" : null);
+		if (Feature.isEnabled(NoSneakBypass.class)) {
+			List<EmiIngredient> noSneakBypass = new ArrayList<>();
+			for (Block block : List.of(Blocks.MAGMA_BLOCK, Blocks.SLIME_BLOCK, Blocks.TURTLE_EGG, Blocks.REDSTONE_ORE, Blocks.DEEPSLATE_REDSTONE_ORE)) {
+				if (!block.defaultBlockState().is(NoSneakBypass.BLACKLIST))
+					noSneakBypass.add(EmiStack.of(block));
 			}
+			if (!noSneakBypass.isEmpty())
+				addInfo(registry, EmiIngredient.of(noSneakBypass), "no_sneak_bypass", "no_sneak_bypass");
 		}
 		if (earlyShulkerBoxes && Feature.isEnabled(Pouch.class))
 			addInfo(registry, emiIngredientOf(Items.SHULKER_BOX), "shulker_box_from_pouches", "shulker_box_from_pouches");

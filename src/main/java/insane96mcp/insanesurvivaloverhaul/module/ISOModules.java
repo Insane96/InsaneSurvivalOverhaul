@@ -12,6 +12,7 @@ public class ISOModules {
 	public static final String BLOCKS = InsaneSO.MOD_ID + ":blocks";
 	public static final String COMBAT = InsaneSO.MOD_ID + ":combat";
 	public static final String DEATH = InsaneSO.MOD_ID + ":death";
+	public static final String EFFECTS = InsaneSO.MOD_ID + ":effects";
 	public static final String FARMING = InsaneSO.MOD_ID + ":farming";
 	public static final String HUNGER_HEALTH = InsaneSO.MOD_ID + ":hunger_health";
 	public static final String ITEMS = InsaneSO.MOD_ID + ":items";
@@ -28,6 +29,7 @@ public class ISOModules {
 		create(BLOCKS, "Blocks", eventBus);
 		create(COMBAT, "Combat", eventBus);
 		create(DEATH, "Death", eventBus);
+		create(EFFECTS, "Effects", eventBus);
 		create(FARMING, "Farming", eventBus);
 		create(HUNGER_HEALTH, "Hunger & Health", eventBus);
 		create(ITEMS, "Items", eventBus);
