@@ -105,6 +105,8 @@ WARNING, configs changed!
 * Fixed the hand sometimes not swinging when using Bone Meal on Cacti, Sugar Canes, Dirt and Farmland
 * Fixed Bundles' tooltip showing a max of 64 items even with increased stack sizes (now shows the max calculated from Stack Sizes feature)
 * Fixed Rune Enchanting's Sweeping Edge Rune not being disabled by the Sweep Overhaul data pack: it could still be found, even if it can't be applied to any item
+* Fixed the hearts gained with Crystal Hearts being lost when coming back from the End, or on death if losing max health on death is disabled
+* Fixed the max health change being lost when leaving the game at the death screen
 
 # 5.16.11.0
 * Daggers now count as equipment of their material, like Swords
