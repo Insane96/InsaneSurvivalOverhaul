@@ -16,7 +16,7 @@ import insane96mcp.insanesurvivaloverhaul.module.mobs.spawning.Spawning;
 import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
 import insane96mcp.insanesurvivaloverhaul.module.respawn.echopillar.EchoPillar;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.Tiredness;
-import insane96mcp.insanesurvivaloverhaul.module.world.Nether;
+import insane96mcp.insanesurvivaloverhaul.module.world.NetherPortals;
 import insane96mcp.insanesurvivaloverhaul.module.world.coalfire.CoalFire;
 import insane96mcp.insanesurvivaloverhaul.module.world.fallingblocksdamage.FallingBlocksDamage;
 import net.minecraft.core.HolderLookup;
@@ -91,7 +91,7 @@ public class ISOBlockTagsProvider extends BlockTagsProvider {
         tag(TALL_GRASS)
                 .add(Blocks.SHORT_GRASS).add(Blocks.TALL_GRASS).add(Blocks.FERN).add(Blocks.LARGE_FERN);
 
-        tag(Nether.PORTAL_CORNERS)
+        tag(NetherPortals.PORTAL_CORNERS)
                 .add(Blocks.CRYING_OBSIDIAN);
         tag(BlockTags.RAILS)
                 .add(Minecarts.COPPER_POWERED_RAIL.block().get(), Minecarts.GOLDEN_POWERED_RAIL.block().get());

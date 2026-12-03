@@ -56,7 +56,8 @@ import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.EnergyBoostItem
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.Tiredness;
 import insane96mcp.insanesurvivaloverhaul.module.world.Berries;
 import insane96mcp.insanesurvivaloverhaul.module.world.BerriesCommon;
-import insane96mcp.insanesurvivaloverhaul.module.world.Nether;
+import insane96mcp.insanesurvivaloverhaul.module.world.EvaporatingCauldrons;
+import insane96mcp.insanesurvivaloverhaul.module.world.NetherPortals;
 import insane96mcp.insanesurvivaloverhaul.module.world.Sponges;
 import insane96mcp.insanesurvivaloverhaul.module.world.coalfire.CoalFire;
 import insane96mcp.insanesurvivaloverhaul.module.world.fallingblocksdamage.FallingBlocksDamage;
@@ -117,10 +118,8 @@ public class ISOEmiPlugin implements EmiPlugin {
 					.rightInput(EmiIngredient.of(fire), false, slotWidget -> slotWidget.appendTooltip(Component.literal("Basically fire").withStyle(ChatFormatting.GREEN)))
 					.output(EmiStack.of(CoalFire.BURNT_LOG.item().get())).build());
 		}
-		if (Feature.isEnabled(Nether.class)) {
-			if (Nether.portalRequiresCryingObsidian)
-				registry.addRecipe(createSimpleInfo(EmiIngredient.of(Nether.PORTAL_CORNERS), "info_portal_corners", Component.translatable("emi.info.insanesurvivaloverhaul.portal_corners")));
-		}
+		if (Feature.isEnabled(NetherPortals.class) && NetherPortals.requireCryingObsidian)
+			registry.addRecipe(createSimpleInfo(EmiIngredient.of(NetherPortals.PORTAL_CORNERS), "info_portal_corners", Component.translatable("emi.info.insanesurvivaloverhaul.portal_corners")));
 		if (Feature.isEnabled(FletchingFeature.class)) {
 			registry.addCategory(EmiFletchingRecipe.CATEGORY);
 			registry.addWorkstation(EmiFletchingRecipe.CATEGORY, EmiStack.of(Items.FLETCHING_TABLE));
@@ -185,7 +184,7 @@ public class ISOEmiPlugin implements EmiPlugin {
 			if (Bows.arrowsWaterInertia > 0.6d)
 				addInfo(registry, EmiIngredient.of(ItemTags.ARROWS), "arrows", "arrows.water");
 		}
-		if (Feature.isEnabled(Nether.class) && Nether.cauldronWaterEvaporates)
+		if (Feature.isEnabled(EvaporatingCauldrons.class))
 			addInfo(registry, emiIngredientOf(Items.CAULDRON), "cauldron", "cauldron");
 		if (Feature.isEnabled(Hoes.class))
 			addInfo(registry, EmiIngredient.of(ItemTags.HOES), "hoes", "hoes");
