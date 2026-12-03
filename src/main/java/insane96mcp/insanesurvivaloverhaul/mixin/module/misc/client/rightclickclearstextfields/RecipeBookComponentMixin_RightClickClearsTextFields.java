@@ -1,4 +1,4 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clientutility;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.client.rightclickclearstextfields;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(RecipeBookComponent.class)
-public abstract class RecipeBookComponentMixin_ClientUtility {
+public abstract class RecipeBookComponentMixin_RightClickClearsTextFields {
     @Shadow private void checkSearchStringUpdate() {}
 
     /**

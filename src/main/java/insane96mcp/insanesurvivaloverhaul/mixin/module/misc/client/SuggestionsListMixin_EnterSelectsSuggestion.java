@@ -1,9 +1,10 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clientutility;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.client;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.brigadier.suggestion.Suggestion;
-import insane96mcp.insanesurvivaloverhaul.module.misc.clientutility.ClientUtility;
+import insane96mcp.insanelib.core.feature.Feature;
+import insane96mcp.insanesurvivaloverhaul.module.misc.EnterSelectsSuggestion;
 import net.minecraft.client.gui.components.CommandSuggestions;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Final;
@@ -14,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.List;
 
 @Mixin(CommandSuggestions.SuggestionsList.class)
-public abstract class SuggestionsListMixin_ClientUtility {
+public abstract class SuggestionsListMixin_EnterSelectsSuggestion {
     @Shadow boolean tabCycles;
     @Shadow @Final private List<Suggestion> suggestionList;
     @Shadow private int current;
@@ -30,7 +31,7 @@ public abstract class SuggestionsListMixin_ClientUtility {
         if (original
                 || (keyCode != GLFW.GLFW_KEY_ENTER && keyCode != GLFW.GLFW_KEY_KP_ENTER)
                 || this.tabCycles
-                || !ClientUtility.doesEnterSelectHighlightedSuggestion()
+                || !Feature.isEnabled(EnterSelectsSuggestion.class)
                 || this.suggestionList.get(this.current).apply(this.originalContents).equals(this.originalContents))
             return original;
         this.useSuggestion();

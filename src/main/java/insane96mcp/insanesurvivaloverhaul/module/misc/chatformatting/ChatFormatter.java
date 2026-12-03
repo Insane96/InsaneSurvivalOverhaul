@@ -1,4 +1,4 @@
-package insane96mcp.insanesurvivaloverhaul.module.misc.clientutility;
+package insane96mcp.insanesurvivaloverhaul.module.misc.chatformatting;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.*;

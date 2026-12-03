@@ -1,9 +1,9 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clientutility;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.client.rightclickclearstextfields;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import insane96mcp.insanesurvivaloverhaul.mixin.accessor.EditBoxAccessor;
-import insane96mcp.insanesurvivaloverhaul.module.misc.clientutility.ClientUtility;
+import insane96mcp.insanesurvivaloverhaul.module.misc.RightClickClearsTextFields;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
 import org.lwjgl.glfw.GLFW;
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(AbstractWidget.class)
-public abstract class AbstractWidgetMixin_ClientUtility {
+public abstract class AbstractWidgetMixin_RightClickClearsTextFields {
     /**
      * Lets editable text fields be clicked with the right mouse button.
      */
@@ -40,6 +40,6 @@ public abstract class AbstractWidgetMixin_ClientUtility {
         return button == GLFW.GLFW_MOUSE_BUTTON_RIGHT
                 && widget instanceof EditBox editBox
                 && ((EditBoxAccessor) editBox).getIsEditable()
-                && ClientUtility.doesRmbClearTextFields();
+                && RightClickClearsTextFields.isActive();
     }
 }
