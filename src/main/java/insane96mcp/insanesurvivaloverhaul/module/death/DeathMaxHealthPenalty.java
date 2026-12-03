@@ -1,6 +1,5 @@
 package insane96mcp.insanesurvivaloverhaul.module.death;
 
-import insane96mcp.insanelib.core.ModNBTData;
 import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
 import insane96mcp.insanelib.core.feature.Module;
@@ -9,7 +8,6 @@ import insane96mcp.insanesurvivaloverhaul.module.ISOModules;
 import insane96mcp.insanesurvivaloverhaul.setup.ISORegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -22,10 +20,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 @LoadFeature(module = ISOModules.DEATH,
@@ -45,44 +41,39 @@ public class DeathMaxHealthPenalty extends Feature {
 		super.init(module, enabledByDefault, canBeDisabled);
 		DEATH_PENALTY_ID = this.createDataKey("death_penalty");	}
 
-	@SubscribeEvent(priority = EventPriority.LOWEST)
-	public void onPlayerDeath(LivingDeathEvent event) {
-		if (!this.isEnabled()
-				|| !(event.getEntity() instanceof ServerPlayer player))
+	/**
+	 * Vanilla only copies the base values of the attributes to the new player, so without this the max health modifier
+	 * is lost when respawning and when coming back from the End
+	 */
+	@SubscribeEvent
+	public void onPlayerClone(PlayerEvent.Clone event) {
+		if (!this.isEnabled())
 			return;
 
-		GameRules gameRules = player.level().getGameRules();
-		int healthLost = gameRules.getInt(RULE_DEATHHEALTHLOST);
-		if (healthLost <= 0)
-			return;
-		int minHealth = gameRules.getInt(RULE_DEATHMINHEALTH);
-
+		Player player = event.getEntity();
+		AttributeInstance originalInstance = event.getOriginal().getAttribute(Attributes.MAX_HEALTH);
 		AttributeInstance instance = player.getAttribute(Attributes.MAX_HEALTH);
-		if (instance == null)
+		if (originalInstance == null || instance == null)
 			return;
-		AttributeModifier modifier = instance.getModifier(DEATH_PENALTY_ID);
-		int newHealthPenalty;
-		if (modifier == null)
-			newHealthPenalty = -healthLost;
-		else
-			newHealthPenalty = (int) (modifier.amount() - healthLost);
-		if (newHealthPenalty < -20 + minHealth)
-			newHealthPenalty = -20 + minHealth;
-		ModNBTData.putPersisted(player, DEATH_PENALTY_ID, newHealthPenalty);
+		AttributeModifier modifier = originalInstance.getModifier(DEATH_PENALTY_ID);
+		double amount = modifier != null ? modifier.amount() : 0d;
+		if (event.isWasDeath())
+			amount = applyDeathPenalty(amount, player.level().getGameRules());
+		if (amount == 0d)
+			return;
+		instance.addOrReplacePermanentModifier(new AttributeModifier(DEATH_PENALTY_ID, amount, AttributeModifier.Operation.ADD_VALUE));
+		//Vanilla already set the health, but without the modifier
+		player.setHealth(event.isWasDeath() ? player.getMaxHealth() : event.getOriginal().getHealth());
 	}
 
-	@SubscribeEvent
-	public void onPlayerJoinLevel(EntityJoinLevelEvent event) {
-		if (!this.isEnabled()
-				|| !(event.getEntity() instanceof Player player)
-				|| ModNBTData.getPersisted(player, DEATH_PENALTY_ID, Integer.class) == 0)
-			return;
-		int healthPenalty = ModNBTData.getPersisted(player, DEATH_PENALTY_ID, Integer.class);
-		AttributeInstance instance = player.getAttribute(Attributes.MAX_HEALTH);
-		if (instance == null)
-			return;
-		instance.addOrReplacePermanentModifier(new AttributeModifier(DEATH_PENALTY_ID, healthPenalty, AttributeModifier.Operation.ADD_VALUE));
-		ModNBTData.removePersisted(player, DEATH_PENALTY_ID);
+	/**
+	 * Returns the max health modifier amount after a death
+	 */
+	private static double applyDeathPenalty(double amount, GameRules gameRules) {
+		int healthLost = gameRules.getInt(RULE_DEATHHEALTHLOST);
+		if (healthLost <= 0)
+			return amount;
+		return Math.max(amount - healthLost, gameRules.getInt(RULE_DEATHMINHEALTH) - 20);
 	}
 
 	public static class CrystalHeartItem extends Item {
