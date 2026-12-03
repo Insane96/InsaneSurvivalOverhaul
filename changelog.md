@@ -1,4 +1,4 @@
-# Upcoming
+# 5.17.0.0-beta
 Requires InsaneLib 2.5.6.0 or newer
 WARNING, configs changed!
 * **Config overhaul**
