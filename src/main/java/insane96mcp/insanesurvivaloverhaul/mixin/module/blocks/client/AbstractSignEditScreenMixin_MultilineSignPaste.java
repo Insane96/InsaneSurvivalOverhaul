@@ -1,8 +1,9 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clientfixes;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.blocks.client;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import insane96mcp.insanesurvivaloverhaul.module.misc.clientfixes.ClientFixes;
+import insane96mcp.insanelib.core.feature.Feature;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.MultilineSignPaste;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.Screen;
@@ -14,7 +15,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(AbstractSignEditScreen.class)
-public class AbstractSignEditScreenMixin_ClientFixes {
+public class AbstractSignEditScreenMixin_MultilineSignPaste {
     @Shadow @Final private String[] messages;
     @Shadow private int line;
 
@@ -23,7 +24,7 @@ public class AbstractSignEditScreenMixin_ClientFixes {
      */
     @WrapOperation(method = "keyPressed", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/font/TextFieldHelper;keyPressed(I)Z"))
     private boolean insanesurvivaloverhaul$multilineCopyPaste(TextFieldHelper signField, int keyCode, Operation<Boolean> original) {
-        if (!ClientFixes.isMultilineSignPasteEnabled())
+        if (!Feature.isEnabled(MultilineSignPaste.class))
             return original.call(signField, keyCode);
 
         Minecraft minecraft = Minecraft.getInstance();

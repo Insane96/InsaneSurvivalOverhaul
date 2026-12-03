@@ -1,8 +1,6 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clientfixes;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.effects.client.portaloverlaywithnausea;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import insane96mcp.insanesurvivaloverhaul.module.misc.clientfixes.ClientFixes;
-import insane96mcp.insanesurvivaloverhaul.module.misc.clientfixes.IPortalOverlayPlayer;
+import insane96mcp.insanesurvivaloverhaul.module.effects.portaloverlaywithnausea.IPortalOverlayPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LocalPlayer.class)
-public class LocalPlayerMixin_ClientFixes implements IPortalOverlayPlayer {
+public class LocalPlayerMixin_PortalOverlayWithNausea implements IPortalOverlayPlayer {
     @Unique
     private float insanesurvivaloverhaul$portalOverlayIntensity;
     @Unique
@@ -28,14 +26,6 @@ public class LocalPlayerMixin_ClientFixes implements IPortalOverlayPlayer {
         this.insanesurvivaloverhaul$oPortalOverlayIntensity = this.insanesurvivaloverhaul$portalOverlayIntensity;
         boolean insidePortal = useConfusion && player.portalProcess != null && player.portalProcess.isInsidePortalThisTick();
         this.insanesurvivaloverhaul$portalOverlayIntensity = Mth.clamp(this.insanesurvivaloverhaul$portalOverlayIntensity + (insidePortal ? 0.0125f : -0.05f), 0f, 1f);
-    }
-
-    /**
-     * Prevents standing in a Nether Portal from closing the open screen, by treating every screen as a pause screen in the check.
-     */
-    @ModifyExpressionValue(method = "handleConfusionTransitionEffect", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;isPauseScreen()Z"))
-    private boolean insanesurvivaloverhaul$keepScreenOpenInPortal(boolean original) {
-        return original || ClientFixes.canOpenScreensInNetherPortals();
     }
 
     @Override

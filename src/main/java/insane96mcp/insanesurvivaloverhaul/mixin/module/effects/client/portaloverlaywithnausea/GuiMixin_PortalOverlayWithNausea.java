@@ -1,11 +1,12 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.clientfixes;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.effects.client.portaloverlaywithnausea;
 
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import insane96mcp.insanesurvivaloverhaul.module.misc.clientfixes.ClientFixes;
-import insane96mcp.insanesurvivaloverhaul.module.misc.clientfixes.IPortalOverlayPlayer;
+import insane96mcp.insanelib.core.feature.Feature;
+import insane96mcp.insanesurvivaloverhaul.module.effects.portaloverlaywithnausea.IPortalOverlayPlayer;
+import insane96mcp.insanesurvivaloverhaul.module.effects.portaloverlaywithnausea.PortalOverlayWithNausea;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -16,7 +17,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Gui.class)
-public class GuiMixin_ClientFixes {
+public class GuiMixin_PortalOverlayWithNausea {
     @Shadow @Final private Minecraft minecraft;
 
     /**
@@ -27,7 +28,7 @@ public class GuiMixin_ClientFixes {
     @Expression("lerp(?, ?, ?.spinningEffectIntensity)")
     @ModifyExpressionValue(method = "renderCameraOverlays", at = @At("MIXINEXTRAS:EXPRESSION"))
     private float insanesurvivaloverhaul$portalOverlayIntensityWithNausea(float original, @Local(argsOnly = true) DeltaTracker deltaTracker) {
-        if (!ClientFixes.isPortalOverlayRenderedWithNausea()
+        if (!Feature.isEnabled(PortalOverlayWithNausea.class)
                 || !this.minecraft.player.hasEffect(MobEffects.CONFUSION)
                 || !(this.minecraft.player instanceof IPortalOverlayPlayer portalOverlayPlayer))
             return original;
@@ -42,7 +43,7 @@ public class GuiMixin_ClientFixes {
     @Expression("?.hasEffect(CONFUSION)")
     @ModifyExpressionValue(method = "renderCameraOverlays", at = @At("MIXINEXTRAS:EXPRESSION"))
     private boolean insanesurvivaloverhaul$portalOverlayWithNausea(boolean original) {
-        if (!ClientFixes.isPortalOverlayRenderedWithNausea())
+        if (!Feature.isEnabled(PortalOverlayWithNausea.class))
             return original;
         return false;
     }

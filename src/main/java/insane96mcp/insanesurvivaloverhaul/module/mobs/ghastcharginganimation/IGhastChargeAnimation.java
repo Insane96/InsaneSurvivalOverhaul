@@ -1,4 +1,4 @@
-package insane96mcp.insanesurvivaloverhaul.module.misc.clientfixes;
+package insane96mcp.insanesurvivaloverhaul.module.mobs.ghastcharginganimation;
 
 /**
  * Implemented by Ghasts (via mixin) to keep, client side, how many ticks they've been charging a fireball
