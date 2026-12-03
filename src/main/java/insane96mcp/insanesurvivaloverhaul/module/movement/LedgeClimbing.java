@@ -17,11 +17,11 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
-@LoadFeature(module = ISOModules.MOVEMENT, description = "When players have a step height higher than vanilla, ledges higher than vanilla's step height are climbed slowly instead of being stepped up instantly.")
+@LoadFeature(module = ISOModules.MOVEMENT, description = "When players have a step height higher than vanilla, ledges higher than vanilla's step height are climbed slowly instead of being stepped up instantly. Ledges can also be grabbed in mid-air, so jumping lets players climb higher ones.")
 public class LedgeClimbing extends Feature {
 	public static final ResourceLocation STEP_HEIGHT_BONUS_ID = InsaneSO.id("ledge_climbing_step_height_bonus");
 
-	@Config(min = 0d, max = 10d, description = "Step height added to players, letting them climb ledges up to 0.6 + this blocks high. Players need to rejoin the world to apply changes.")
+	@Config(min = 0d, max = 10d, description = "Step height added to players, letting them climb ledges up to 0.6 + this blocks high, measured from their feet (so a jump adds ~1.25 blocks). Players need to rejoin the world to apply changes.")
 	public static Double playerStepHeightBonus = 0.5d;
 	@Config(min = 0d, max = 10d, description = "Step ups higher than this are climbed instead of being instant. Vanilla step height is 0.6.")
 	public static Double maxInstantStepHeight = 0.6d;
@@ -56,6 +56,21 @@ public class LedgeClimbing extends Feature {
 				&& !player.isPassenger()
 				&& !player.isInWater()
 				&& !player.isInLava();
+	}
+
+	/**
+	 * If the entity, while in mid-air, can grab the ledges within its step height.
+	 * Only when not moving up, so jumps that clear the ledge on their own are not changed, and only when the fall is still safe,
+	 * as climbing resets the fall distance and would negate any fall damage. Climbable blocks keep their own behaviour.
+	 */
+	public static boolean canGrabInAir(Entity entity, Vec3 movement) {
+		return isEnabled(LedgeClimbing.class)
+				&& movement.y <= 0d
+				&& canClimb(entity)
+				&& entity instanceof Player player
+				&& player.maxUpStep() > maxInstantStepHeight + 1.0E-5d
+				&& !player.onClimbable()
+				&& player.fallDistance <= player.getAttributeValue(Attributes.SAFE_FALL_DISTANCE);
 	}
 
 	/**

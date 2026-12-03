@@ -1,7 +1,11 @@
 package insane96mcp.insanesurvivaloverhaul.mixin.module.movement;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import insane96mcp.insanesurvivaloverhaul.module.movement.ILedgeClimber;
 import insane96mcp.insanesurvivaloverhaul.module.movement.LedgeClimbing;
 import net.minecraft.world.entity.Entity;
@@ -44,15 +48,26 @@ public abstract class EntityMixin_LedgeClimbing implements ILedgeClimber {
     }
 
     /**
-     * Prevents step up candidates higher than {@link LedgeClimbing#maxInstantStepHeight}. If the step up would have moved the entity
-     * further than without stepping (so the ledge can actually be stood on), the top of the lowest such ledge is stored,
-     * so the entity can climb it in {@link LivingEntityMixin_LedgeClimbing}.
+     * Makes vanilla look for step ups in mid-air too, if the entity can grab ledges.
+     */
+    @ModifyExpressionValue(method = "collide", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;onGround()Z"))
+    private boolean insanesurvivaloverhaul$checkLedgesInAir(boolean onGround, @Local(argsOnly = true) Vec3 movement, @Share("inAir") LocalBooleanRef inAir) {
+        if (onGround || !LedgeClimbing.canGrabInAir((Entity) (Object) this, movement))
+            return onGround;
+        inAir.set(true);
+        return true;
+    }
+
+    /**
+     * Prevents step up candidates higher than {@link LedgeClimbing#maxInstantStepHeight}, or any of them in mid-air, as vanilla never steps up there.
+     * If the step up would have moved the entity further than without stepping (so the ledge can actually be stood on),
+     * the top of the lowest such ledge is stored, so the entity can climb it in {@link LivingEntityMixin_LedgeClimbing}.
      * Returning {@link Vec3#ZERO} makes vanilla discard the candidate, as it never moves further horizontally than without stepping.
      */
     @WrapOperation(method = "collide", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;collideWithShapes(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/List;)Lnet/minecraft/world/phys/Vec3;"))
-    private Vec3 insanesurvivaloverhaul$preventHighStepUp(Vec3 movement, AABB box, List<VoxelShape> shapes, Operation<Vec3> original) {
+    private Vec3 insanesurvivaloverhaul$preventHighStepUp(Vec3 movement, AABB box, List<VoxelShape> shapes, Operation<Vec3> original, @Share("inAir") LocalBooleanRef inAir) {
         Vec3 result = original.call(movement, box, shapes);
-        if (!LedgeClimbing.shouldClimb((Entity) (Object) this, movement.y))
+        if (!inAir.get() && !LedgeClimbing.shouldClimb((Entity) (Object) this, movement.y))
             return result;
         double noStepDistanceSqr = this.insanesurvivaloverhaul$noStepMovement == null ? 0d : this.insanesurvivaloverhaul$noStepMovement.horizontalDistanceSqr();
         if (result.horizontalDistanceSqr() > noStepDistanceSqr + 1.0E-7) {
