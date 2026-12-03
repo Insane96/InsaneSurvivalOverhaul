@@ -111,6 +111,8 @@
         "module.misc.tweaks.RepairItemRecipeMixin_Tweaks",
         "module.misc.tweaks.ShearsDispenseItemBehaviorMixin_Tweaks",
         "module.misc.tweaks.VehicleEntityMixin_Tweaks",
+        "module.misc.wetentities.MobMixin_WetEntities",
+        "module.misc.wetentities.SpiderMixin_WetEntities",
         "module.mobs.MobMixin_Equipment",
         "module.mobs.NaturalSpawnerMixin_Spawning",
         "module.mobs.leash.LeashableMixin_Leash",

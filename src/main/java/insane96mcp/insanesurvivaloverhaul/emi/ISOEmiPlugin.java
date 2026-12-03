@@ -10,6 +10,7 @@ import dev.emi.emi.api.stack.Comparison;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import insane96mcp.insanelib.core.feature.Feature;
+import insane96mcp.insanelib.module.base.Wetness;
 import insane96mcp.insanesurvivaloverhaul.InsaneSO;
 import insane96mcp.insanesurvivaloverhaul.data.generator.ISOItemTagsProvider;
 import insane96mcp.insanesurvivaloverhaul.module.combat.bows.Bows;
@@ -33,10 +34,7 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.MaterialsAndOresCommon;
 import insane96mcp.insanesurvivaloverhaul.module.mining.MiningMisc;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilCrafting;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilRecipeReloadListener;
-import insane96mcp.insanesurvivaloverhaul.module.misc.Conduit;
-import insane96mcp.insanesurvivaloverhaul.module.misc.Nerfs;
-import insane96mcp.insanesurvivaloverhaul.module.misc.Packs;
-import insane96mcp.insanesurvivaloverhaul.module.misc.PotionsAndEffects;
+import insane96mcp.insanesurvivaloverhaul.module.misc.*;
 import insane96mcp.insanesurvivaloverhaul.module.misc.lowfish.LowFish;
 import insane96mcp.insanesurvivaloverhaul.module.misc.tweaks.Tweaks;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.MiscMobs;
@@ -236,6 +234,14 @@ public class ISOEmiPlugin implements EmiPlugin {
 			addInfo(registry, EmiIngredient.of(List.of(
 					EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.INVISIBILITY)),
 					EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.LONG_INVISIBILITY)))), "invisibility_splash", "invisibility_splash");
+		if (Feature.isEnabled(WetEntities.class) && Wetness.duration > 0d)
+			addInfo(registry, EmiIngredient.of(List.of(
+					EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.WATER)),
+					EmiStack.of(PotionContents.createItemStack(Items.LINGERING_POTION, Potions.WATER)))), "wet_entities",
+					"wet_entities",
+					WetEntities.extinguishFire ? "wet_entities.fire" : null,
+					WetEntities.preventSunBurn ? "wet_entities.sun" : null,
+					WetEntities.spidersCantClimb ? "wet_entities.spiders" : null);
 		if (Feature.isEnabled(Nerfs.class) && Nerfs.enderPearlLifespan > 0)
 			addInfo(registry, emiIngredientOf(Items.ENDER_PEARL), "ender_pearl", "ender_pearl");
 		if (Feature.isEnabled(FallingBlocksDamage.class)) {
