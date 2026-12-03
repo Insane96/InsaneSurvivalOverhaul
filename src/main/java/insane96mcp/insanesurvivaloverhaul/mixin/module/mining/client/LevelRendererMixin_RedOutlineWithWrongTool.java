@@ -1,10 +1,11 @@
-package insane96mcp.insanesurvivaloverhaul.mixin.module.misc.misc;
+package insane96mcp.insanesurvivaloverhaul.mixin.module.mining.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanesurvivaloverhaul.mixin.accessor.BlockStateBaseAccessor;
-import insane96mcp.insanesurvivaloverhaul.module.misc.Misc;
+import insane96mcp.insanesurvivaloverhaul.module.mining.RedOutlineWithWrongTool;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
@@ -18,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import javax.annotation.Nullable;
 
 @Mixin(LevelRenderer.class)
-public class LevelRendererMixin_Misc {
+public class LevelRendererMixin_RedOutlineWithWrongTool {
 
     @Shadow
     @Nullable
@@ -30,10 +31,11 @@ public class LevelRendererMixin_Misc {
      */
     @ModifyExpressionValue(method = "renderHitOutline", at = @At(value = "CONSTANT", args = "floatValue=0.0", ordinal = 0))
     private float insanesurvivaloverhaul$redOutlineForWrongTool(float value, PoseStack pPoseStack, VertexConsumer pConsumer, Entity entity, double pCamX, double pCamY, double pCamZ, BlockPos pPos, BlockState state) {
-        if (!(entity instanceof Player player)
+        if (!Feature.isEnabled(RedOutlineWithWrongTool.class)
+                || !(entity instanceof Player player)
                 || player.getAbilities().instabuild
                 || (player.hasCorrectToolForDrops(state, this.level, pPos) && ((BlockStateBaseAccessor) state).getDestroySpeed() >= 0f))
             return value;
-        return Misc.getRedOutlineAmount(value);
+        return 0.35f;
     }
 }
