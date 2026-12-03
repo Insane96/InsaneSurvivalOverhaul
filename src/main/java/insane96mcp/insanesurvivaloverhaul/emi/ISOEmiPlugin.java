@@ -21,6 +21,7 @@ import insane96mcp.insanesurvivaloverhaul.module.combat.bows.Bows;
 import insane96mcp.insanesurvivaloverhaul.module.combat.fletching.FletchingFeature;
 import insane96mcp.insanesurvivaloverhaul.module.death.DeathMaxHealthPenalty;
 import insane96mcp.insanesurvivaloverhaul.module.death.DeathMaxHealthPenaltyCommon;
+import insane96mcp.insanesurvivaloverhaul.module.effects.InvisibilitySplashOnInanimates;
 import insane96mcp.insanesurvivaloverhaul.module.effects.TotemResistance;
 import insane96mcp.insanesurvivaloverhaul.module.farming.bonemeal.BoneMeal;
 import insane96mcp.insanesurvivaloverhaul.module.farming.crops.Crops;
@@ -237,7 +238,7 @@ public class ISOEmiPlugin implements EmiPlugin {
 		}
 		if (Feature.isEnabled(UnsaddleWithShears.class))
 			addInfo(registry, emiIngredientOf(Items.SADDLE, Items.SHEARS), "unsaddle", "unsaddle");
-		if (Feature.isEnabled(PotionsAndEffects.class) && PotionsAndEffects.invisibilitySplashOnInanimates)
+		if (Feature.isEnabled(InvisibilitySplashOnInanimates.class))
 			addInfo(registry, EmiIngredient.of(List.of(
 					EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.INVISIBILITY)),
 					EmiStack.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.LONG_INVISIBILITY)))), "invisibility_splash", "invisibility_splash");
