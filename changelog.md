@@ -1,4 +1,83 @@
 # Upcoming
+* Requires InsaneLib 2.5.6.0 or newer
+* Ore Generation Overhaul
+  * Ores now form bigger veins with twice the ore in some biomes: iron in Taigas and Lush Caves, coal in Deserts, copper in Savannas, diamonds in Jungles, lapis in Plains and Meadows, redstone in Oceans
+  * Buried (the ones that never generate exposed to air) and medium diamond veins no longer generate, making diamonds around 75% rarer overall, 50% in Jungles
+  * Big Ore Veins are now disabled by default
+  * Added advancements for collecting 64 of each ore, telling where it can be mostly found
+* Added the Sextant (ported from IguanaTweaks Reborn), crafted with a Spyglass, an Iron Ingot and a Gold Nugget. Using it tells the biome you're in
+  * If Item & Block Info Hud is installed, the biome is shown in the HUD just by carrying the Sextant
+* Players and mobs now stay wet for 5 seconds (configurable in InsaneLib) after touching water, rain or being hit by a Splash or Lingering Water Bottle (inspired by Fabrication/Forgery mod)
+  * If they catch fire while wet, the fire goes out and they dry
+  * Wet mobs don't burn in daylight
+  * Wet Spiders can't climb
+* Minecarts
+  * Furnace Minecarts now accept anything that burns in a Furnace as fuel, and can hold more of it. The better the fuel, the longer it lasts (from Fabrication/Forgery mod)
+  * All minecarts (except Furnace Minecarts) now move at the same speed, whether they're empty, full or carrying someone
+    * Minecarts with someone in them are faster on powered rails (Golden: 16 -> 20 blocks per second, Copper: 6.4 -> 8)
+    * Empty, Chest, Hopper and TNT Minecarts travel much farther without powered rails
+  * Fixed fast minecarts going back when climbing slopes, stopping at curves with blocks around them and sometimes derailing on curves. Golden Powered Rails can now be used on slopes
+* Note Blocks (ideas from Fabrication/Forgery mod)
+  * Note Blocks play as long as any of their sides is not covered by a full block, not only when the block above is air. The note comes out of the free side
+  * Note Blocks now play, and trigger the Observers facing them, when something lands on them. The higher the fall, the louder the note
+  * Sneaking and punching a Note Block in Creative now plays it instead of breaking it
+  * Tuning a Note Block while sneaking (with empty hands) now goes to the previous note
+  * Using Sticks on a Note Block tunes it to an exact note: 1 Stick is the lowest note, 25 the highest. Sticks are not consumed
+  * Tuning or punching a Note Block shows its note and instrument above the hotbar
+    * Notes are called C, D, E... or Do, Re, Mi... based on the language of the system (not the one of the game). Can be changed in the client config
+* Cacti (ideas from Fabrication/Forgery mod)
+  * Cacti no longer break when next to other blocks or lava
+    * Farms that rely on cacti breaking when growing next to a block no longer work
+  * Cacti no longer hurt when touching their sides with a chestplate or when standing on them with boots
+  * Cacti no longer destroy items and experience
+* Blocks (ideas from Fabrication/Forgery mod)
+  * Sneaking no longer prevents the effects of walking on blocks
+    * Magma Blocks hurt, Turtle Eggs can break, Slime Blocks slow down and Redstone Ores light up even when sneaking
+    * Blocks in the `insanesurvivaloverhaul:no_sneak_bypass_blacklist` block tag are not affected
+  * Breaking a double slab while sneaking only breaks the half you're looking at, in half the time
+  * Using a Shovel on snow now removes one layer at a time, without consuming durability
+  * Water and Powder Snow poured into cauldrons now evaporate in the Nether
+* Items (ideas from Fabrication/Forgery mod)
+  * Thrown Ender Pearls now break after 30 seconds or when the chunk they're in is unloaded, so they can no longer be stored to teleport later, e.g. in bubble columns
+  * Thrown Tridents now toggle the Levers they hit
+  * Arrows are slowed down much less by water
+  * Splash Potions of Invisibility now also make Item Frames, Armor Stands, Minecarts, Boats and other objects invisible, until they get wet from water, rain or a Splash Water Bottle
+  * Items about to despawn blink during their last 10 seconds, faster and faster as despawn approaches
+* Mobs (ideas from Fabrication/Forgery mod)
+  * Spiders can't climb Glazed Terracotta, a single row in a wall is enough to stop them
+    * The `insanesurvivaloverhaul:spiders_cant_climb` block tag can be used to change the blocks
+  * Shulker bullets stop following their target and fall when the Shulker that shot them dies
+  * Shears can now be used on saddled Pigs and Striders to take the Saddle back
+  * Ghasts outside the Nether now scream, with a sound unused in vanilla
+  * Silverfish now play their step sound, unused in vanilla
+* Ledge Climbing speed now scales with the player's speed: faster when sprinting, slower when sneaking or slowed down, but never slower than ladders
+* Reduced the duration of Ghostly on respawn (150 -> 120 seconds)
+* Mobs that turn into another mob now keep the name tag and drop it on death, instead of losing it. Villagers turned into Zombie Villagers no longer drop it when they're killed
+* Arrows stuck in mobs and name tags are now dropped with the mob's other drops, so other mods can change or collect them (e.g. Rune Enchanting's Telekinesis)
+* Item & Block Info Hud now also finds items inside Pouches
+* Mob Loot Changes Data Pack
+  * Blazes now drop 1~2 Blaze Rods instead of 1
+  * Boggeds now drop 1~2 Arrows and Bones instead of 0~2, like Skeletons and Strays
+  * Looting now increases the chance to get Spider Eyes (Spiders and Cave Spiders) and Magma Cream by 15% per level, instead of the amount dropped
+  * Reduced Wither Skeleton Skull drop chance (15% -> 10%, still +5% per level of Looting)
+  * Snow Golems no longer drop reduced loot if not killed by a player
+  * Zombies no longer drop Iron Ingots
+* Crops Data Pack
+  * Zombies no longer drop Iron Ingots in place of Carrots and Potatoes
+* Food Changes Data Pack
+  * Golden Carrots are no longer in the Food & Drinks creative tab if they're not edible. They're still in the Ingredients tab
+* Added Client Tweaks in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
+  * Shields with a banner use the full resolution banner patterns
+  * Dyed sign text uses the actual dye color instead of a darkened one, making it easier to read
+  * The on-fire overlay is lower and is hidden while immune to fire (e.g. Fire Resistance)
+  * Night Vision no longer brightens the fog
+  * Creepers take the foliage color of the biome they're in
+* Added Client Utility in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
+  * Player chat messages support markdown: `**bold**` or `__bold__`, `*italic*` or `_italic_`, `~underline~` and `~~strikethrough~~`
+  * Links in player chat messages can be clicked
+  * Pressing Enter applies the highlighted command suggestion before sending the command
+  * Right clicking a text field clears it
+  * Bee Nests and Beehives show how many bees they contain in the tooltip
 * Added Client Fixes in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
   * Animated textures no longer animate while the game is paused
   * Enchantment and effect levels above X are shown as roman numerals instead of the raw translation key, and effects above level X show their level in the inventory
@@ -12,83 +91,11 @@
   * The player in the inventory keeps following the cursor outside the game window
   * Inventories can be opened while standing in a Nether Portal
   * Menus are no longer capped at 60 FPS
-* Added Client Utility in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
-  * Player chat messages support markdown: `**bold**` or `__bold__`, `*italic*` or `_italic_`, `~underline~` and `~~strikethrough~~`
-  * Links in player chat messages can be clicked
-  * Pressing Enter applies the highlighted command suggestion before sending the command
-  * Right clicking a text field clears it
-  * Bee Nests and Beehives show how many bees they contain in the tooltip
-* Added Client Tweaks in the Misc module (client side), each can be toggled. Ideas are re-implemented from Fabrication/Forgery mod:
-  * Shields with a banner use the full resolution banner patterns
-  * Dyed sign text uses the actual dye color instead of a darkened one, making it easier to read
-  * The on-fire overlay is lower and is hidden while immune to fire (e.g. Fire Resistance)
-  * Night Vision no longer brightens the fog
-  * Creepers take the foliage color of the biome they're in
-* Items about to despawn blink during their last 10 seconds, faster and faster as despawn approaches (from Fabrication/Forgery mod)
-* Note Blocks play as long as any of their sides is not covered by a full block, not only when the block above is air. The note comes out of the free side (from Fabrication/Forgery mod)
-* Sneaking and punching a Note Block in Creative now plays it instead of breaking it (from Fabrication/Forgery mod)
-* Tuning a Note Block while sneaking (with empty hands) now goes to the previous note (from Fabrication/Forgery mod)
-* Using Sticks on a Note Block tunes it to an exact note: 1 Stick is the lowest note, 25 the highest. Sticks are not consumed (from Fabrication/Forgery mod)
-* Tuning or punching a Note Block shows its note and instrument above the hotbar (from Fabrication/Forgery mod)
-  * Notes are called C, D, E... or Do, Re, Mi... based on the language of the system (not the one of the game). Can be changed in the client config
-* Note Blocks now play, and trigger the Observers facing them, when something lands on them. The higher the fall, the louder the note (from Fabrication/Forgery mod)
-* Cacti no longer break when next to other blocks or lava (from Fabrication/Forgery mod)
-  * Farms that rely on cacti breaking when growing next to a block no longer work
-* Cacti no longer hurt when touching their sides with a chestplate or when standing on them with boots (from Fabrication/Forgery mod)
-* Cacti no longer destroy items and experience (inspired by Fabrication/Forgery mod)
-* Sneaking no longer prevents the effects of walking on blocks (from Fabrication/Forgery mod)
-  * Magma Blocks hurt, Turtle Eggs can break, Slime Blocks slow down and Redstone Ores light up even when sneaking
-  * Blocks in the `insanesurvivaloverhaul:no_sneak_bypass_blacklist` block tag are not affected
-* Water and Powder Snow poured into cauldrons now evaporate in the Nether (from Fabrication/Forgery mod)
-* Arrows are slowed down much less by water (from Fabrication/Forgery mod)
-* Ghasts outside the Nether now scream, with a sound unused in vanilla (from Fabrication/Forgery mod)
-* Silverfish now play their step sound, unused in vanilla (from Fabrication/Forgery mod)
-* Shulker bullets stop following their target and fall when the Shulker that shot them dies (inspired by Fabrication/Forgery mod)
-* Spiders can't climb Glazed Terracotta, a single row in a wall is enough to stop them (from Fabrication/Forgery mod)
-  * The `insanesurvivaloverhaul:spiders_cant_climb` block tag can be used to change the blocks
-* Players and mobs now stay wet for 5 seconds (configurable in InsaneLib) after touching water, rain or being hit by a Splash or Lingering Water Bottle (inspired by Fabrication/Forgery mod)
-  * If they catch fire while wet, the fire goes out and they dry
-  * Wet mobs don't burn in daylight
-  * Wet Spiders can't climb
-* Shears can now be used on saddled Pigs and Striders to take the Saddle back (inspired by Fabrication/Forgery mod)
-* Splash Potions of Invisibility now also make Item Frames, Armor Stands, Minecarts, Boats and other objects invisible, until they get wet from water, rain or a Splash Water Bottle (from Fabrication/Forgery mod)
-* Thrown Tridents now toggle the Levers they hit (from Fabrication/Forgery mod)
-* Thrown Ender Pearls now break after 30 seconds or when the chunk they're in is unloaded, so they can no longer be stored to teleport later, e.g. in bubble columns (inspired by Fabrication/Forgery mod)
-* Breaking a double slab while sneaking only breaks the half you're looking at, in half the time (inspired by Fabrication/Forgery mod)
-* Using a Shovel on snow now removes one layer at a time, without consuming durability (inspired by Fabrication/Forgery mod)
-* Minecarts
-  * Furnace Minecarts now accept anything that burns in a Furnace as fuel, and can hold more of it. The better the fuel, the longer it lasts (from Fabrication/Forgery mod)
-  * All minecarts (except Furnace Minecarts) now move at the same speed, whether they're empty, full or carrying someone
-    * Minecarts with someone in them are faster on powered rails (Golden: 16 -> 20 blocks per second, Copper: 6.4 -> 8)
-    * Empty, Chest, Hopper and TNT Minecarts travel much farther without powered rails
-  * Fixed fast minecarts going back when climbing slopes, stopping at curves with blocks around them and sometimes derailing on curves. Golden Powered Rails can now be used on slopes
-* Reduced Ghostly duration
-* Ledge Climbing speed now scales with the player's speed: faster when sprinting, slower when sneaking or slowed down, but never slower than ladders
-* Big Ore Veins are now disabled by default
-* Ore Generation Overhaul
-  * Ores now form bigger veins with twice the ore in some biomes: iron in Taigas and Lush Caves, coal in Deserts, copper in Savannas, diamonds in Jungles, lapis in Plains and Meadows, redstone in Oceans
-  * Buried (the ones that never generate exposed to air) and medium diamond veins no longer generate, making diamonds around 75% rarer overall, 50% in Jungles
-  * Added advancements for collecting 64 of each ore, telling where it can be mostly found
-* Added the Sextant (ported from IguanaTweaks Reborn), crafted with a Spyglass, an Iron Ingot and a Gold Nugget. Using it tells the biome you're in
-  * If Item & Block Info Hud is installed, the biome is shown in the HUD just by carrying the Sextant
-* Item & Block Info Hud now also finds items inside Pouches
-* Mob Loot Changes Data Pack
-  * Blazes now drop 1~2 Blaze Rods instead of 1
-  * Boggeds now drop 1~2 Arrows and Bones instead of 0~2, like Skeletons and Strays
-  * Looting now increases the chance to get Spider Eyes (Spiders and Cave Spiders) and Magma Cream by 15% per level, instead of the amount dropped
-  * Reduced Wither Skeleton Skull drop chance (15% -> 10%, still +5% per level of Looting)
-  * Snow Golems no longer drop reduced loot if not killed by a player
-  * Zombies no longer drop Iron Ingots
-* Crops Data Pack
-  * Zombies no longer drop Iron Ingots in place of Carrots and Potatoes
-* Golden Carrots are no longer in the Food & Drinks creative tab if they're not edible (Food Changes Data Pack). They're still in the Ingredients tab
-* Arrows stuck in mobs and name tags are now dropped with the mob's other drops, so other mods can change or collect them (e.g. Rune Enchanting's Telekinesis)
-* Mobs that turn into another mob now keep the name tag and drop it on death, instead of losing it. Villagers turned into Zombie Villagers no longer drop it when they're killed
 * Fixed Attack Speed Based Invincibility making the Ender Dragon stop hurting and pushing away players in contact with it after being hit by an arrow, until hurt by something else
 * Fixed Iron Golems not dropping Iron Ingots when killed by a player with arrows, thrown tridents or other projectiles
-* Fixed Bundles' tooltip showing a max of 64 items even with increased stack sizes (now shows the max calculated from Stack Sizes feature)
-* Fixed the hand sometimes not swinging when using Bone Meal on Cacti, Sugar Canes, Dirt and Farmland
 * Fixed Bone Meal being wasted on plants that can't grow, like Cacti and Sugar Canes at max height or Cave Vines with berries
+* Fixed the hand sometimes not swinging when using Bone Meal on Cacti, Sugar Canes, Dirt and Farmland
+* Fixed Bundles' tooltip showing a max of 64 items even with increased stack sizes (now shows the max calculated from Stack Sizes feature)
 * Fixed Rune Enchanting's Sweeping Edge Rune not being disabled by the Sweep Overhaul data pack: it could still be found, even if it can't be applied to any item
 
 # 5.16.11.0
