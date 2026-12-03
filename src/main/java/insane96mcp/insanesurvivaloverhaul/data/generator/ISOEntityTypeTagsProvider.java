@@ -4,7 +4,7 @@ import insane96mcp.insanesurvivaloverhaul.InsaneSO;
 import insane96mcp.insanesurvivaloverhaul.module.animals.AnimalProducts;
 import insane96mcp.insanesurvivaloverhaul.module.animals.Breeding;
 import insane96mcp.insanesurvivaloverhaul.module.death.PlayerKillerBounty;
-import insane96mcp.insanesurvivaloverhaul.module.mobs.MiscMobs;
+import insane96mcp.insanesurvivaloverhaul.module.mobs.PassiveRegen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -49,7 +49,7 @@ public class ISOEntityTypeTagsProvider extends EntityTypeTagsProvider {
                 .addTag(WOLVES)
                 .addTag(CATS)
                 .addTag(PARROTS);
-        tag(MiscMobs.PASSIVE_REGEN)
+        tag(PassiveRegen.PASSIVE_REGEN)
                 .addTag(PETS)
                 .add(EntityType.VILLAGER)
                 .addTag(EntityTypeTags.RAIDERS);

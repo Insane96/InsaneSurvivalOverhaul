@@ -1,5 +1,9 @@
 # Upcoming
 * Requires InsaneLib 2.5.6.0 or newer
+* Config overhaul
+  * The changes grouped in generic features (Tweaks, Nerfs, Misc, Client Fixes, Potions and Effects, etc) are now separate features, each one can be enabled or disabled on its own
+  * Added the Blocks and Effects modules, and moved some features from Misc to the module they belong to
+  * **The moved features are reset to their default values, so if you changed them you must do it again.** The previous config files are kept as backups in the same folder, e.g. `server-1.toml.bak`
 * Ore Generation Overhaul
   * Ores now form bigger veins with twice the ore in some biomes: iron in Taigas and Lush Caves, coal in Deserts, copper in Savannas, diamonds in Jungles, lapis in Plains and Meadows, redstone in Oceans
   * Buried (the ones that never generate exposed to air) and medium diamond veins no longer generate, making diamonds around 75% rarer overall, 50% in Jungles
