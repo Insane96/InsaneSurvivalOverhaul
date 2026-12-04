@@ -14,6 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -39,6 +40,7 @@ public class CollideWithWalls extends Feature {
         if (living.horizontalCollision && !living.level().isClientSide) {
             double length = horizontalDistance - living.getDeltaMovement().horizontalDistance();
             if (length > 0.6f) {
+                restoreKillCredit(living);
                 living.hurt(living.damageSources().source(CollideWithWalls.COLLIDE_WITH_WALL, null), (float) ((length - 0.6f) * damage));
 
                 if (!living.level().isClientSide) {
@@ -67,5 +69,17 @@ public class CollideWithWalls extends Feature {
             }
         }
         return originalResult;
+    }
+
+    /**
+     * Vanilla forgets the last attacker as soon as it's no longer alive, so Creepers (which are gone right after exploding)
+     * wouldn't get the credit for entities killed by hitting a wall. Gets the attacker back from the last damage taken (up to 2 seconds before).
+     */
+    private static void restoreKillCredit(LivingEntity living) {
+        if (living.getKillCredit() != null)
+            return;
+        DamageSource lastDamageSource = living.getLastDamageSource();
+        if (lastDamageSource != null && lastDamageSource.getEntity() instanceof LivingEntity attacker)
+            living.setLastHurtByMob(attacker);
     }
 }

@@ -474,7 +474,7 @@
     "emi.info.insanesurvivaloverhaul.max_health.piglin_brute": "Piglin Brutes may drop it.",
     "emi.info.insanesurvivaloverhaul.max_health.librarian": "Master Librarians may sell it.",
     "emi.info.insanesurvivaloverhaul.shulker_shell": "Shulkers drop Shulker Boxes instead of Shulker Shells.",
-    "emi.info.insanesurvivaloverhaul.shulker_shell.part_breaker": "Killing a Shulker with a Part Breaker Rune weapon can still drop Shulker Shells.",
+    "emi.info.insanesurvivaloverhaul.shulker_shell.part_breaker": "Killing a Shulker with a Part Breaker Rune weapon can drop more of them.",
     "emi.info.insanesurvivaloverhaul.netherite_scrap": "Piglin Brutes often drop it.",
     "emi.info.insanesurvivaloverhaul.elytra.air_resistance": "Outside the End, gliding loses speed faster.",
     "emi.info.insanesurvivaloverhaul.elytra.firework_boost": "Firework Rockets give a weaker boost.",
