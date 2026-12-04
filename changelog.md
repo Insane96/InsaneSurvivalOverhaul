@@ -1,3 +1,7 @@
+# Upcoming
+* Fixed the EMI info page of Shulker Shells saying that Part Breaker can still drop them: it drops Shulker Boxes
+* Fixed Creepers not being credited in the death message when their explosion kills someone by throwing them against a wall
+
 # 5.17.0.0-beta
 Requires InsaneLib 2.5.6.0 or newer
 WARNING, configs changed!
