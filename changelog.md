@@ -1,4 +1,5 @@
 # Upcoming
+* Removing a layer of snow with a Shovel now consumes 1 durability
 * Fixed the EMI info page of Shulker Shells saying that Part Breaker can still drop them: it drops Shulker Boxes
 * Fixed Creepers not being credited in the death message when their explosion kills someone by throwing them against a wall
 
