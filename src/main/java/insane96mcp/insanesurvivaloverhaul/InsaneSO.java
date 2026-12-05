@@ -30,6 +30,7 @@ import insane96mcp.insanesurvivaloverhaul.module.misc.beacon.ISOBeaconRenderer;
 import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockEntityRenderer;
 import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockFeatureClient;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.villager.trade.MerchantTradesReloadListener;
+import insane96mcp.insanesurvivaloverhaul.module.movement.LedgeClimbingRuneEnchanting;
 import insane96mcp.insanesurvivaloverhaul.module.movement.Sprinting;
 import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
 import insane96mcp.insanesurvivaloverhaul.module.world.CyanFlower;
@@ -102,6 +103,7 @@ public class InsaneSO {
         if (ModList.get().isLoaded(ModIds.RUNE_ENCHANTING)) {
             new ISORunes(eventBus);
             UnvanishableItemsRuneEnchanting.init();
+            LedgeClimbingRuneEnchanting.init();
         }
 
         if (FMLLoader.getDist().isClient()) {
