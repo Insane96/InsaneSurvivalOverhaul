@@ -20,6 +20,7 @@
         "ArrowInfiniteEnchantmentMixin",
         "ArrowItemMixin",
         "BaseSpawnerMixin",
+        "BeaconBlockEntityAccessor",
         "BeehiveBlockMixin",
         "BellBlockEntityMixin",
         "BlockBehaviourMixin",
