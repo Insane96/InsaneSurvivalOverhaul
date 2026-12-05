@@ -1,3 +1,6 @@
+# Upcoming
+* Rune Enchanting: Double Jump can no longer be used while climbing a ledge (like on ladders)
+
 # 5.17.1.0
 * Removing a layer of snow with a Shovel now consumes 1 durability
 * Fixed the EMI info page of Shulker Shells saying that Part Breaker can still drop them: it drops Shulker Boxes
