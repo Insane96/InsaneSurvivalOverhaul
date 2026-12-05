@@ -1,5 +1,8 @@
 # Changelog
 
+## 4.30.1.5
+* Quark: Beacon Redirection now works with the Beacon too: Amethyst (or Corundum) Clusters turn its beam and Tinted Glass makes it more transparent
+
 ## 4.30.1.4
 * Fixed disabling Minecarts feature still affecting them
 
