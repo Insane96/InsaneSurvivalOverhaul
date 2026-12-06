@@ -1,3 +1,6 @@
+# 5.17.1.3
+* Fixed a crash on startup with Railcraft Reborn: Furnace Minecart fuel changes are skipped when Railcraft is present, since it already makes them accept any fuel
+
 # 5.17.1.2
 * Explorer maps sold by Cartographers and Wandering Traders keep their name when Supplementaries turns them into a Cartographer's Quill
 
