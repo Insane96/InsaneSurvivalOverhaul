@@ -15,9 +15,10 @@
     {
       "function": "minecraft:set_name",
       "name": {
+        "italic": false,
         "translate": "filled_map.mansion"
       },
-      "target": "item_name"
+      "target": "custom_name"
     }
   ],
   "gives": {
