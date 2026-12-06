@@ -6,6 +6,7 @@
         "accessor.AbstractArrowAccessor",
         "accessor.ArmorMaterialsAccessor",
         "accessor.BaseSpawnerAccessor",
+        "accessor.BeaconBlockEntityAccessor",
         "accessor.BlockBehaviourAccessor",
         "accessor.BlockStateBaseAccessor",
         "accessor.ChunkStepAccessor",

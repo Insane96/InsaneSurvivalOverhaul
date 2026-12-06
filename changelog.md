@@ -1,5 +1,6 @@
 # Upcoming
 * Rune Enchanting: Double Jump can no longer be used while climbing a ledge (like on ladders)
+* Quark: Beacon Redirection now works with the Beacon too: Amethyst (or Corundum) Clusters turn its beam and Tinted Glass makes it more transparent
 
 # 5.17.1.0
 * Removing a layer of snow with a Shovel now consumes 1 durability

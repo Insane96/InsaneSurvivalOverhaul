@@ -1,9 +1,8 @@
 package insane96mcp.insanesurvivaloverhaul.module.misc.beacon;
 
-import com.google.common.collect.ImmutableList;
-import com.google.common.collect.Lists;
 import insane96mcp.insanelib.data.ObjTagValue;
-import net.minecraft.advancements.CriteriaTriggers;
+import insane96mcp.insanesurvivaloverhaul.mixin.accessor.BeaconBlockEntityAccessor;
+import insane96mcp.insanesurvivaloverhaul.setup.ModIds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -14,12 +13,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.FastColor;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.Nameable;
@@ -38,10 +35,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.fml.ModList;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -55,16 +53,14 @@ public class ISOBeaconBlockEntity extends BlockEntity implements MenuProvider, N
     public static final int DATA_LAYERS = 2;
     public static final int DATA_RANGE = 3;
     public static final int DATA_COUNT = 4;
-    private static final int BLOCKS_CHECK_PER_TICK = 10;
     private static final int EFFECT_DURATION = 240;
     private static final Component DEFAULT_NAME = Component.translatable("container.beacon");
     private static final String TAG_EFFECT = "effect";
     private static final String TAG_AMPLIFIER = "amplifier";
+    private static final boolean QUARK_LOADED = ModList.get().isLoaded(ModIds.QUARK);
 
-    private List<BeaconBeamSection> beamSections = Lists.newArrayList();
-    private List<BeaconBeamSection> checkingBeamSections = Lists.newArrayList();
+    private final BeaconBlockEntity vanillaBeacon;
     private int layers;
-    private int lastCheckY;
     @Nullable
     private Holder<MobEffect> effect;
     private int amplifier;
@@ -88,7 +84,7 @@ public class ISOBeaconBlockEntity extends BlockEntity implements MenuProvider, N
         public void set(int id, int value) {
             switch (id) {
                 case DATA_EFFECT -> {
-                    if (!ISOBeaconBlockEntity.this.level.isClientSide && !ISOBeaconBlockEntity.this.beamSections.isEmpty())
+                    if (!ISOBeaconBlockEntity.this.level.isClientSide && !((BeaconBlockEntityAccessor) ISOBeaconBlockEntity.this.vanillaBeacon).getAllBeamSections().isEmpty())
                         playSound(ISOBeaconBlockEntity.this.level, ISOBeaconBlockEntity.this.worldPosition, SoundEvents.BEACON_POWER_SELECT);
                     ISOBeaconBlockEntity.this.effect = BeaconMenu.decodeEffect(value);
                 }
@@ -111,108 +107,34 @@ public class ISOBeaconBlockEntity extends BlockEntity implements MenuProvider, N
 
     public ISOBeaconBlockEntity(BlockPos pos, BlockState state) {
         super(BeaconFeature.BEACON_BLOCK_ENTITY.get(), pos, state);
+        this.vanillaBeacon = new BeaconBlockEntity(pos, Blocks.BEACON.defaultBlockState());
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, ISOBeaconBlockEntity beacon) {
-        int x = pos.getX();
-        int y = pos.getY();
-        int z = pos.getZ();
-        BlockPos checkPos;
-        if (beacon.lastCheckY < y) {
-            checkPos = pos;
-            beacon.checkingBeamSections = Lists.newArrayList();
-            beacon.lastCheckY = pos.getY() - 1;
-        }
-        else {
-            checkPos = new BlockPos(x, beacon.lastCheckY + 1, z);
-        }
-
-        BeaconBeamSection section = beacon.checkingBeamSections.isEmpty() ? null : beacon.checkingBeamSections.get(beacon.checkingBeamSections.size() - 1);
-        int ySurface = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
-
-        for (int i = 0; i < BLOCKS_CHECK_PER_TICK && checkPos.getY() <= ySurface; i++) {
-            BlockState blockState = level.getBlockState(checkPos);
-            Integer color = blockState.getBeaconColorMultiplier(level, checkPos, pos);
-            if (color != null) {
-                if (beacon.checkingBeamSections.size() <= 1) {
-                    section = new BeaconBeamSection(color);
-                    beacon.checkingBeamSections.add(section);
-                }
-                else if (section != null) {
-                    if (color == section.color) {
-                        section.increaseHeight();
-                    }
-                    else {
-                        section = new BeaconBeamSection(FastColor.ARGB32.average(section.color, color));
-                        beacon.checkingBeamSections.add(section);
-                    }
-                }
-            }
-            else {
-                if (section == null || blockState.getLightBlock(level, checkPos) >= 15 && !blockState.is(Blocks.BEDROCK)) {
-                    beacon.checkingBeamSections.clear();
-                    beacon.lastCheckY = ySurface;
-                    break;
-                }
-                section.increaseHeight();
-            }
-
-            checkPos = checkPos.above();
-            beacon.lastCheckY++;
-        }
-
-        int previousLayers = beacon.layers;
-        if (level.getGameTime() % 80L == 0L) {
-            if (!beacon.beamSections.isEmpty())
-                beacon.layers = updateBase(level, x, y, z);
-
-            if (beacon.layers > 0 && !beacon.beamSections.isEmpty()) {
-                beacon.updateRange();
-                beacon.applyEffects();
-                playSound(level, pos, SoundEvents.BEACON_AMBIENT);
-            }
-        }
-
-        if (beacon.lastCheckY >= ySurface) {
-            beacon.lastCheckY = level.getMinBuildHeight() - 1;
-            boolean hadLayers = previousLayers > 0;
-            beacon.beamSections = beacon.checkingBeamSections;
-            if (!level.isClientSide) {
-                boolean hasLayers = beacon.layers > 0;
-                if (!hadLayers && hasLayers) {
-                    playSound(level, pos, SoundEvents.BEACON_ACTIVATE);
-                    for (ServerPlayer serverPlayer : level.getEntitiesOfClass(ServerPlayer.class, new AABB(x, y, z, x, y - 4, z).inflate(10.0, 5.0, 10.0))) {
-                        CriteriaTriggers.CONSTRUCT_BEACON.trigger(serverPlayer, beacon.layers);
-                    }
-                }
-                else if (hadLayers && !hasLayers) {
-                    playSound(level, pos, SoundEvents.BEACON_DEACTIVATE);
-                }
-            }
+        BeaconBlockEntityAccessor vanillaBeacon = (BeaconBlockEntityAccessor) beacon.vanillaBeacon;
+        boolean hadBeam = !vanillaBeacon.getAllBeamSections().isEmpty();
+        // The beam, its sounds and the advancement are handled by the vanilla Beacon's code, so mods changing it (e.g. Quark's Beacon Redirection) work on this Beacon too
+        BeaconBlockEntity.tick(level, pos, beacon.vanillaBeacon.getBlockState(), beacon.vanillaBeacon);
+        // The vanilla Beacon checks the same pyramid, without applying any effect as it has none selected
+        beacon.layers = vanillaBeacon.getLevels();
+        if (level.getGameTime() % 80L == 0L && beacon.layers > 0 && hadBeam) {
+            beacon.updateRange();
+            beacon.applyEffects();
         }
     }
 
-    private static int updateBase(Level level, int beaconX, int beaconY, int beaconZ) {
-        int layers = 0;
-        for (int layer = 1; layer <= MAX_LAYERS; layers = layer++) {
-            int y = beaconY - layer;
-            if (y < level.getMinBuildHeight())
-                break;
+    /**
+     * Whether Quark is installed and its Beacon Redirection is enabled.
+     */
+    public static boolean isQuarkRedirectionEnabled() {
+        return QUARK_LOADED && QuarkBeaconRedirection.isEnabled();
+    }
 
-            boolean isValidLayer = true;
-            for (int x = beaconX - layer; x <= beaconX + layer && isValidLayer; x++) {
-                for (int z = beaconZ - layer; z <= beaconZ + layer; z++) {
-                    if (!level.getBlockState(new BlockPos(x, y, z)).is(BlockTags.BEACON_BASE_BLOCKS)) {
-                        isValidLayer = false;
-                        break;
-                    }
-                }
-            }
-
-            if (!isValidLayer)
-                break;
-        }
-        return layers;
+    /**
+     * The vanilla Beacon, never placed in the world, that handles this Beacon's beam.
+     */
+    public BeaconBlockEntity getVanillaBeacon() {
+        return this.vanillaBeacon;
     }
 
     /**
@@ -284,10 +206,6 @@ public class ISOBeaconBlockEntity extends BlockEntity implements MenuProvider, N
 
     public static void playSound(Level level, BlockPos pos, SoundEvent sound) {
         level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
-    }
-
-    public List<BeaconBeamSection> getBeamSections() {
-        return this.layers == 0 ? ImmutableList.of() : this.beamSections;
     }
 
     @Override
@@ -375,28 +293,6 @@ public class ISOBeaconBlockEntity extends BlockEntity implements MenuProvider, N
     @Override
     public void setLevel(Level level) {
         super.setLevel(level);
-        this.lastCheckY = level.getMinBuildHeight() - 1;
-    }
-
-    public static class BeaconBeamSection {
-        final int color;
-        private int height;
-
-        public BeaconBeamSection(int color) {
-            this.color = color;
-            this.height = 1;
-        }
-
-        protected void increaseHeight() {
-            this.height++;
-        }
-
-        public int getColor() {
-            return this.color;
-        }
-
-        public int getHeight() {
-            return this.height;
-        }
+        this.vanillaBeacon.setLevel(level);
     }
 }
