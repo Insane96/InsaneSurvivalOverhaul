@@ -1,4 +1,4 @@
-# Upcoming
+# 5.17.1.2
 * Explorer maps sold by Cartographers and Wandering Traders keep their name when Supplementaries turns them into a Cartographer's Quill
 
 # 5.17.1.1
