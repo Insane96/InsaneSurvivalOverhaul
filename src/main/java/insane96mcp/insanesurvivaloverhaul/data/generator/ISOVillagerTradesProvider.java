@@ -992,8 +992,10 @@ public class ISOVillagerTradesProvider implements DataProvider {
             setName.addProperty("function", "minecraft:set_name");
             JsonObject text = new JsonObject();
             text.addProperty("translate", mapName);
+            text.addProperty("italic", false);
             setName.add("name", text);
-            setName.addProperty("target", "item_name");
+            //custom_name, not item_name: Supplementaries (with Quark) turns explorer maps into Cartographer's Quills, which only copy the custom name to the map they make
+            setName.addProperty("target", "custom_name");
             return this.add(name, new TradeBuilder(id(Items.MAP), 1, SPECIAL_ITEMS_USES)
                     .additionalWants(new Cost(id(Items.MAP), 1))
                     .function(explorationMap)
