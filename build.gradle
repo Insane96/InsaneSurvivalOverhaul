@@ -96,12 +96,15 @@ dependencies {
     compileOnly "dev.emi:emi-neoforge:${emi_version}+${minecraft_version}:api"
     runtimeOnly "dev.emi:emi-neoforge:${emi_version}+${minecraft_version}"
 
-    implementation "maven.modrinth:rune-enchanting:1.6.0.0-beta"
+    implementation "maven.modrinth:rune-enchanting:1.6.6.0"
     implementation "maven.modrinth:no-hunger:2.0.0.3"
     implementation "maven.modrinth:insane-experience-tweaks:1.1.3.1"
     implementation "maven.modrinth:jade:15.10.6+neoforge"
     implementation "maven.modrinth:puzzles-lib:21.1.60"
     implementation "maven.modrinth:universal-bone-meal:v21.1.0-1.21.1-NeoForge"
+
+    compileOnly "maven.modrinth:quark:4.1-489"
+    compileOnly "maven.modrinth:zeta:1.1-41"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

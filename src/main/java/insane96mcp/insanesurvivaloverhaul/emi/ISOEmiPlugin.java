@@ -28,11 +28,7 @@ import insane96mcp.insanesurvivaloverhaul.module.farming.crops.Crops;
 import insane96mcp.insanesurvivaloverhaul.module.farming.crops.CropsCommon;
 import insane96mcp.insanesurvivaloverhaul.module.farming.hoes.Hoes;
 import insane96mcp.insanesurvivaloverhaul.module.hungerhealth.fooddrinks.FoodDrinks;
-import insane96mcp.insanesurvivaloverhaul.module.items.EcologicWood;
-import insane96mcp.insanesurvivaloverhaul.module.items.EnchantedItemsRestrictions;
-import insane96mcp.insanesurvivaloverhaul.module.items.EnderPearlLifespan;
-import insane96mcp.insanesurvivaloverhaul.module.items.NameTags;
-import insane96mcp.insanesurvivaloverhaul.module.items.TridentsToggleLevers;
+import insane96mcp.insanesurvivaloverhaul.module.items.*;
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKitRepairRecipe;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKits;
@@ -43,7 +39,12 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.MaterialsAndOresCommon;
 import insane96mcp.insanesurvivaloverhaul.module.mining.ShovelsRemoveSnowLayers;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilCrafting;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilRecipeReloadListener;
-import insane96mcp.insanesurvivaloverhaul.module.misc.*;
+import insane96mcp.insanesurvivaloverhaul.module.misc.Conduit;
+import insane96mcp.insanesurvivaloverhaul.module.misc.Packs;
+import insane96mcp.insanesurvivaloverhaul.module.misc.WetEntities;
+import insane96mcp.insanesurvivaloverhaul.module.misc.beacon.BeaconFeature;
+import insane96mcp.insanesurvivaloverhaul.module.misc.beacon.ISOBeaconBlockEntity;
+import insane96mcp.insanesurvivaloverhaul.module.misc.beacon.QuarkBeaconRedirection;
 import insane96mcp.insanesurvivaloverhaul.module.misc.lowfish.LowFish;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.MiscMobsCommon;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.SpiderProofBlocks;
@@ -54,11 +55,7 @@ import insane96mcp.insanesurvivaloverhaul.module.movement.Elytra;
 import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.EnergyBoostItem;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.Tiredness;
-import insane96mcp.insanesurvivaloverhaul.module.world.Berries;
-import insane96mcp.insanesurvivaloverhaul.module.world.BerriesCommon;
-import insane96mcp.insanesurvivaloverhaul.module.world.EvaporatingCauldrons;
-import insane96mcp.insanesurvivaloverhaul.module.world.NetherPortals;
-import insane96mcp.insanesurvivaloverhaul.module.world.Sponges;
+import insane96mcp.insanesurvivaloverhaul.module.world.*;
 import insane96mcp.insanesurvivaloverhaul.module.world.coalfire.CoalFire;
 import insane96mcp.insanesurvivaloverhaul.module.world.fallingblocksdamage.FallingBlocksDamage;
 import insane96mcp.insanesurvivaloverhaul.module.world.spawners.Spawners;
@@ -208,6 +205,9 @@ public class ISOEmiPlugin implements EmiPlugin {
 		}
 		if (Feature.isEnabled(Conduit.class))
 			addInfo(registry, emiIngredientOf(Items.CONDUIT), "conduit", "conduit", Conduit.removeHaste ? "conduit.no_haste" : null);
+		if (Feature.isEnabled(BeaconFeature.class) && ISOBeaconBlockEntity.isQuarkRedirectionEnabled())
+			addInfo(registry, emiIngredientOf(BeaconFeature.BEACON.item().get()), "beacon_redirection",
+					QuarkBeaconRedirection.usesCorundum() ? "beacon_redirection.corundum" : "beacon_redirection.amethyst");
 		if (Feature.isEnabled(LowFish.class))
 			addInfo(registry, emiIngredientOf(Items.FISHING_ROD), "fishing_rod", "fishing_rod");
 		if (Feature.isEnabled(Berries.class))
