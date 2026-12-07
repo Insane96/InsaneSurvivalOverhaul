@@ -224,6 +224,8 @@ public class ISOEmiPlugin implements EmiPlugin {
 				addInfo(registry, emiIngredientOf(Items.MINECART, Items.CHEST_MINECART, Items.HOPPER_MINECART, Items.TNT_MINECART), "minecarts", "minecarts");
 			if (Minecarts.furnaceMinecartsAcceptAnyFuel)
 				addInfo(registry, emiIngredientOf(Items.FURNACE_MINECART), "furnace_minecart", "furnace_minecart");
+			if (Minecarts.shearsRemoveBlocks)
+				addInfo(registry, emiIngredientOf(Items.CHEST_MINECART, Items.FURNACE_MINECART, Items.HOPPER_MINECART, Items.TNT_MINECART, Items.SHEARS), "minecart_shears", "minecart_shears");
 		}
 		if (Feature.isEnabled(ShovelsRemoveSnowLayers.class))
 			addInfo(registry, EmiIngredient.of(ItemTags.SHOVELS), "shovels", "shovels");

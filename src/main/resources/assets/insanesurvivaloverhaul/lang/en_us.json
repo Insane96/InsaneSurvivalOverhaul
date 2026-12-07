@@ -453,6 +453,7 @@
     "emi.info.insanesurvivaloverhaul.arrows.water": "Fly much farther underwater.",
     "emi.info.insanesurvivaloverhaul.minecarts": "Moves at the same speed whether it's empty, full or carrying someone.",
     "emi.info.insanesurvivaloverhaul.furnace_minecart": "Accepts anything that burns in a Furnace as fuel, not only Coal. The better the fuel, the longer it lasts.",
+    "emi.info.insanesurvivaloverhaul.minecart_shears": "Use Shears on a Minecart with a block to take the block back, leaving an empty Minecart on the rails. Items inside are dropped.",
     "emi.info.insanesurvivaloverhaul.shovels": "Use it on snow to remove one layer at a time.",
     "emi.info.insanesurvivaloverhaul.slabs": "Sneak while breaking a double slab to only break the half you're looking at.",
     "emi.info.insanesurvivaloverhaul.spiders_cant_climb": "Spiders can't climb it. A single row in a wall is enough to stop them.",

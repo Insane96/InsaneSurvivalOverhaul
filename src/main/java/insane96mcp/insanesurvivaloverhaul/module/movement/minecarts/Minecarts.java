@@ -8,22 +8,33 @@ import insane96mcp.insanesurvivaloverhaul.module.ISOModules;
 import insane96mcp.insanesurvivaloverhaul.setup.SimpleBlockWithItem;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
-import net.minecraft.world.entity.vehicle.AbstractMinecartContainer;
-import net.minecraft.world.entity.vehicle.MinecartFurnace;
+import net.minecraft.world.Containers;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.piglin.PiglinAi;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.*;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
 import net.neoforged.neoforge.common.world.chunk.TicketController;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -59,6 +70,8 @@ public class Minecarts extends Feature {
 	public static Double uniformSpeedRetention = 0.997d;
 	@Config(description = "If true, Furnace Minecarts accept everything that burns in a Furnace, instead of only Coal and Charcoal, and can hold more fuel. The better the fuel, the longer it lasts. Has no effect with Railcraft Reborn, which already makes them accept any fuel.")
 	public static Boolean furnaceMinecartsAcceptAnyFuel = true;
+	@Config(description = "If true, using Shears on a Chest, Furnace, Hopper or TNT Minecart drops the block, leaving an empty Minecart on the rails. Chest and Hopper Minecarts also drop their content. Doesn't work on primed TNT Minecarts.")
+	public static Boolean shearsRemoveBlocks = true;
 
 	/**
 	 * Tickets are owned by the minecart's UUID, so they never interfere with vanilla's forced chunks (e.g. /forceload).
@@ -169,6 +182,67 @@ public class Minecarts extends Feature {
 		Long forcedChunk = dimMap.remove(minecart.getUUID());
 		if (forcedChunk != null)
 			unforceChunk(serverLevel, minecart, forcedChunk);
+	}
+
+	/**
+	 * Shears used on a Chest, Furnace, Hopper or TNT Minecart drop its block (and content) and replace it with an empty Minecart.
+	 */
+	@SubscribeEvent
+	public void onUseShearsOnMinecart(PlayerInteractEvent.EntityInteract event) {
+		if (!this.isEnabled()
+				|| !shearsRemoveBlocks
+				|| !(event.getTarget() instanceof AbstractMinecart minecart)
+				|| !minecart.isAlive()
+				|| (minecart instanceof MinecartTNT tntMinecart && tntMinecart.isPrimed()))
+			return;
+		ItemStack shears = event.getItemStack();
+		Item block = getRemovableBlock(minecart);
+		if (block == null
+				|| !shears.canPerformAction(ItemAbilities.SHEARS_REMOVE_ARMOR))
+			return;
+
+		event.setCanceled(true);
+		event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+		if (!(event.getLevel() instanceof ServerLevel level))
+			return;
+
+		Player player = event.getEntity();
+		if (minecart instanceof AbstractMinecartContainer container) {
+			container.unpackChestVehicleLootTable(player);
+			Containers.dropContents(level, minecart, container);
+			PiglinAi.angerNearbyPiglins(player, true);
+		}
+		minecart.spawnAtLocation(block);
+		minecart.playSound(SoundEvents.SHEEP_SHEAR, 1f, 1f);
+		minecart.gameEvent(GameEvent.SHEAR, player);
+		shears.hurtAndBreak(1, player, LivingEntity.getSlotForHand(event.getHand()));
+
+		Minecart emptyMinecart = new Minecart(level, minecart.getX(), minecart.getY(), minecart.getZ());
+		emptyMinecart.setYRot(minecart.getYRot());
+		emptyMinecart.setXRot(minecart.getXRot());
+		emptyMinecart.setDeltaMovement(minecart.getDeltaMovement());
+		emptyMinecart.setCustomName(minecart.getCustomName());
+		emptyMinecart.setCustomNameVisible(minecart.isCustomNameVisible());
+		minecart.discard();
+		level.addFreshEntity(emptyMinecart);
+	}
+
+	/**
+	 * Returns the block dropped by shearing the minecart, null if it can't be sheared. Only vanilla minecarts, as other
+	 * mods' minecarts might extend them.
+	 */
+	@Nullable
+	private static Item getRemovableBlock(AbstractMinecart minecart) {
+		EntityType<?> type = minecart.getType();
+		if (type == EntityType.CHEST_MINECART)
+			return Items.CHEST;
+		if (type == EntityType.FURNACE_MINECART)
+			return Items.FURNACE;
+		if (type == EntityType.HOPPER_MINECART)
+			return Items.HOPPER;
+		if (type == EntityType.TNT_MINECART)
+			return Items.TNT;
+		return null;
 	}
 
 	private static void unforceChunk(ServerLevel level, AbstractMinecart minecart, long chunk) {
