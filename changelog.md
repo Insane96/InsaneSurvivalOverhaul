@@ -1,4 +1,5 @@
 # Upcoming
+* Using Shears on a Chest, Furnace, Hopper or TNT Minecart now drops the block and leaves an empty Minecart on the rails
 * Fixed a crash on startup with Railcraft Reborn. With it installed, Furnace Minecarts use Railcraft's fuel instead of ISO's
 
 # 5.17.1.2
