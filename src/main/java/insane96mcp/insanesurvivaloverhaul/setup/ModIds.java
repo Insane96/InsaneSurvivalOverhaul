@@ -4,4 +4,5 @@ public class ModIds {
     public static final String RUNE_ENCHANTING = "runeenchanting";
     public static final String EXPERIENCE_TWEAKS = "experiencetweaks";
     public static final String QUARK = "quark";
+    public static final String RAILCRAFT = "railcraft";
 }
