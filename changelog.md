@@ -1,3 +1,6 @@
+# Upcoming
+* Fixed a crash on startup with Railcraft Reborn. With it installed, Furnace Minecarts use Railcraft's fuel instead of ISO's
+
 # 5.17.1.2
 * Explorer maps sold by Cartographers and Wandering Traders keep their name when Supplementaries turns them into a Cartographer's Quill
 

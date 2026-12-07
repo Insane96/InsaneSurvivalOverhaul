@@ -1,6 +1,7 @@
 {
     "required": true,
     "package": "insane96mcp.insanesurvivaloverhaul.mixin",
+    "plugin": "insane96mcp.insanesurvivaloverhaul.setup.ISOMixinPlugin",
     "compatibilityLevel": "JAVA_21",
     "mixins": [
         "accessor.AbstractArrowAccessor",

@@ -57,7 +57,7 @@ public class Minecarts extends Feature {
 	public static Boolean uniformSpeed = true;
 	@Config(min = 0d, max = 1d, description = "How much speed minecarts keep each tick on rails, if 'Uniform speed' is enabled. Higher = they travel farther without powered rails. Vanilla is 0.997 with an entity, 0.96 when empty and from 0.98 (full) to 0.995 (empty) for Chest and Hopper Minecarts.")
 	public static Double uniformSpeedRetention = 0.997d;
-	@Config(description = "If true, Furnace Minecarts accept everything that burns in a Furnace, instead of only Coal and Charcoal, and can hold more fuel. The better the fuel, the longer it lasts.")
+	@Config(description = "If true, Furnace Minecarts accept everything that burns in a Furnace, instead of only Coal and Charcoal, and can hold more fuel. The better the fuel, the longer it lasts. Has no effect with Railcraft Reborn, which already makes them accept any fuel.")
 	public static Boolean furnaceMinecartsAcceptAnyFuel = true;
 
 	/**
