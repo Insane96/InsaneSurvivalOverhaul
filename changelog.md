@@ -1,3 +1,8 @@
+# 5.17.3.0
+* Mobs.Equipment
+  * Armor drop chance lowered to 30% (3% from spawners and trials)
+  * Hand Items drop chance increased to 70% (7% from spawners and trials)
+
 # 5.17.2.0
 * Using Shears on a Chest, Furnace, Hopper or TNT Minecart now drops the block and leaves an empty Minecart on the rails
 * Fixed a crash on startup with Railcraft Reborn. With it installed, Furnace Minecarts use Railcraft's fuel instead of ISO's
