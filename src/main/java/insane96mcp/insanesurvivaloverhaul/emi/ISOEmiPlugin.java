@@ -53,6 +53,7 @@ import insane96mcp.insanesurvivaloverhaul.module.mobs.villager.Villagers;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.villager.VillagersCommon;
 import insane96mcp.insanesurvivaloverhaul.module.movement.Elytra;
 import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
+import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Rails;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.EnergyBoostItem;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.Tiredness;
 import insane96mcp.insanesurvivaloverhaul.module.world.*;
@@ -227,6 +228,8 @@ public class ISOEmiPlugin implements EmiPlugin {
 			if (Minecarts.shearsRemoveBlocks)
 				addInfo(registry, emiIngredientOf(Items.CHEST_MINECART, Items.FURNACE_MINECART, Items.HOPPER_MINECART, Items.TNT_MINECART, Items.SHEARS), "minecart_shears", "minecart_shears");
 		}
+		if (Rails.canExtendLine())
+			addInfo(registry, EmiIngredient.of(ItemTags.RAILS), "rail_placement", "rail_placement");
 		if (Feature.isEnabled(ShovelsRemoveSnowLayers.class))
 			addInfo(registry, EmiIngredient.of(ItemTags.SHOVELS), "shovels", "shovels");
 		if (Feature.isEnabled(BreakSlabHalves.class))

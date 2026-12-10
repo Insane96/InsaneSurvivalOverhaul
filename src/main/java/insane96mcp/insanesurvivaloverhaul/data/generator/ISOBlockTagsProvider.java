@@ -14,6 +14,7 @@ import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockFeature
 import insane96mcp.insanesurvivaloverhaul.module.mobs.SpiderProofBlocks;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.spawning.Spawning;
 import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
+import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Rails;
 import insane96mcp.insanesurvivaloverhaul.module.respawn.echopillar.EchoPillar;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.Tiredness;
 import insane96mcp.insanesurvivaloverhaul.module.world.NetherPortals;
@@ -111,6 +112,8 @@ public class ISOBlockTagsProvider extends BlockTagsProvider {
 
         tag(Tiredness.SLEEPING_BLOCKS)
                 .addTag(BlockTags.BEDS);
+
+        tag(Rails.IGNORE_BLOCKS);
     }
 
     public static TagKey<Block> create(String tagName) {

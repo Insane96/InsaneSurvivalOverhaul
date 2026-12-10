@@ -1,3 +1,6 @@
+# 5.18.0.0
+* Using a rail on another rail now places it at the end of the line, in the direction you're looking (up to 12 blocks away), like Scaffolding. Slopes are followed. Sneak to place rails as in vanilla
+
 # 5.17.4.0
 * Tools and Weapons Rework
   * Iron tools and weapons durability increased (588 -> 688, Axe 470 -> 550)
