@@ -1,6 +1,6 @@
 {
     "item": "minecraft:shears",
     "components": {
-        "minecraft:max_damage": 138
+        "minecraft:max_damage": 178
     }
 }
