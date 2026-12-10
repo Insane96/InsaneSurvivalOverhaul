@@ -1,4 +1,4 @@
-# Upcoming
+# 5.17.4.0
 * Tools and Weapons Rework
   * Iron tools and weapons durability increased (588 -> 688, Axe 470 -> 550)
   * Shears durability increased (138 -> 178)
