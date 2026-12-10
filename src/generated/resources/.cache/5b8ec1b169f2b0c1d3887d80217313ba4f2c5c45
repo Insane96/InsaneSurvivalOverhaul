@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T21:01:22.8243325	Villager Trades
+// 1.21.1	2026-12-10T12:08:52.354485	Villager Trades
 ef1dcd9a36f3932cb24e841403d651012922d5d1 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/trade_set/local_flavours.json
 3ebef4e7a4e75ae5b1ddb39b8be720b620920c79 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/armorer/anvil.json
 ac29c7df37cc2c81fa0290eb79cd07f362f70da2 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/armorer/bell.json
@@ -33,18 +33,18 @@ d0c211470be19e42bab4f8e8bea57f0122bf70f8 ../../main/resources/integrated_packs/v
 ddcf5e9290bd8cf967075114fe11838d5df5f6bd ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/butcher/over_easy_egg.json
 25f058e11e1c5e48d576e8fa7471b815533d71b7 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/butcher/rabbit.json
 abc0e35a129c52fbbb7d50ff4090a4fc9b16d07b ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/butcher/rabbit_foot.json
-346e05479e0c565f1d04d73f851b9c18c4b91baf ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/ancient_city_map.json
+4b629d11e1444e2e6b8140f5edf26026296dde37 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/ancient_city_map.json
 59543c90cade6aeaa02e06dfa45db68431621e96 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/banner.json
 2061ea431ffc8de68a52753a29d2624514b4cf41 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/brush.json
 f0122e29611f3c89633489aa401c33d4a4fdc409 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/compass.json
 4253521422438964270b9e7fc90cb0df2997db33 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/item_frame.json
 1b2dfd220e577357151eed5a15bb71146a684aad ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/map.json
-3b693406d803ac77b15814cfd5c4586083c073b5 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/ocean_monument_map.json
+b3d753c31033c26007c14b2ff0f428325bd0b2b4 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/ocean_monument_map.json
 aa6e2938879d1a1bb6b0e5ba2cb7a6f6d2c11d31 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/paper.json
 5bf8143ee60aca813c399c6afcc4e2bb7dba76c1 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/pottery_sherd.json
 21cf05b49c6f232590dfbdedffdb746f0bb8f356 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/pottery_sherd_level_5.json
 1ad5a9ce94c83c11266a9fc9fca37513bf9eba46 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/spyglass.json
-1b74bf1413c52ea071959a3d028469a5035e5a58 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/trial_chambers_map.json
+5ddc350c16cadafd34a806b9a7b12acec922fe47 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cartographer/trial_chambers_map.json
 f97d9eedfad9abdff13e5afbdf2f9fa487756f14 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cleric/blaze_powder.json
 412f64967176a2fcebd14ab6032ca35948275ee8 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cleric/fermented_spider_eye.json
 bf4852ab9943016ba17392db9c805e6b915e091a ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/cleric/ghast_tear.json
@@ -198,13 +198,13 @@ e3dfb6b05fe639ff17fbdb6e835c866675fe38ad ../../main/resources/integrated_packs/v
 3ab6231cf639a519e8f4c84337f8ee7640fb5cc2 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/cactus.json
 d19efd2d6b9c299519be6ee530632fdc4885bfd5 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/carrot_seeds.json
 44f4667e87fd15fbcec7434e7fd8dd818fb07f35 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/coral_block.json
-ac6255ba1ebbf209c8e35a6d8e387d9c326a7833 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/desert_pyramid_map.json
+04b27335b052d2ea0ef950a8f8f71a03fd4c11cd ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/desert_pyramid_map.json
 f1593f236ecc529680fdecfd45230deb4c6e91e8 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/fermented_spider_eye.json
 eb2b7e6bb33dbe3cf4dc78d9606fa6ebd6bbc60c ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/flower.json
 a1f01d582eb50a03dbbb65c03a5e4fc9251194d9 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/glow_lichen.json
 934330372067575629d702aae07d3b10b967d3fd ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/hay_block.json
-4de0ca892d12c8864d1fac9240b33770d63266ac ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/igloo_map.json
-9a795a68d1cfd22e60eb7a1a7d4dd7a36c4d1517 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/jungle_pyramid_map.json
+05c3c959b29d2ef8274d3b8ee8039c44558120b1 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/igloo_map.json
+b9b8210d0ad941f0ad11917d1a2229d28fa95645 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/jungle_pyramid_map.json
 72334d495d3d5ca73c5279cbce91b7c68497f64e ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/kelp.json
 a3419fe19eac311d251b115b25feee176e4f5728 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/lily_pad.json
 987d4035f0b949905905f68c2da4d1f25b75ffb9 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/milk_bucket.json
@@ -221,15 +221,15 @@ b81fb3c2259f6da39f4eb419ca35aa875f2e3505 ../../main/resources/integrated_packs/v
 94bb068a67d9173778e78ade97b35d1806dcb401 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/sea_pickle.json
 e0105b948e17856e4e44d5f682ba8ad3f499ff4a ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/small_dripleaf.json
 d3fd334438da7ed35bec3d67ea14ab9f29672d84 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/sugar_cane.json
-99f857acbb396f4bbe1589ae53a5329b4a404a78 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/swamp_hut_map.json
+181cd3627c6e3cb6e81a9aabc2558a1949f00bfe ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/swamp_hut_map.json
 9ea71c15f651fe1b1f20c3dd3d5c4eb95a84a46c ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/sweet_berry_seeds.json
-2a676f5f8e809503ce327d788025f643a6995f4e ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/trail_ruins_map.json
-037b9c7e2af4ba7e9c761864e8d4975891d32117 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/village_map.json
+4bbede5d2a942699c7468b8aa7a37c0f4753bf54 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/trail_ruins_map.json
+76f3cbc00cf98f20bc482649004b3040af1fdbaf ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/village_map.json
 b39ae968015a86cadde5ace523f667d4ba19f57b ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/vine.json
 9f73c2383e8dd95c3b5438ab452a3b8022fdf4fc ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/water_bottle.json
 ac1de25e554774520567f2ee1c8207a6b2b8a3cc ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/water_bucket.json
 533040f347cf3bc88687bca9e5aede4411d050d3 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/wheat_seeds.json
-46c5c05fdea0d48421c603ee8808ada618ac5020 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/woodland_mansion_map.json
+789fcc15b7430577a9d2a8a5bcdf742ed4704a57 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/wandering_trader/woodland_mansion_map.json
 3ebef4e7a4e75ae5b1ddb39b8be720b620920c79 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/weaponsmith/anvil.json
 ac29c7df37cc2c81fa0290eb79cd07f362f70da2 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/weaponsmith/bell.json
 64fd6f481e54aeb4c6fa64acace520bbeabb77b8 ../../main/resources/integrated_packs/villagers_overhaul/data/insanesurvivaloverhaul/insanesurvivaloverhaul/villager_trade/weaponsmith/comparator.json

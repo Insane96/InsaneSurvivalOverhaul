@@ -18,6 +18,7 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.beegoreveins.BigOreVeins
 import insane96mcp.insanesurvivaloverhaul.module.mining.reversiblestonecutting.ReversibleStonecutting;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.villager.Villagers;
 import insane96mcp.insanesurvivaloverhaul.module.movement.TerrainSlowdown;
+import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Rails;
 import insane96mcp.insanesurvivaloverhaul.module.respawn.echopillar.EchoPillar;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.Tiredness;
 import insane96mcp.insanesurvivaloverhaul.module.world.CyanFlower;
@@ -123,6 +124,9 @@ public class ISOItemTagsProvider extends ItemTagsProvider {
 
         tag(Crops.CHICKEN_FOOD_ITEMS)
                 .add(Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.TORCHFLOWER_SEEDS);
+
+        tag(Rails.IGNORE_ITEMS)
+                .addOptional(ResourceLocation.parse("create:cart_assembler"));
 
         tag(UnvanishableItems.NOT_UNVANISHABLE)
                 .addOptionalTag(ResourceLocation.parse("chalk:chalks"));

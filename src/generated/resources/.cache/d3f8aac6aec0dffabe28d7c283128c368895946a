@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-02T17:28:33.1308608	Tags for minecraft:item mod id insanesurvivaloverhaul
+// 1.21.1	2026-12-10T12:08:52.3494846	Tags for minecraft:item mod id insanesurvivaloverhaul
 eafef6758f2e2535828471f2be608627913b243e data/experiencetweaks/tags/item/repairable_with_amethyst.json
 7dbc2ae8033f0e4cd5cde3eaf6fe9605e0a19c52 data/insanelib/tags/item/equipment/weapons/copper.json
 9aa430bfa457fc4aeb5a996bd48ddf1ce04a8b98 data/insanelib/tags/item/equipment/weapons/diamond.json
@@ -28,6 +28,7 @@ af378507c1fed70a416e3dd938fd3a95e9d9fe64 data/insanesurvivaloverhaul/tags/item/h
 58f6b2b983fdc37fee51dcfcb9a3b6f15ad722ac data/insanesurvivaloverhaul/tags/item/not_unvanishable.json
 c085d2e9dbf84436d84e2cb9aea77dd9cae9cfdf data/insanesurvivaloverhaul/tags/item/no_food_stack_size_changes.json
 548833ed56d6bcdbb5ec3020a94bfba7c8d47310 data/insanesurvivaloverhaul/tags/item/ore_rocks.json
+ef541f54bc5a113c321f27489b1f0d3c872be64c data/insanesurvivaloverhaul/tags/item/rail_placement_ignore.json
 3c8bbaa5724395d3312a54ee02176c97b9a202f3 data/insanesurvivaloverhaul/tags/item/raw_foods.json
 1def892d994dc5571ca273887e393729f7f74f0a data/insanesurvivaloverhaul/tags/item/rune_applicable_to/armor_piercer.json
 1def892d994dc5571ca273887e393729f7f74f0a data/insanesurvivaloverhaul/tags/item/rune_applicable_to/critical.json

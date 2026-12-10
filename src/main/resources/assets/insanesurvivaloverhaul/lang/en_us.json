@@ -94,6 +94,7 @@
     "item.insanesurvivaloverhaul.crystal_heart": "Crystal Heart",
     "insanesurvivaloverhaul.crystal_heart.use": "You gained back 1 heart",
     "insanesurvivaloverhaul.crystal_heart.max_health": "You can't gain more health",
+    "insanesurvivaloverhaul.rail_placement.too_far": "The end of the line is too far",
     "advancements.insanesurvivaloverhaul.crystal_heart.title": "Bring back the Heart",
     "advancements.insanesurvivaloverhaul.crystal_heart.description": "Craft a Crystal Heart to increase your max health.",
 
@@ -454,7 +455,8 @@
     "emi.info.insanesurvivaloverhaul.minecarts": "Moves at the same speed whether it's empty, full or carrying someone.",
     "emi.info.insanesurvivaloverhaul.furnace_minecart": "Accepts anything that burns in a Furnace as fuel, not only Coal. The better the fuel, the longer it lasts.",
     "emi.info.insanesurvivaloverhaul.minecart_shears": "Use Shears on a Minecart with a block to take the block back, leaving an empty Minecart on the rails. Items inside are dropped.",
-    "emi.info.insanesurvivaloverhaul.shovels": "Use it on snow to remove one layer at a time.",
+    "emi.info.insanesurvivaloverhaul.rail_placement": "Use a rail on another rail to place it at the end of the line, in the direction you're looking. Sneak to place it as usual.",
+    "emi.info.insanesurvivaloverhaul.shovels":"Use it on snow to remove one layer at a time.",
     "emi.info.insanesurvivaloverhaul.slabs": "Sneak while breaking a double slab to only break the half you're looking at.",
     "emi.info.insanesurvivaloverhaul.spiders_cant_climb": "Spiders can't climb it. A single row in a wall is enough to stop them.",
     "emi.info.insanesurvivaloverhaul.unsaddle": "Use Shears on a saddled Pig or Strider to take the Saddle back.",
