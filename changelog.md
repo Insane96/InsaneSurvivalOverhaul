@@ -1,3 +1,8 @@
+# Upcoming
+* Tools and Weapons Rework
+  * Iron tools and weapons durability increased (588 -> 688, Axe 470 -> 550)
+  * Shears durability increased (138 -> 178)
+
 # 5.17.3.0
 * Mobs.Equipment
   * Armor drop chance lowered to 30% (3% from spawners and trials)
