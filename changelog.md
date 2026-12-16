@@ -1,4 +1,4 @@
-# 5.17.5.0
+# Upcoming
 * Misc Tweaks
   * Quartz Blocks recipe now outputs 2 blocks
   * Leather Horse Armor is now crafted with 6 Leather around 1 Wool
