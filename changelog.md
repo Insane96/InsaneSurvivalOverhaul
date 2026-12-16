@@ -1,3 +1,10 @@
+# Upcoming
+* Misc Tweaks
+  * Quartz Blocks recipe now outputs 2 blocks
+  * Leather Horse Armor is now crafted with 6 Leather around 1 Wool
+  * Iron, Golden and Diamond Horse Armors can now be crafted the same way, with 6 Iron Ingots / Gold Ingots / Diamonds around 1 Wool
+  * Azaleas, Flowering Azaleas, Moss Blocks and Moss Carpets can no longer be composted
+
 # 5.18.0.0
 * Using a rail on another rail now places it at the end of the line, in the direction you're looking (up to 12 blocks away), like Scaffolding. Slopes are followed. Sneak to place rails as in vanilla
 

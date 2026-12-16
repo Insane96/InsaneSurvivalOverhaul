@@ -42,9 +42,11 @@ public class Packs extends Feature {
             * Levers and glass can now be broken faster with pickaxes, cactus with hoes
             * Chains are easier to craft with just nuggets
             * Wool can be crafted back to strings
-            * Carpets, Bricks, Banners, Targets and Tnt recipes now outputs more
+            * Carpets, Bricks, Quartz Blocks, Banners, Targets and Tnt recipes now outputs more
             * Tnt recipe now also accepts paper instead of sand
+            * Leather Horse Armor is now crafted with 6 leather and 1 wool, Iron, Golden and Diamond ones can be crafted the same way
             * Moss carpets can be crafted back to moss blocks
+            * Azaleas and Moss can no longer be composted
             * Logs smelt 4 items instead of 1.5 when used as furnace fuel
             * Dried Kelp Blocks smelt 16 items instead of 20 when used as furnace fuel
             * Lava smelts 256 items instead of 100""")

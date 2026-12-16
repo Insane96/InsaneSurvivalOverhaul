@@ -1,0 +1,9 @@
+{
+  "values": {},
+  "remove": [
+    "minecraft:azalea",
+    "minecraft:flowering_azalea",
+    "minecraft:moss_block",
+    "minecraft:moss_carpet"
+  ]
+}
