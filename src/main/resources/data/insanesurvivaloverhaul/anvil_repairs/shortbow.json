@@ -1,0 +1,10 @@
+{
+  "item_to_repair": "insanesurvivaloverhaul:shortbow",
+  "repair": [
+    {
+      "repair_material": "minecraft:string",
+      "amount": 1.5,
+      "cost_multiplier": 3
+    }
+  ]
+}
