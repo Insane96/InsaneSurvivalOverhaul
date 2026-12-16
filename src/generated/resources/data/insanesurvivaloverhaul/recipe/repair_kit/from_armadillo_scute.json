@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "insanelib:feature_enabled",
+      "feature": "Repair Kits"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:armadillo_scute"
+    }
+  ],
+  "result": {
+    "components": {
+      "insanesurvivaloverhaul:repair_kit_color": 11366765,
+      "insanesurvivaloverhaul:repair_kit_material": "minecraft:armadillo_scute"
+    },
+    "count": 1,
+    "id": "insanesurvivaloverhaul:repair_kit"
+  }
+}

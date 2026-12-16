@@ -204,6 +204,13 @@
 
     "item.insanesurvivaloverhaul.repair_kit": "Repair Kit",
     "item.insanesurvivaloverhaul.repair_kit.material": "%s Repair Kit",
+    "item.insanesurvivaloverhaul.repair_kit.tag.minecraft.planks": "Planks",
+    "item.insanesurvivaloverhaul.repair_kit.tag.minecraft.stone_tool_materials": "Stone",
+    "item.insanesurvivaloverhaul.repair_kit.tag.c.ingots.iron": "Iron Ingot",
+    "item.insanesurvivaloverhaul.repair_kit.tag.c.ingots.gold": "Gold Ingot",
+    "item.insanesurvivaloverhaul.repair_kit.tag.c.gems.diamond": "Diamond",
+    "item.insanesurvivaloverhaul.repair_kit.tag.c.ingots.netherite": "Netherite Ingot",
+    "item.insanesurvivaloverhaul.repair_kit.tag.c.ingots.copper": "Copper Ingot",
 
     "item.insanesurvivaloverhaul.pouch": "Pouch",
     "insanesurvivaloverhaul.pouch": "Pouch",

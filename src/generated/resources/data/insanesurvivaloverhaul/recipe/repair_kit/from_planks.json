@@ -9,7 +9,7 @@
   "category": "equipment",
   "ingredients": [
     {
-      "item": "minecraft:amethyst_shard"
+      "item": "minecraft:flint"
     },
     {
       "tag": "minecraft:planks"

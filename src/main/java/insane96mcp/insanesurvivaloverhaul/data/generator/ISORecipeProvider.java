@@ -188,8 +188,8 @@ public class ISORecipeProvider extends RecipeProvider {
                 .save(repairKitOutput, InsaneSO.id("repair_kit_repairing"));
 
         for (RepairKits.RepairKitMaterial entry : RepairKits.DEFAULT_MATERIALS) {
-            entry.ingredient().left().ifPresent(item -> repairKit(repairKitOutput, entry.name(), item, entry.material(), entry.color(), entry.materialRatio(), entry.maxRepair()));
-            entry.ingredient().right().ifPresent(tag -> repairKit(repairKitOutput, entry.name(), tag, entry.material(), entry.color(), entry.materialRatio(), entry.maxRepair()));
+            entry.ingredient().left().ifPresent(item -> repairKit(repairKitOutput, entry.name(), entry.binder(), item, entry.material(), entry.color(), entry.materialRatio(), entry.maxRepair()));
+            entry.ingredient().right().ifPresent(tag -> repairKit(repairKitOutput, entry.name(), entry.binder(), tag, entry.material(), entry.color(), entry.materialRatio(), entry.maxRepair()));
         }
 
         RecipeOutput fletchingOutput = recipeOutput.withConditions(new FeatureEnabledCondition("Fletching"));
@@ -248,21 +248,21 @@ public class ISORecipeProvider extends RecipeProvider {
     }
 
     /**
-     * A repair kit is crafted from an amethyst shard plus its target material; the resulting stack carries
+     * A repair kit is crafted from a binder (amethyst shard for metals, flint otherwise) plus its target material; the resulting stack carries
      * the material's id in its {@link ISORegistries#REPAIR_KIT_MATERIAL} component and a tint color in its
      * {@link ISORegistries#REPAIR_KIT_COLOR} component.
      */
-    private static void repairKit(RecipeOutput recipeOutput, String materialName, ItemLike ingredient, ObjTag<Item> material, int color, @Nullable Double materialRatio, @Nullable Double maxRepair) {
+    private static void repairKit(RecipeOutput recipeOutput, String materialName, ItemLike binder, ItemLike ingredient, ObjTag<Item> material, int color, @Nullable Double materialRatio, @Nullable Double maxRepair) {
         new ShapelessRecipeBuilder(RecipeCategory.TOOLS, RepairKits.of(material, color, materialRatio, maxRepair))
-                .requires(Items.AMETHYST_SHARD)
+                .requires(binder)
                 .requires(ingredient)
                 .unlockedBy("has_" + materialName, has(ingredient))
                 .save(recipeOutput, InsaneSO.id("repair_kit/from_" + materialName));
     }
 
-    private static void repairKit(RecipeOutput recipeOutput, String materialName, TagKey<Item> ingredient, ObjTag<Item> material, int color, @Nullable Double materialRatio, @Nullable Double maxRepair) {
+    private static void repairKit(RecipeOutput recipeOutput, String materialName, ItemLike binder, TagKey<Item> ingredient, ObjTag<Item> material, int color, @Nullable Double materialRatio, @Nullable Double maxRepair) {
         new ShapelessRecipeBuilder(RecipeCategory.TOOLS, RepairKits.of(material, color, materialRatio, maxRepair))
-                .requires(Items.AMETHYST_SHARD)
+                .requires(binder)
                 .requires(ingredient)
                 .unlockedBy("has_" + materialName, has(ingredient))
                 .save(recipeOutput, InsaneSO.id("repair_kit/from_" + materialName));

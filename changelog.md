@@ -4,6 +4,11 @@
   * Leather Horse Armor is now crafted with 6 Leather around 1 Wool
   * Iron, Golden and Diamond Horse Armors can now be crafted the same way, with 6 Iron Ingots / Gold Ingots / Diamonds around 1 Wool
   * Azaleas, Flowering Azaleas, Moss Blocks and Moss Carpets can no longer be composted
+* Repair Kits
+  * Added Repair Kits for Stone, Leather, String, Feather, Phantom Membrane, Turtle Scute, Armadillo Scute, Breeze Rod, Prismarine Shard, Prismarine Crystals and Blaze Powder
+  * Repair Kits for non-metal materials (including Planks) are now crafted with Flint instead of an Amethyst Shard
+  * The Stone Repair Kit can't be crafted when stone tools are disabled
+  * Fixed Repair Kits made from tags showing odd names (e.g. "Ingots Iron Repair Kit" is now "Iron Ingot Repair Kit")
 
 # 5.18.0.0
 * Using a rail on another rail now places it at the end of the line, in the direction you're looking (up to 12 blocks away), like Scaffolding. Slopes are followed. Sneak to place rails as in vanilla

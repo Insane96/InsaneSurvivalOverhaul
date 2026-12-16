@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "insanelib:feature_enabled",
+      "feature": "Repair Kits"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    }
+  ],
+  "result": {
+    "components": {
+      "insanesurvivaloverhaul:repair_kit_color": 13945268,
+      "insanesurvivaloverhaul:repair_kit_material": "minecraft:phantom_membrane"
+    },
+    "count": 1,
+    "id": "insanesurvivaloverhaul:repair_kit"
+  }
+}
