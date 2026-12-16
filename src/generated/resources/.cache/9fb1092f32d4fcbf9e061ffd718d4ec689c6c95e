@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-16T18:11:12.5479438	Recipes
+// 1.21.1	2026-12-16T18:25:51.6053895	Recipes
 a4aa37b336a115ebf9e918651c2f84361f73daac data/insanesurvivaloverhaul/advancement/recipes/building_blocks/echo_lantern.json
 7c770aa050181f5afd0dee567669ac1cc99785af data/insanesurvivaloverhaul/advancement/recipes/building_blocks/glow_block.json
 24a00a08edc05b27a28bc77a775e82c365bd8085 data/insanesurvivaloverhaul/advancement/recipes/combat/copper_dagger.json
@@ -61,7 +61,7 @@ aa831a77027325d6fa3e51705b9826f5780b8b83 data/insanesurvivaloverhaul/recipe/repa
 d5653f6995a19c9dcf5c35630934bbc26bb5504b data/insanesurvivaloverhaul/recipe/repair_kit/from_blaze_powder.json
 9c8afa939fc4e2efe7a3f31c77f95b70ab47dcb7 data/insanesurvivaloverhaul/recipe/repair_kit/from_breeze_rod.json
 e130bed7fc5a7970d0cda3ef7d8b3c9416d1ea1d data/insanesurvivaloverhaul/recipe/repair_kit/from_chain.json
-c1028ef42339b843970daf30b9ca06e519a33dc0 data/insanesurvivaloverhaul/recipe/repair_kit/from_copper_ingot.json
+2c442d8deb372c8c956356004078d9bc9faa71de data/insanesurvivaloverhaul/recipe/repair_kit/from_copper_ingot.json
 84884451c13f17400d2b92e8642dbd86b2f936f9 data/insanesurvivaloverhaul/recipe/repair_kit/from_diamond.json
 b77c03c216e539dfdb79a64566098fedf252a84b data/insanesurvivaloverhaul/recipe/repair_kit/from_feather.json
 682d481ee713d7434c81663398f1f8b746faf552 data/insanesurvivaloverhaul/recipe/repair_kit/from_gold_ingot.json

@@ -30,7 +30,7 @@ public class RepairKits extends Feature {
 
     /**
      * A material the default crafting recipes (see ISORecipeProvider) produce a repair kit for: the binder crafted
-     * together with it (an amethyst shard for metals, a flint for everything else), the crafting ingredient (any
+     * together with it (an amethyst shard for metals, a flint for copper and non-metals), the crafting ingredient (any
      * item in it can craft the kit, e.g. any plank type for the "planks" kit), the item/tag the resulting kit is
      * valid for repairing with (e.g. any plank type repairs a wooden tool), the texture tint, and optional
      * per-material overrides of {@link #repairKitMaterialRatio}/{@link #maxRepair} (carried over from the 1.20.1
@@ -48,31 +48,26 @@ public class RepairKits extends Feature {
         }
     }
 
-    /** Binder of the repair kits for metals */
-    private static final Item METAL_BINDER = Items.AMETHYST_SHARD;
-    /** Binder of the repair kits for non-metals */
-    private static final Item NON_METAL_BINDER = Items.FLINT;
-
     public static final List<RepairKitMaterial> DEFAULT_MATERIALS = List.of(
-            RepairKitMaterial.of("iron_ingot", METAL_BINDER, Tags.Items.INGOTS_IRON, Tags.Items.INGOTS_IRON, 14211288),
-            RepairKitMaterial.of("gold_ingot", METAL_BINDER, Tags.Items.INGOTS_GOLD, Tags.Items.INGOTS_GOLD, 16643423),
-            RepairKitMaterial.of("diamond", METAL_BINDER, Tags.Items.GEMS_DIAMOND, Tags.Items.GEMS_DIAMOND, 10615784),
-            RepairKitMaterial.of("netherite_ingot", METAL_BINDER, Tags.Items.INGOTS_NETHERITE, Tags.Items.INGOTS_NETHERITE, 4997443),
-            RepairKitMaterial.of("copper_ingot", METAL_BINDER, Tags.Items.INGOTS_COPPER, Tags.Items.INGOTS_COPPER, 13723717),
-            RepairKitMaterial.of("chain", METAL_BINDER, Items.CHAIN, 10395294),
-            RepairKitMaterial.of("planks", NON_METAL_BINDER, ItemTags.PLANKS, ItemTags.PLANKS, 12096607),
+            RepairKitMaterial.of("iron_ingot", Items.AMETHYST_SHARD, Tags.Items.INGOTS_IRON, Tags.Items.INGOTS_IRON, 14211288),
+            RepairKitMaterial.of("gold_ingot", Items.AMETHYST_SHARD, Tags.Items.INGOTS_GOLD, Tags.Items.INGOTS_GOLD, 16643423),
+            RepairKitMaterial.of("diamond", Items.AMETHYST_SHARD, Tags.Items.GEMS_DIAMOND, Tags.Items.GEMS_DIAMOND, 10615784),
+            RepairKitMaterial.of("netherite_ingot", Items.AMETHYST_SHARD, Tags.Items.INGOTS_NETHERITE, Tags.Items.INGOTS_NETHERITE, 4997443),
+            RepairKitMaterial.of("copper_ingot", Items.FLINT, Tags.Items.INGOTS_COPPER, Tags.Items.INGOTS_COPPER, 13723717),
+            RepairKitMaterial.of("chain", Items.AMETHYST_SHARD, Items.CHAIN, 10395294),
+            RepairKitMaterial.of("planks", Items.FLINT, ItemTags.PLANKS, ItemTags.PLANKS, 12096607),
             //Disabled by the Disable Stone Tools pack
-            RepairKitMaterial.of("stone", NON_METAL_BINDER, ItemTags.STONE_TOOL_MATERIALS, ItemTags.STONE_TOOL_MATERIALS, 0x8A8A8A),
-            RepairKitMaterial.of("leather", NON_METAL_BINDER, Items.LEATHER, 0xA06540),
-            RepairKitMaterial.of("string", NON_METAL_BINDER, Items.STRING, 0xD8D8D8),
-            RepairKitMaterial.of("feather", NON_METAL_BINDER, Items.FEATHER, 0xF4F4F4),
-            RepairKitMaterial.of("phantom_membrane", NON_METAL_BINDER, Items.PHANTOM_MEMBRANE, 0xD4C9B4),
-            RepairKitMaterial.of("turtle_scute", NON_METAL_BINDER, Items.TURTLE_SCUTE, 0x47BF4A),
-            RepairKitMaterial.of("armadillo_scute", NON_METAL_BINDER, Items.ARMADILLO_SCUTE, 0xAD716D),
-            RepairKitMaterial.of("breeze_rod", NON_METAL_BINDER, Items.BREEZE_ROD, 0xA9B5E6),
-            RepairKitMaterial.of("prismarine_shard", NON_METAL_BINDER, Items.PRISMARINE_SHARD, 0x5DA48F),
-            RepairKitMaterial.of("prismarine_crystals", NON_METAL_BINDER, Items.PRISMARINE_CRYSTALS, 0xC4E3D6),
-            RepairKitMaterial.of("blaze_powder", NON_METAL_BINDER, Items.BLAZE_POWDER, 0xF2A93B)
+            RepairKitMaterial.of("stone", Items.FLINT, ItemTags.STONE_TOOL_MATERIALS, ItemTags.STONE_TOOL_MATERIALS, 0x8A8A8A),
+            RepairKitMaterial.of("leather", Items.FLINT, Items.LEATHER, 0xA06540),
+            RepairKitMaterial.of("string", Items.FLINT, Items.STRING, 0xD8D8D8),
+            RepairKitMaterial.of("feather", Items.FLINT, Items.FEATHER, 0xF4F4F4),
+            RepairKitMaterial.of("phantom_membrane", Items.FLINT, Items.PHANTOM_MEMBRANE, 0xD4C9B4),
+            RepairKitMaterial.of("turtle_scute", Items.FLINT, Items.TURTLE_SCUTE, 0x47BF4A),
+            RepairKitMaterial.of("armadillo_scute", Items.FLINT, Items.ARMADILLO_SCUTE, 0xAD716D),
+            RepairKitMaterial.of("breeze_rod", Items.FLINT, Items.BREEZE_ROD, 0xA9B5E6),
+            RepairKitMaterial.of("prismarine_shard", Items.FLINT, Items.PRISMARINE_SHARD, 0x5DA48F),
+            RepairKitMaterial.of("prismarine_crystals", Items.FLINT, Items.PRISMARINE_CRYSTALS, 0xC4E3D6),
+            RepairKitMaterial.of("blaze_powder", Items.FLINT, Items.BLAZE_POWDER, 0xF2A93B)
     );
 
     @Config(min = 0, description = "Default repair bonus multiplier applied to the durability a repair kit restores per material used. Each repair kit repairs based on the material it was crafted with, up to Max repair. Can be overridden by item component.")

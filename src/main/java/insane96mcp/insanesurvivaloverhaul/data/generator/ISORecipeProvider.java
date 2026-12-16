@@ -248,7 +248,7 @@ public class ISORecipeProvider extends RecipeProvider {
     }
 
     /**
-     * A repair kit is crafted from a binder (amethyst shard for metals, flint otherwise) plus its target material; the resulting stack carries
+     * A repair kit is crafted from a binder (amethyst shard for metals, flint for copper and non-metals) plus its target material; the resulting stack carries
      * the material's id in its {@link ISORegistries#REPAIR_KIT_MATERIAL} component and a tint color in its
      * {@link ISORegistries#REPAIR_KIT_COLOR} component.
      */

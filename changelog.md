@@ -6,7 +6,7 @@
   * Azaleas, Flowering Azaleas, Moss Blocks and Moss Carpets can no longer be composted
 * Repair Kits
   * Added Repair Kits for Stone, Leather, String, Feather, Phantom Membrane, Turtle Scute, Armadillo Scute, Breeze Rod, Prismarine Shard, Prismarine Crystals and Blaze Powder
-  * Repair Kits for non-metal materials (including Planks) are now crafted with Flint instead of an Amethyst Shard
+  * Repair Kits for Copper and non-metal materials (including Planks) are now crafted with Flint instead of an Amethyst Shard
   * The Stone Repair Kit can't be crafted when stone tools are disabled
   * Fixed Repair Kits made from tags showing odd names (e.g. "Ingots Iron Repair Kit" is now "Iron Ingot Repair Kit")
 * Shortbows can now be repaired with String in an anvil (Experience Tweaks)
