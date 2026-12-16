@@ -347,10 +347,14 @@ public class Tiredness extends JsonFeature {
 			return;
 
 		float tiredness = TirednessHandler.addAndGet(serverPlayer, event.getAmount() * tirednessGainMultiplier.floatValue());
-		tryApplyTired(tiredness, serverPlayer);
+		tryApplyTired(tiredness, serverPlayer, true);
 	}
 
-	private static void tryApplyTired(float tiredness, ServerPlayer player) {
+	/**
+	 * Applies, changes or removes the Tired effect based on the tiredness.
+	 * @param notify whether to tell the player they're starting to feel tired when they had no Tired effect
+	 */
+	private static void tryApplyTired(float tiredness, ServerPlayer player, boolean notify) {
 		int wantedAmplifier = -1;
 		if (tiredness >= tirednessToEffect)
 			wantedAmplifier = (int) Math.min(Math.floor((tiredness - tirednessToEffect) / tirednessPerLevel), 9);
@@ -365,7 +369,7 @@ public class Tiredness extends JsonFeature {
 				if (wantedAmplifier < currAmplifier)
 					player.removeEffect(TIRED);
 				player.addEffect(new MobEffectInstance(TIRED, -1, wantedAmplifier, true, false, true));
-				if (currAmplifier == -1)
+				if (currAmplifier == -1 && notify)
 					player.displayClientMessage(Component.translatable(TIRED_ENOUGH), false);
 				//else if (wantedAmplifier == 2)
 					//player.displayClientMessage(Component.translatable(TOO_TIRED), false);
@@ -616,6 +620,19 @@ public class Tiredness extends JsonFeature {
 		}
 
 		TirednessHandler.set(event.getEntity(), tiredness);
+	}
+
+	/**
+	 * Gives back the Tired effect lost on death if the tiredness kept is still high enough, without the "start feeling tired" message
+	 */
+	@SubscribeEvent
+	public void reapplyTiredOnRespawn(PlayerEvent.PlayerRespawnEvent event) {
+		if (!this.isEnabled()
+				|| event.isEndConquered()
+				|| !(event.getEntity() instanceof ServerPlayer serverPlayer))
+			return;
+
+		tryApplyTired(TirednessHandler.get(serverPlayer), serverPlayer, false);
 	}
 
 	/**

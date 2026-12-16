@@ -10,6 +10,9 @@
   * The Stone Repair Kit can't be crafted when stone tools are disabled
   * Fixed Repair Kits made from tags showing odd names (e.g. "Ingots Iron Repair Kit" is now "Iron Ingot Repair Kit")
 * Shortbows can now be repaired with String in an anvil (Experience Tweaks)
+* Tiredness
+  * When the tiredness kept after death is still high enough, you now respawn already Tired, instead of having to get hungry before being able to sleep again
+  * Fixed "You start feeling tired" showing up after respawning
 
 # 5.18.0.0
 * Using a rail on another rail now places it at the end of the line, in the direction you're looking (up to 12 blocks away), like Scaffolding. Slopes are followed. Sneak to place rails as in vanilla
