@@ -1,5 +1,8 @@
 {
   "values": [
-    "insanesurvivaloverhaul:critical"
+    {
+      "id": "insanesurvivaloverhaul:critical",
+      "required": false
+    }
   ]
 }

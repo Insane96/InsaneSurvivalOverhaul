@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "insanelib:feature_enabled",
+      "feature": "Piercing damage"
+    }
+  ],
   "anvil_cost": 2,
   "description": {
     "translate": "enchantment.insanesurvivaloverhaul.armor_piercer"

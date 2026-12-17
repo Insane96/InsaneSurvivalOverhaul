@@ -1,7 +1,8 @@
 # Upcoming
-* Rune Enchanting
-  * Disabling Piercing Damage or Critical Rework now also disables the Armor Piercer and Critical runes
-  * Disabled Armor Piercer and Critical runes are now actually disabled: no longer found in loot nor applicable in the Runic Table
+Requires InsaneLib 2.5.10.1
+* Fixed disabling Tiredness not removing its advancement
+* Fixed disabling Spawning not removing the Echo Lantern recipe
+* Disabling Piercing Damage or Critical Rework now also removes the Armor Piercer and Critical enchantments and runes
 
 # 5.18.1.0
 * Misc Tweaks

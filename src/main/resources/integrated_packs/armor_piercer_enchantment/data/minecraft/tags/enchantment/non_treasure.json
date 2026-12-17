@@ -1,5 +1,8 @@
 {
   "values": [
-    "insanesurvivaloverhaul:armor_piercer"
+    {
+      "id": "insanesurvivaloverhaul:armor_piercer",
+      "required": false
+    }
   ]
 }
