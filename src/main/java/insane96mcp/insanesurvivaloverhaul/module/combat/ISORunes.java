@@ -1,5 +1,6 @@
 package insane96mcp.insanesurvivaloverhaul.module.combat;
 
+import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanesurvivaloverhaul.InsaneSO;
 import insane96mcp.runeenchanting.runes.Rune;
 import insane96mcp.runeenchanting.setup.RERunes;
@@ -22,15 +23,32 @@ import javax.annotation.Nullable;
  * therefore its references to Rune Enchanting's classes - is never loaded otherwise.
  */
 public class ISORunes {
+	public static final CriticalRune CRITICAL = new CriticalRune();
+	public static final ArmorPiercerRune ARMOR_PIERCER = new ArmorPiercerRune();
+
 	public ISORunes(IEventBus modEventBus) {
 		modEventBus.addListener(this::onRegister);
 	}
 
 	private void onRegister(RegisterEvent event) {
 		event.register(RERunes.REGISTRY_KEY, helper -> {
-			helper.register(InsaneSO.id("critical"), new CriticalRune());
-			helper.register(InsaneSO.id("armor_piercer"), new ArmorPiercerRune());
+			helper.register(InsaneSO.id("critical"), CRITICAL);
+			helper.register(InsaneSO.id("armor_piercer"), ARMOR_PIERCER);
 		});
+	}
+
+	/**
+	 * Enables the Critical rune only if Critical Rework and its rune option are enabled, so that Rune Enchanting treats it as disabled everywhere (loot, Runic Table, effects) otherwise.
+	 */
+	public static void updateCriticalEnabled() {
+		CRITICAL.setEnabled(Feature.isEnabled(CriticalRework.class) && CriticalRework.rune$enabled);
+	}
+
+	/**
+	 * Enables the Armor Piercer rune only if Piercing Damage and its rune option are enabled, so that Rune Enchanting treats it as disabled everywhere (loot, Runic Table, effects) otherwise.
+	 */
+	public static void updateArmorPiercerEnabled() {
+		ARMOR_PIERCER.setEnabled(Feature.isEnabled(PiercingDamage.class) && PiercingDamage.rune$enabled);
 	}
 
 	public static class CriticalRune extends Rune {
@@ -61,8 +79,6 @@ public class ISORunes {
 
 		@Override
 		public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-			if (!CriticalRework.rune$enabled)
-				return;
 			event.addModifier(CriticalRework.CHANCE_ATTRIBUTE, new AttributeModifier(InsaneSO.id("rune_critical_chance"), CriticalRework.criticalRuneBonusChance * CriticalRework.rune$enchantmentLevelEquivalent, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
 			event.addModifier(CriticalRework.DAMAGE_ATTRIBUTE, new AttributeModifier(InsaneSO.id("rune_critical_damage"), CriticalRework.criticalRuneBonusDamage * CriticalRework.rune$enchantmentLevelEquivalent, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
 		}
@@ -95,8 +111,6 @@ public class ISORunes {
 
 		@Override
 		public void addAttributeModifiers(ItemAttributeModifierEvent event) {
-			if (!PiercingDamage.rune$enabled)
-				return;
 			float bonus = PiercingDamage.getPiercingDamageBonus(event, PiercingDamage.rune$enchantmentLevelEquivalent);
 			if (bonus <= 0f)
 				return;

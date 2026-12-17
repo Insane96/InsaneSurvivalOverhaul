@@ -1,3 +1,8 @@
+# Upcoming
+* Rune Enchanting
+  * Disabling Piercing Damage or Critical Rework now also disables the Armor Piercer and Critical runes
+  * Disabled Armor Piercer and Critical runes are now actually disabled: no longer found in loot nor applicable in the Runic Table
+
 # 5.18.1.0
 * Misc Tweaks
   * Quartz Blocks recipe now outputs 2 blocks

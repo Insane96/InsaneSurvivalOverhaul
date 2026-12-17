@@ -6,6 +6,7 @@ import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.insanesurvivaloverhaul.InsaneSO;
 import insane96mcp.insanesurvivaloverhaul.module.ISOModules;
 import insane96mcp.insanesurvivaloverhaul.setup.ISORegistries;
+import insane96mcp.insanesurvivaloverhaul.setup.ModIds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -16,6 +17,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.NeoForgeConfig;
 import net.neoforged.neoforge.common.PercentageAttribute;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
@@ -24,7 +27,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.Locale;
 
-@LoadFeature(module = ISOModules.COMBAT, description = "Rework critical hits to be a chance to happen instead of damage on jump. Also the chance and bonus damage are now an attribute. By default critical_chance is 0 and can increase with the Critical enchantment and critical_damage is 0.5 (+50%).")
+@LoadFeature(module = ISOModules.COMBAT, description = "Rework critical hits to be a chance to happen instead of damage on jump. Also the chance and bonus damage are now an attribute. By default critical_chance is 0 and can increase with the Critical enchantment and critical_damage is 0.5 (+50%). The Critical enchantment is added by a data pack toggled in common.toml (Critical rework section): disable it there too to remove the enchantment.")
 public class CriticalRework extends Feature {
 	public static final DeferredHolder<Attribute, CritAttribute> CHANCE_ATTRIBUTE = ISORegistries.ATTRIBUTES.register("critical_chance", () -> new CritAttribute("attribute.name.critical_chance", 0d, 0d, 1d));
 	public static final DeferredHolder<Attribute, CritAttribute> DAMAGE_ATTRIBUTE = ISORegistries.ATTRIBUTES.register("critical_damage", () -> new CritAttribute("attribute.name.critical_damage", 0.5d, 0d, Double.MAX_VALUE));
@@ -46,6 +49,13 @@ public class CriticalRework extends Feature {
 	public static Boolean rune$enabled = true;
 	@Config(description = "Which level of enchantment the Critical rune is equivalent to.")
 	public static Integer rune$enchantmentLevelEquivalent = 4;
+
+	@Override
+	public void readConfig(ModConfigEvent event) {
+		super.readConfig(event);
+		if (ModList.get().isLoaded(ModIds.RUNE_ENCHANTING))
+			ISORunes.updateCriticalEnabled();
+	}
 
 	public static void addAttribute(EntityAttributeModificationEvent event) {
 		for (EntityType<? extends LivingEntity> entityType : event.getTypes()) {
