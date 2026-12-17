@@ -1,4 +1,4 @@
-# Upcoming
+# 5.18.1.1
 Requires InsaneLib 2.5.10.1
 * Fixed disabling Tiredness not removing its advancement
 * Fixed disabling Spawning not removing the Echo Lantern recipe
