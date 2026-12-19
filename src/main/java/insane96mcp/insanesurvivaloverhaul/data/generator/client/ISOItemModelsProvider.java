@@ -30,6 +30,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.armortrim.TrimMaterial;
 import net.minecraft.world.item.armortrim.TrimMaterials;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
@@ -75,13 +76,14 @@ public class ISOItemModelsProvider extends ItemModelProvider {
 
         basicItem(CopperEquipment.NUGGET.get());
 
-        handHeld(DaggerEquipment.WOODEN_DAGGER.get());
-        handHeld(DaggerEquipment.STONE_DAGGER.get());
-        handHeld(DaggerEquipment.IRON_DAGGER.get());
-        handHeld(DaggerEquipment.GOLDEN_DAGGER.get());
-        handHeld(DaggerEquipment.DIAMOND_DAGGER.get());
-        handHeld(DaggerEquipment.NETHERITE_DAGGER.get());
-        handHeld(DaggerEquipment.COPPER_DAGGER.get());
+        daggerParent();
+        dagger(DaggerEquipment.WOODEN_DAGGER.get());
+        dagger(DaggerEquipment.STONE_DAGGER.get());
+        dagger(DaggerEquipment.IRON_DAGGER.get());
+        dagger(DaggerEquipment.GOLDEN_DAGGER.get());
+        dagger(DaggerEquipment.DIAMOND_DAGGER.get());
+        dagger(DaggerEquipment.NETHERITE_DAGGER.get());
+        dagger(DaggerEquipment.COPPER_DAGGER.get());
 
         basicItem(UnfairOneShot.HALF_HEART_TEXTURE.get());
 
@@ -173,6 +175,28 @@ public class ISOItemModelsProvider extends ItemModelProvider {
         return getBuilder(item.toString())
                 .parent(new ModelFile.UncheckedModelFile("item/handheld"))
                 .texture("layer0", ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "item/" + item.getPath()));
+    }
+
+    /**
+     * Same as item/handheld, but the in-hand translations are moved so the model is shifted 1 pixel down-left,
+     * as the dagger handle is 1 pixel shorter (diagonally) than a sword's and the hand would grip below the pommel.
+     */
+    private void daggerParent() {
+        getBuilder("item/dagger")
+                .parent(new ModelFile.UncheckedModelFile("item/handheld"))
+                .transforms()
+                    .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(0, -90, 55).translation(0, 2.82f, 0.71f).scale(0.85f).end()
+                    .transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND).rotation(0, 90, -55).translation(0, 2.82f, 0.71f).scale(0.85f).end()
+                    .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, -90, 25).translation(1.13f, 2.3f, 0.8f).scale(0.68f).end()
+                    .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND).rotation(0, 90, -25).translation(1.13f, 2.3f, 0.8f).scale(0.68f).end()
+                .end();
+    }
+
+    private ItemModelBuilder dagger(Item item) {
+        ResourceLocation id = Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item));
+        return getBuilder(id.toString())
+                .parent(new ModelFile.UncheckedModelFile(InsaneSO.id("item/dagger")))
+                .texture("layer0", ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "item/" + id.getPath()));
     }
 
     // Shoutout to El_Redstoniano for making this
