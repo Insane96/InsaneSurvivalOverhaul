@@ -1,4 +1,4 @@
-# Upcoming
+# 5.18.2.0
 * The Nether to Overworld block ratio is now 1:3 (was 1:2)
   * "Subspace Bubble" advancement now requires travelling 3 km instead of 7 km
 * Daggers are now held by the handle again, as their textures got shorter
