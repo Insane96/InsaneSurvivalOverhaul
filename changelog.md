@@ -1,3 +1,7 @@
+# Upcoming
+* The Nether to Overworld block ratio is now 1:3 (was 1:2)
+* "Subspace Bubble" advancement now requires travelling 3 km instead of 7 km
+
 # 5.18.1.1
 Requires InsaneLib 2.5.10.1
 * Fixed disabling Tiredness not removing its advancement
