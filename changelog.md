@@ -1,4 +1,4 @@
-# Upcoming
+# 5.18.3.0
 * Renamed Max Tired advancement
 * Reworked Phantoms spawned by tiredness
   * Each level of Tired above I gives 25% chance for Phantoms to spawn (always from Tired V)
