@@ -1,3 +1,9 @@
+# Upcoming
+* Armor Rework Data Pack
+  * Decreased Golden Armor durability (Helmet / Chestplate / Leggings / Boots): 44 / 64 / 60 / 52 -> 33 / 48 / 45 / 39
+* Tools and Weapons Rework Data Pack
+  * Decreased Golden tools and weapons durability from 102 to 64 (Axe from 82 to 51)
+
 # 5.18.3.0
 * Renamed Max Tired advancement
 * Reworked Phantoms spawned by tiredness
