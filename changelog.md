@@ -1,5 +1,9 @@
 # Upcoming
 * Renamed Max Tired advancement
+* Reworked Phantoms spawned by tiredness
+  * Each level of Tired above I gives 25% chance for Phantoms to spawn (always from Tired V)
+  * Each level of Tired above I spawns 10% more Phantoms
+  * Phantoms can now be bigger: 25% chance at Tired II (+5% per level above), rolled again after each size gained
 
 # 5.18.2.0
 * The Nether to Overworld block ratio is now 1:3 (was 1:2)

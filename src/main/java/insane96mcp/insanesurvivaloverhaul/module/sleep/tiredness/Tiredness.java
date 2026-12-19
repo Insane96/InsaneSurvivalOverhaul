@@ -149,7 +149,7 @@ public class Tiredness extends JsonFeature {
 	public static MinMaxConfig fakeSound$stepInterval = new MinMaxConfig(8, 15);
 	@Config(min = 0d, description = "Max horizontal distance (in blocks) the fake mob is allowed to wander from the player while playing footsteps")
 	public static Double fakeSound$wanderRadius = 16d;
-	@Config(description = "Phantoms will no longer spawn based on insomnia, but instead based off tiredness. Will spawn with Tired II+.")
+	@Config(description = "Phantoms will no longer spawn based on insomnia, but instead based off tiredness. Each level of Tired above I gives 25% chance to spawn them (always from Tired V), 10% more phantoms and a higher chance for them to be bigger.")
 	public static Boolean tiredTiedPhantoms = true;
 	@Config(description = "Phantoms spawned by tiredness will only target tired players, more likely the ones with higher levels of Tired. Requires 'Tired Tied Phantoms'.")
 	public static Boolean tiredPhantomsTargetTired = true;
@@ -546,19 +546,33 @@ public class Tiredness extends JsonFeature {
 			event.setResult(PlayerSpawnPhantomsEvent.Result.DENY);
 			return;
 		}
-		if (amplifier == 1) {
-			if (level.random.nextDouble() < 0.75d) {
-				event.setResult(PlayerSpawnPhantomsEvent.Result.DENY);
-				return;
-			}
-			int phantomsToSpawn = MathHelper.getAmountWithDecimalChance(level.getRandom(), event.getPhantomsToSpawn() / 2f);
-			event.setPhantomsToSpawn(phantomsToSpawn);
+		//25% chance per level above Tired I, always from Tired V
+		if (level.random.nextDouble() >= 0.25d * amplifier) {
+			event.setResult(PlayerSpawnPhantomsEvent.Result.DENY);
+			return;
 		}
-		else {
-			int phantomsToSpawn = event.getPhantomsToSpawn() * (amplifier - 1);
-			event.setPhantomsToSpawn(phantomsToSpawn);
-		}
+		//+10% phantoms per level above Tired I
+		int phantomsToSpawn = MathHelper.getAmountWithDecimalChance(level.getRandom(), event.getPhantomsToSpawn() * (1f + 0.1f * amplifier));
+		event.setPhantomsToSpawn(phantomsToSpawn);
 		event.setResult(PlayerSpawnPhantomsEvent.Result.ALLOW);
+	}
+
+	/**
+	 * Makes the phantom spawned by tiredness bigger: 25% chance at Tired II (+5% per level above) to gain a size, rolled again after each size gained
+	 */
+	public static void growTirednessPhantom(Phantom phantom, Player player) {
+		if (!phantom.getData(TIREDNESS_PHANTOM)
+				|| !player.hasEffect(TIRED))
+			return;
+		//noinspection DataFlowIssue
+		int amplifier = player.getEffect(TIRED).getAmplifier();
+		if (amplifier < 1)
+			return;
+		double chance = 0.25d + 0.05d * (amplifier - 1);
+		int size = 0;
+		while (phantom.getRandom().nextDouble() < chance)
+			size++;
+		phantom.setPhantomSize(size);
 	}
 
 	/**
