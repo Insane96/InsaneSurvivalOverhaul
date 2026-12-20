@@ -1,3 +1,6 @@
+# Upcoming
+* Fixed crash on world load caused by the Phantoms spawned by tiredness
+
 # 5.18.4.0
 * Armor Rework Data Pack
   * Decreased Golden Armor durability (Helmet / Chestplate / Leggings / Boots): 44 / 64 / 60 / 52 -> 33 / 48 / 45 / 39
