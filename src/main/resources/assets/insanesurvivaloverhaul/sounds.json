@@ -78,5 +78,9 @@
     "mining_charge_explode": {
         "subtitle": "insanesurvivaloverhaul.subtitle.mining_charge_explode",
         "sounds": [ { "name": "minecraft:entity.generic.explode", "type": "event" } ]
+    },
+    "repair_kit_repair": {
+        "subtitle": "insanesurvivaloverhaul.subtitle.repair_kit_repair",
+        "sounds": [ { "name": "minecraft:block.anvil.use", "type": "event" } ]
     }
 }

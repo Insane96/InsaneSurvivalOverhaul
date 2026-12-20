@@ -5,9 +5,14 @@ import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
 import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.insanelib.data.ObjTag;
+import insane96mcp.insanesurvivaloverhaul.InsaneSO;
 import insane96mcp.insanesurvivaloverhaul.module.ISOModules;
 import insane96mcp.insanesurvivaloverhaul.setup.ISORegistries;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -15,7 +20,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import javax.annotation.Nullable;
@@ -27,6 +34,7 @@ public class RepairKits extends Feature {
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<RepairKitRepairRecipe>> REPAIR_RECIPE_SERIALIZER =
             ISORegistries.RECIPE_SERIALIZERS.register("crafting_special_repair_kit", () -> new SimpleCraftingRecipeSerializer<>(RepairKitRepairRecipe::new));
     public static final DeferredHolder<Item, RepairKitItem> ITEM = ISORegistries.ITEMS.register("repair_kit", () -> new RepairKitItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredHolder<SoundEvent, SoundEvent> REPAIR_SOUND = ISORegistries.SOUND_EVENTS.register("repair_kit_repair", () -> SoundEvent.createVariableRangeEvent(InsaneSO.id("repair_kit_repair")));
 
     /**
      * A material the default crafting recipes (see ISORecipeProvider) produce a repair kit for: the binder crafted
@@ -92,5 +100,27 @@ public class RepairKits extends Feature {
         if (maxRepairOverride != null)
             stack.set(ISORegistries.REPAIR_KIT_MAX_REPAIR.get(), maxRepairOverride);
         return stack;
+    }
+
+    /**
+     * Plays a sound when an item is repaired with repair kits in a crafting grid. The event is fired before the
+     * ingredients are consumed, so the grid still holds the kits. Kit crafting recipes don't trigger it as their
+     * result (a repair kit) isn't damageable.
+     */
+    @SubscribeEvent
+    public void onItemCrafted(PlayerEvent.ItemCraftedEvent event) {
+        Player player = event.getEntity();
+        if (!this.isEnabled()
+                || player.level().isClientSide()
+                || !event.getCrafting().isDamageableItem())
+            return;
+
+        Container grid = event.getInventory();
+        for (int i = 0; i < grid.getContainerSize(); i++) {
+            if (grid.getItem(i).is(ITEM.get())) {
+                player.level().playSound(null, player.getX(), player.getY(), player.getZ(), REPAIR_SOUND.get(), SoundSource.PLAYERS, 0.25f, 1f);
+                return;
+            }
+        }
     }
 }

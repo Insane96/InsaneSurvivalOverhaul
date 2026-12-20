@@ -525,5 +525,6 @@
     "insanesurvivaloverhaul.subtitle.echo_pillar_set_spawn": "Echo Pillar sets spawn",
     "insanesurvivaloverhaul.subtitle.echo_pillar_enable": "Echo Pillar activates",
     "insanesurvivaloverhaul.subtitle.echo_pillar_disable": "Echo Pillar deactivates",
-    "insanesurvivaloverhaul.subtitle.recall_teleport": "Player recalled"
+    "insanesurvivaloverhaul.subtitle.recall_teleport": "Player recalled",
+    "insanesurvivaloverhaul.subtitle.repair_kit_repair": "Repair Kit used"
 }

@@ -1,5 +1,6 @@
 # Upcoming
 * Removed pressing Enter applying the highlighted command suggestion
+* Repairing an item with Repair Kits now plays a sound
 
 # 5.18.4.1
 * Fixed crash on world load caused by the Phantoms spawned by tiredness
