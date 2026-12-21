@@ -1,4 +1,4 @@
-# Upcoming
+# 5.18.5.0
 * Lodestone Compasses can now be cloned by crafting them with blank Compasses, like maps
 * Repairing an item with Repair Kits now plays a sound
 * Removed pressing Enter applying the highlighted command suggestion
