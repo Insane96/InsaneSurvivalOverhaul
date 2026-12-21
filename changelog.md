@@ -4,7 +4,7 @@
 * Removed pressing Enter applying the highlighted command suggestion
 * Chickens can no longer be bred, new ones only hatch from Eggs
   * Feeding them now makes them well fed, laying Eggs faster
-* Chickens lay fewer Eggs when there are more than 5 Chickens in a 16 blocks radius, stopping at 10
+* Chickens lay Eggs slower when there are more than 5 Chickens in a 16 blocks radius
 
 # 5.18.4.1
 * Fixed crash on world load caused by the Phantoms spawned by tiredness
