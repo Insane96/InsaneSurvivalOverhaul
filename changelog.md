@@ -1,4 +1,4 @@
-# Upcoming
+# 5.18.6.0
 * Slabs and stairs can now be crafted in the inventory, mods' ones included
   * 2 blocks side by side make 4 slabs
   * 3 blocks in a corner make 3 stairs (was 6 blocks for 4 stairs)
