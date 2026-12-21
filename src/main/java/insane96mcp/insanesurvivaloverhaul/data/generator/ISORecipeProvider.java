@@ -9,6 +9,7 @@ import insane96mcp.insanesurvivaloverhaul.module.combat.fletching.FletchingRecip
 import insane96mcp.insanesurvivaloverhaul.module.farming.crops.Crops;
 import insane96mcp.insanesurvivaloverhaul.module.items.dagger.DaggerEquipment;
 import insane96mcp.insanesurvivaloverhaul.module.items.explosivebarrel.ExplosiveBarrel;
+import insane96mcp.insanesurvivaloverhaul.module.items.lodestonecompasscloning.LodestoneCompassCloningRecipe;
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKitRepairRecipe;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKits;
@@ -191,6 +192,9 @@ public class ISORecipeProvider extends RecipeProvider {
             entry.ingredient().left().ifPresent(item -> repairKit(repairKitOutput, entry.name(), entry.binder(), item, entry.material(), entry.color(), entry.materialRatio(), entry.maxRepair()));
             entry.ingredient().right().ifPresent(tag -> repairKit(repairKitOutput, entry.name(), entry.binder(), tag, entry.material(), entry.color(), entry.materialRatio(), entry.maxRepair()));
         }
+
+        SpecialRecipeBuilder.special(LodestoneCompassCloningRecipe::new)
+                .save(recipeOutput.withConditions(new FeatureEnabledCondition("Lodestone compass cloning")), InsaneSO.id("lodestone_compass_cloning"));
 
         RecipeOutput fletchingOutput = recipeOutput.withConditions(new FeatureEnabledCondition("Fletching"));
         fletchingRecipe(fletchingOutput, "quartz_arrow", Items.ARROW, 1, Items.QUARTZ,

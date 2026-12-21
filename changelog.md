@@ -1,6 +1,7 @@
 # Upcoming
 * Removed pressing Enter applying the highlighted command suggestion
 * Repairing an item with Repair Kits now plays a sound
+* Lodestone Compasses can now be cloned by crafting them with blank Compasses, like maps
 
 # 5.18.4.1
 * Fixed crash on world load caused by the Phantoms spawned by tiredness

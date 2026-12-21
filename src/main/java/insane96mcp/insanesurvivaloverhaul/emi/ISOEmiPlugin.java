@@ -29,6 +29,7 @@ import insane96mcp.insanesurvivaloverhaul.module.farming.crops.CropsCommon;
 import insane96mcp.insanesurvivaloverhaul.module.farming.hoes.Hoes;
 import insane96mcp.insanesurvivaloverhaul.module.hungerhealth.fooddrinks.FoodDrinks;
 import insane96mcp.insanesurvivaloverhaul.module.items.*;
+import insane96mcp.insanesurvivaloverhaul.module.items.lodestonecompasscloning.LodestoneCompassCloning;
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKitRepairRecipe;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKits;
@@ -63,7 +64,10 @@ import insane96mcp.insanesurvivaloverhaul.module.world.spawners.Spawners;
 import insane96mcp.insanesurvivaloverhaul.setup.ISORegistries;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -74,6 +78,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -86,6 +91,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @EmiEntrypoint
 public class ISOEmiPlugin implements EmiPlugin {
@@ -132,6 +138,13 @@ public class ISOEmiPlugin implements EmiPlugin {
 			// default recipe lookup only keys by item type.
 			registry.setDefaultComparison(RepairKits.ITEM.get(), Comparison.compareComponents());
 			addRepairKitRecipes(registry);
+		}
+		if (Feature.isEnabled(LodestoneCompassCloning.class)) {
+			// The tracked position is irrelevant, it's just to show a Lodestone Compass
+			ItemStack lodestoneCompass = new ItemStack(Items.COMPASS);
+			lodestoneCompass.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO)), true));
+			registry.addRecipe(new EmiCraftingRecipe(List.of(EmiStack.of(lodestoneCompass), EmiStack.of(Items.COMPASS)), EmiStack.of(lodestoneCompass.copyWithCount(2)),
+					InsaneSO.id("/lodestone_compass_cloning"), true));
 		}
 		addInfos(registry);
 	}

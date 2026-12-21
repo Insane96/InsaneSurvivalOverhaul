@@ -1,0 +1,10 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "insanelib:feature_enabled",
+      "feature": "Lodestone compass cloning"
+    }
+  ],
+  "type": "insanesurvivaloverhaul:crafting_special_lodestone_compass_cloning",
+  "category": "misc"
+}
