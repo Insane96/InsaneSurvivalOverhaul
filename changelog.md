@@ -1,7 +1,5 @@
 # Upcoming
 * Fixed the half absorption icon of mounts being shown on the wrong side
-
-# Upcoming
 * Early Game Shulker Boxes Data Pack
   * Shulker Boxes are now immune to fire and lava when dropped, like Netherite
 

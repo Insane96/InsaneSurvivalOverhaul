@@ -88,8 +88,10 @@ public class RegeneratingAbsorptionClient extends Feature {
         for (int i = 1; i <= state.displayAbsorption; i++) {
             if (i > absorption)
                 ClientUtils.setRenderColor(1, 0, 0, 1f);
-            // Each icon is made of two points, drawn with the two complementary halves of the texture
-            int u = i % 2 == 0 ? 0 : 9;
+            // Each icon is made of two points, drawn with the two complementary halves of the texture (u 9 is the left half, u 0 the right one).
+            // The first point of an icon is the half on the side the bar starts from
+            boolean firstPoint = i % 2 == 1;
+            int u = firstPoint != rightSide ? 9 : 0;
             guiGraphics.blit(GUI_ICONS, x, y, u, v, 9, 9, 18, 18);
             if (i % 20 == 0 && i != state.displayAbsorption) {
                 x = rowStart;
