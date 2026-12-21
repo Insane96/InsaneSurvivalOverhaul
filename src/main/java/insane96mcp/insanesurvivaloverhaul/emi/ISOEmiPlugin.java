@@ -89,6 +89,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Fallable;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.Tags;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -331,8 +332,9 @@ public class ISOEmiPlugin implements EmiPlugin {
 			if (!noSneakBypass.isEmpty())
 				addInfo(registry, EmiIngredient.of(noSneakBypass), "no_sneak_bypass", "no_sneak_bypass");
 		}
-		if (earlyShulkerBoxes && Feature.isEnabled(Pouch.class))
-			addInfo(registry, emiIngredientOf(Items.SHULKER_BOX), "shulker_box_from_pouches", "shulker_box_from_pouches");
+		if (earlyShulkerBoxes)
+			addInfo(registry, EmiIngredient.of(Tags.Items.SHULKER_BOXES), "shulker_box", "shulker_box.fire_resistant",
+					Feature.isEnabled(Pouch.class) ? "shulker_box_from_pouches" : null);
 		if (Villagers.isActive())
 			addInfo(registry, EmiIngredient.of(Villagers.CURE_ITEMS), "zombie_villager_cure", "zombie_villager_cure",
 					Villagers.convalescenceDuration > 0 ? "zombie_villager_cure.convalescence" : null);

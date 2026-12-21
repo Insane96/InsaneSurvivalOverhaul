@@ -1,0 +1,6 @@
+{
+	"item": "#c:shulker_boxes",
+	"components": {
+		"minecraft:fire_resistant": {}
+	}
+}

@@ -13,7 +13,7 @@ import net.neoforged.fml.config.ModConfig;
 @ConfigType(ModConfig.Type.COMMON)
 @LoadFeature(module = ISOModules.ITEMS, description = "Data and resource packs of Shulker Boxes.")
 public class ShulkerBoxesCommon extends Feature {
-	@Config(description = "Enables a data pack that makes Shulker Boxes obtainable before the End: they're crafted with Nether planks, a Blaze Rod and two Pouches (two chests if the Pouch feature is disabled) instead of shulker shells, keeping the Pouches' contents, and shulkers drop Shulker Boxes directly instead of shells.")
+	@Config(description = "Enables a data pack that makes Shulker Boxes obtainable before the End: they're crafted with Nether planks, a Blaze Rod and two Pouches (two chests if the Pouch feature is disabled) instead of shulker shells, keeping the Pouches' contents, shulkers drop Shulker Boxes directly instead of shells and Shulker Boxes are immune to fire and lava when dropped.")
 	public static Boolean earlyGameShulkerBoxes = true;
 
 	@Config(description = "Enables a resource pack that renames Shulker Boxes to Nether Pouch. Only active if 'Early game shulker boxes' is enabled.")

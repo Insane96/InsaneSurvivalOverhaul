@@ -1,3 +1,10 @@
+# Upcoming
+* Fixed the half absorption icon of mounts being shown on the wrong side
+
+# Upcoming
+* Early Game Shulker Boxes Data Pack
+  * Shulker Boxes are now immune to fire and lava when dropped, like Netherite
+
 # 5.18.6.0
 * Slabs and stairs can now be crafted in the inventory, mods' ones included
   * 2 blocks side by side make 4 slabs
