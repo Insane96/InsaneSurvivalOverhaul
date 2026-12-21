@@ -173,7 +173,11 @@ public class Breeding extends Feature {
 	}
 
 	public static boolean isBreedingDisabled(Animal animal) {
-		return Feature.isEnabled(Breeding.class) && preventBreeding && animal.getType().is(PREVENT_BREEDING);
+		return isBreedingDisabled(animal.getType());
+	}
+
+	public static boolean isBreedingDisabled(EntityType<?> entityType) {
+		return Feature.isEnabled(Breeding.class) && preventBreeding && entityType.is(PREVENT_BREEDING);
 	}
 
 	public static double getRandomXWithin(LivingEntity entity, double delta) {

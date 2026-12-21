@@ -40,7 +40,7 @@ import org.apache.commons.lang3.mutable.MutableInt;
 
 import java.util.Optional;
 
-@LoadFeature(module = ISOModules.ANIMALS, description = "Slower egg laying and wool regrowth, cooldown on milking (and stewing) and changed chance for chickens from eggs. Configurable via livestock data.")
+@LoadFeature(module = ISOModules.ANIMALS, description = "Slower egg laying (stopping when too many chickens are nearby) and wool regrowth, cooldown on milking (and stewing) and changed chance for chickens from eggs. Configurable via livestock data.")
 public class AnimalProducts extends Feature {
 	public static final DeferredHolder<SoundEvent, SoundEvent> MILKING_COOLDOWN = ISORegistries.SOUND_EVENTS.register("milking_cooldown", () -> SoundEvent.createVariableRangeEvent(InsaneSO.id("milking_cooldown")));
 	public static final TagKey<EntityType<?>> MILKABLE = TagKey.create(Registries.ENTITY_TYPE, InsaneSO.id("milkable"));
@@ -62,6 +62,13 @@ public class AnimalProducts extends Feature {
 
 	@Config(min = 0, description = "Seconds until you can milk cows (or stew mooshrooms)")
 	public static Integer fluidCooldown = 1200;
+
+	@Config(min = 0, description = "Blocks around the chicken in which mobs of the same type are counted to reduce and stop egg laying.")
+	public static Double eggLayingCrowdRange = 16d;
+	@Config(min = 1, description = "Number of mobs of the same type in the area (itself included) above which the chance to lay an egg starts decreasing linearly.")
+	public static Integer eggLayingCrowdStart = 5;
+	@Config(min = 1, description = "Number of mobs of the same type in the area (itself included) at which egg laying stops. If not higher than the start value, egg laying stops abruptly at this value, without decreasing first.")
+	public static Integer eggLayingCrowdMax = 10;
 
 	@SubscribeEvent
 	public void onSheepJoinLevel(EntityJoinLevelEvent event) {
@@ -88,9 +95,17 @@ public class AnimalProducts extends Feature {
 
 	public static void eggLay(Chicken chicken) {
 		if (chicken.isBaby()
+				|| chicken.isChickenJockey()
 				|| chicken.eggTime < 0)
 			return;
 
+		slowDownEggLaying(chicken);
+		//The egg is laid in this tick's aiStep, which decrements eggTime before checking it
+		if (chicken.eggTime <= 1 && !canLayEggInCrowd(chicken))
+			chicken.eggTime = chicken.getRandom().nextInt(6000) + 6000;
+	}
+
+	public static void slowDownEggLaying(Chicken chicken) {
 		float chanceToSlowDown = Modifier.applyModifiers(0f, LivestockData.getModifiers(chicken, data -> data.eggLayCooldownModifiers), chicken.level(), chicken.blockPosition(), chicken);
 		if (chanceToSlowDown <= 1d)
 			return;
@@ -98,6 +113,20 @@ public class AnimalProducts extends Feature {
 		double chance = 1d / chanceToSlowDown;
 		if (chicken.getRandom().nextFloat() > chance)
 			chicken.eggTime++;
+	}
+
+	/**
+	 * Rolls whether the chicken lays the egg, given the number of mobs of the same type around it: the chance decreases linearly above {@link #eggLayingCrowdStart} until {@link #eggLayingCrowdMax}, where no eggs are laid.
+	 * Checked only when the egg is about to be laid, so mobs aren't counted every tick.
+	 */
+	public static boolean canLayEggInCrowd(Chicken chicken) {
+		int crowd = chicken.level().getEntities(chicken, chicken.getBoundingBox().inflate(eggLayingCrowdRange), entity -> entity.getType() == chicken.getType()).size() + 1;
+		if (crowd >= eggLayingCrowdMax)
+			return false;
+		if (crowd <= eggLayingCrowdStart)
+			return true;
+		float chance = (float) (eggLayingCrowdMax - crowd) / (eggLayingCrowdMax - eggLayingCrowdStart);
+		return chicken.getRandom().nextFloat() < chance;
 	}
 
 	public static boolean canSheepRegrowWool(Mob mob) {

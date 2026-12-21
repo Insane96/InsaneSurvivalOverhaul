@@ -66,6 +66,7 @@ public class ISOEntityTypeTagsProvider extends EntityTypeTagsProvider {
         tag(Breeding.PREVENT_BREEDING)
                 .add(EntityType.COW)
                 .add(EntityType.MOOSHROOM)
+                .add(EntityType.CHICKEN)
                 .add(EntityType.PIG)
                 .add(EntityType.HORSE)
                 .add(EntityType.DONKEY)

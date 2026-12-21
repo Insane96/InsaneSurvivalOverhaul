@@ -13,6 +13,9 @@ import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.module.base.Wetness;
 import insane96mcp.insanesurvivaloverhaul.InsaneSO;
 import insane96mcp.insanesurvivaloverhaul.data.generator.ISOItemTagsProvider;
+import insane96mcp.insanesurvivaloverhaul.module.animals.AnimalProducts;
+import insane96mcp.insanesurvivaloverhaul.module.animals.Breeding;
+import insane96mcp.insanesurvivaloverhaul.module.animals.WellFed;
 import insane96mcp.insanesurvivaloverhaul.module.blocks.Cacti;
 import insane96mcp.insanesurvivaloverhaul.module.blocks.FallingBreaksGlass;
 import insane96mcp.insanesurvivaloverhaul.module.blocks.NoSneakBypass;
@@ -73,6 +76,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -268,6 +272,11 @@ public class ISOEmiPlugin implements EmiPlugin {
 					WetEntities.spidersCantClimb ? "wet_entities.spiders" : null);
 		if (Feature.isEnabled(EnderPearlLifespan.class))
 			addInfo(registry, emiIngredientOf(Items.ENDER_PEARL), "ender_pearl", "ender_pearl");
+		boolean chickensCantBreed = Breeding.isBreedingDisabled(EntityType.CHICKEN);
+		addInfo(registry, emiIngredientOf(Items.EGG), "egg",
+				chickensCantBreed ? "egg.no_breeding" : null,
+				chickensCantBreed && Feature.isEnabled(WellFed.class) && Feature.isEnabled(AnimalProducts.class) && Feature.isEnabled(Packs.class) && !Packs.disableAllDataPacks && Packs.livestock ? "egg.well_fed" : null,
+				Feature.isEnabled(AnimalProducts.class) ? "egg.crowd" : null);
 		if (Feature.isEnabled(FallingBlocksDamage.class)) {
 			List<EmiIngredient> fallingBlocks = new ArrayList<>();
 			BuiltInRegistries.BLOCK.forEach(block -> {
