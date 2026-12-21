@@ -8,10 +8,10 @@
     }
   },
   "pattern": [
-    "##"
+    "###"
   ],
   "result": {
-    "count": 8,
+    "count": 12,
     "id": "minecraft:magenta_carpet"
   }
 }

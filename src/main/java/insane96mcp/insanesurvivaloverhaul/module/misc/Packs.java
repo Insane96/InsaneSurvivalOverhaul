@@ -42,7 +42,8 @@ public class Packs extends Feature {
             * Levers and glass can now be broken faster with pickaxes, cactus with hoes
             * Chains are easier to craft with just nuggets
             * Wool can be crafted back to strings
-            * Carpets, Bricks, Quartz Blocks, Banners, Targets and Tnt recipes now outputs more
+            * Carpets, Snow layers, Bricks, Quartz Blocks, Banners, Targets and Tnt recipes now outputs more
+            * Carpets are now crafted with 3 blocks in a row
             * Tnt recipe now also accepts paper instead of sand
             * Leather Horse Armor is now crafted with 6 leather and 1 wool, Iron, Golden and Diamond ones can be crafted the same way
             * Moss carpets can be crafted back to moss blocks

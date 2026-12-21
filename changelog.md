@@ -1,3 +1,11 @@
+# Upcoming
+* Slabs and stairs can now be crafted in the inventory, mods' ones included
+  * 2 blocks side by side make 4 slabs
+  * 3 blocks in a corner make 3 stairs (was 6 blocks for 4 stairs)
+* Misc Tweaks Data Pack
+  * Carpets and Moss Carpets are now crafted with 3 blocks in a row, giving 12 (was 2 blocks for 8)
+  * 3 Snow Blocks now make 12 layers of Snow (was 6)
+
 # 5.18.5.0
 * Lodestone Compasses can now be cloned by crafting them with blank Compasses, like maps
 * Repairing an item with Repair Kits now plays a sound
