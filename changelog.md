@@ -2,6 +2,7 @@
 * Early Game Shulker Boxes Data Pack
   * Shulker Boxes are now immune to fire and lava when dropped, like Netherite
 * Fixed the half absorption icon of mounts being shown on the wrong side
+* Fixed bone meal never growing the upper half of double block crops (e.g. Supplementaries' Flax)
 
 # 5.18.6.0
 * Slabs and stairs can now be crafted in the inventory, mods' ones included

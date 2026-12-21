@@ -179,6 +179,10 @@ public class BoneMeal extends Feature {
         if (state.getBlock() instanceof BushBlock
                 && state.getBlock() instanceof BonemealableBlock bonemealableBlock
                 && bonemealableBlock.isValidBonemealTarget(event.getLevel(), event.getPos(), state)) {
+            if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
+                growDoubleCrop(event, state);
+                return;
+            }
             Optional<IntegerProperty> oAgeProperty = getAgeProperty(state);
             if (oAgeProperty.isEmpty()) {
                 InsaneSO.LOGGER.debug("No vanilla age property found for state {}}", state);
@@ -198,6 +202,35 @@ public class BoneMeal extends Feature {
             event.getStack().shrink(1);
             event.setSuccessful(true);
         }
+    }
+
+    /**
+     * True while {@link #growDoubleCrop} is growing a crop, so that {@link #getDoubleCropAgeIncrease} only changes ISO's bone meal
+     */
+    private static boolean growingDoubleCrop = false;
+
+    /**
+     * Double block crops (e.g. Supplementaries' Flax) place the upper half in their own growth code, so setting the age would never grow it.
+     * Crops are grown by their own code, with the age increase changed by {@link #getDoubleCropAgeIncrease}, while other blocks (e.g. Pitcher Crop) are left to vanilla
+     */
+    private static void growDoubleCrop(BonemealEvent event, BlockState state) {
+        if (!(state.getBlock() instanceof CropBlock cropBlock))
+            return;
+        growingDoubleCrop = true;
+        try {
+            cropBlock.performBonemeal((ServerLevel) event.getLevel(), event.getLevel().random, event.getPos(), state);
+        }
+        finally {
+            growingDoubleCrop = false;
+        }
+        event.getStack().shrink(1);
+        event.setSuccessful(true);
+    }
+
+    public static int getDoubleCropAgeIncrease(int original, Level level) {
+        if (!growingDoubleCrop)
+            return original;
+        return stageGrowth.getIntRandBetween(level.random);
     }
 
     /**

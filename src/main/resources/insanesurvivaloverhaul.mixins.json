@@ -80,6 +80,7 @@
         "module.effects.splashpotions.ThrowablePotionItemMixin_SplashPotions",
         "module.effects.splashpotions.ThrownPotionMixin_SplashPotions",
         "module.farming.ComposterBlockMixin_BoneMeal",
+        "module.farming.CropBlockMixin_BoneMeal",
         "module.farming.FarmBlockMixin_Crops",
         "module.farming.MangrovePropaguleBlockMixin_PlantsGrowth",
         "module.farming.SaplingBlockMixin_PlantsGrowth",
