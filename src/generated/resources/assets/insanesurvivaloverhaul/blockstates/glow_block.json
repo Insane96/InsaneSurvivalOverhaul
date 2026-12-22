@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "insanesurvivaloverhaul:block/glow_block"
+      "model": "minecraft:block/lodestone"
     }
   }
 }

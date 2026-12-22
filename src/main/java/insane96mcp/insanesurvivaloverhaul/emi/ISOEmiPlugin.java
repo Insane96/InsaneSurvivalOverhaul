@@ -17,6 +17,7 @@ import insane96mcp.insanesurvivaloverhaul.module.animals.AnimalProducts;
 import insane96mcp.insanesurvivaloverhaul.module.animals.Breeding;
 import insane96mcp.insanesurvivaloverhaul.module.animals.WellFed;
 import insane96mcp.insanesurvivaloverhaul.module.blocks.Cacti;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.glowinglodestones.GlowingLodestones;
 import insane96mcp.insanesurvivaloverhaul.module.blocks.FallingBreaksGlass;
 import insane96mcp.insanesurvivaloverhaul.module.blocks.NoSneakBypass;
 import insane96mcp.insanesurvivaloverhaul.module.blocks.noteblocks.NoteBlocks;
@@ -318,6 +319,9 @@ public class ISOEmiPlugin implements EmiPlugin {
 					NoteBlocks.playOnLanding ? "note_block.landing" : null);
 		if (Feature.isEnabled(TridentsToggleLevers.class))
 			addInfo(registry, emiIngredientOf(Items.TRIDENT, Items.LEVER), "trident", "trident");
+		if (Feature.isEnabled(GlowingLodestones.class))
+			addInfo(registry, emiIngredientOf(Items.LODESTONE, GlowingLodestones.GLOW_BLOCK.item().get()), "glowing_lodestones",
+					"glowing_lodestones", "glowing_lodestones.alignment");
 		if (Feature.isEnabled(Cacti.class))
 			addInfo(registry, emiIngredientOf(Items.CACTUS), "cactus",
 					Cacti.stable ? "cactus" : null,

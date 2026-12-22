@@ -10,7 +10,7 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.beegoreveins.BigOreVeins
 import insane96mcp.insanesurvivaloverhaul.module.mining.beegoreveins.GroundRockBlock;
 import insane96mcp.insanesurvivaloverhaul.module.mining.miningcharge.MiningCharge;
 import insane96mcp.insanesurvivaloverhaul.module.mining.miningcharge.MiningChargeBlock;
-import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockFeature;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.glowinglodestones.GlowingLodestones;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.spawning.Spawning;
 import insane96mcp.insanesurvivaloverhaul.module.respawn.echopillar.EchoPillar;
 import insane96mcp.insanesurvivaloverhaul.module.respawn.echopillar.EchoPillarBlock;
@@ -58,9 +58,7 @@ public class ISOBlockStatesProvider extends BlockStateProvider {
 
         echoPillar();
 
-        simpleBlock(GlowBlockFeature.GLOW_BLOCK.block().get(),
-            models().cubeAll("glow_block", modLoc("block/glow_block"))
-                .renderType("translucent"));
+        simpleBlock(GlowingLodestones.GLOW_BLOCK.block().get(), models().getExistingFile(mcLoc("block/lodestone")));
 
         directionalBlock(ExplosiveBarrel.BLOCK.block().get(),
             models().cubeBottomTop("explosive_barrel", mcLoc("block/barrel_side"), mcLoc("block/barrel_bottom"), modLoc("block/explosive_barrel_top")));

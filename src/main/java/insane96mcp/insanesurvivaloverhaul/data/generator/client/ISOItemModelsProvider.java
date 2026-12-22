@@ -14,7 +14,7 @@ import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKits;
 import insane96mcp.insanesurvivaloverhaul.module.mining.beegoreveins.BigOreVeins;
 import insane96mcp.insanesurvivaloverhaul.module.mining.miningcharge.MiningCharge;
-import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockFeature;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.glowinglodestones.GlowingLodestones;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.spawning.Spawning;
 import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.Cloth;
@@ -129,7 +129,7 @@ public class ISOItemModelsProvider extends ItemModelProvider {
 
         basicItem(DeathMaxHealthPenalty.CRYSTAL_HEART.get());
 
-        blockItem(GlowBlockFeature.GLOW_BLOCK);
+        withExistingParent(InsaneSO.MOD_ID + ":item/glow_block", mcLoc("block/lodestone"));
 
         basicItem(FletchingFeature.QUARTZ_ARROW_ITEM.get());
         basicItem(FletchingFeature.DIAMOND_ARROW_ITEM.get());

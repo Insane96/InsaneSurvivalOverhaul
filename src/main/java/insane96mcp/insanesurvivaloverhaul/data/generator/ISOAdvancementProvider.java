@@ -11,7 +11,7 @@ import insane96mcp.insanesurvivaloverhaul.module.items.explosivebarrel.Explosive
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKits;
 import insane96mcp.insanesurvivaloverhaul.module.mining.miningcharge.MiningCharge;
-import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockFeature;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.glowinglodestones.GlowingLodestones;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.Tiredness;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
@@ -30,6 +30,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.conditions.WithConditions;
 
 import java.util.ArrayList;
@@ -88,20 +89,22 @@ public class ISOAdvancementProvider implements DataProvider {
                 .build(InsaneSO.id("story/overweight_pouch"));
         save(output, registries, futures, overweightPouch, pouchEnabled);
 
-        FeatureEnabledCondition glowBlockEnabled = new FeatureEnabledCondition("Glow block");
+        FeatureEnabledCondition glowingLodestonesEnabled = new FeatureEnabledCondition("Glowing lodestones");
 
         AdvancementHolder obtainGlowBlock = Advancement.Builder.advancement()
                 .display(new DisplayInfo(
-                        new ItemStack(GlowBlockFeature.GLOW_BLOCK.item().get()),
+                        new ItemStack(GlowingLodestones.GLOW_BLOCK.item().get()),
                         Component.translatable("advancements.insanesurvivaloverhaul.obtain_glow_block.title"),
                         Component.translatable("advancements.insanesurvivaloverhaul.obtain_glow_block.description"),
                         Optional.empty(),
                         AdvancementType.TASK,
                         true, true, false))
                 .parent(ADVENTURE_ROOT)
-                .addCriterion("has_glow_block", InventoryChangeTrigger.TriggerInstance.hasItems(GlowBlockFeature.GLOW_BLOCK.item().get()))
+                .addCriterion("glow_berries_on_lodestone", ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
+                        LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(Blocks.LODESTONE)),
+                        ItemPredicate.Builder.item().of(Items.GLOW_BERRIES)))
                 .build(InsaneSO.id("story/obtain_glow_block"));
-        save(output, registries, futures, obtainGlowBlock, glowBlockEnabled);
+        save(output, registries, futures, obtainGlowBlock, glowingLodestonesEnabled);
 
         FeatureEnabledCondition explosiveBarrelEnabled = new FeatureEnabledCondition("Explosive barrel");
 

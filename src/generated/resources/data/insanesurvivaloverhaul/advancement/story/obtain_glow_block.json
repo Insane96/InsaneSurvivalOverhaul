@@ -2,20 +2,31 @@
   "neoforge:conditions": [
     {
       "type": "insanelib:feature_enabled",
-      "feature": "Glow block"
+      "feature": "Glowing lodestones"
     }
   ],
   "parent": "minecraft:adventure/root",
   "criteria": {
-    "has_glow_block": {
+    "glow_berries_on_lodestone": {
       "conditions": {
-        "items": [
+        "location": [
           {
-            "items": "insanesurvivaloverhaul:glow_block"
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "block": {
+                "blocks": "minecraft:lodestone"
+              }
+            }
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:glow_berries"
+            }
           }
         ]
       },
-      "trigger": "minecraft:inventory_changed"
+      "trigger": "minecraft:item_used_on_block"
     }
   },
   "display": {
@@ -32,7 +43,7 @@
   },
   "requirements": [
     [
-      "has_glow_block"
+      "glow_berries_on_lodestone"
     ]
   ],
   "sends_telemetry_event": true

@@ -27,8 +27,7 @@ import insane96mcp.insanesurvivaloverhaul.module.items.unvanishableitems.Unvanis
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilRecipeReloadListener;
 import insane96mcp.insanesurvivaloverhaul.module.mining.blockdefinition.BlockDefinitionReloadListener;
 import insane96mcp.insanesurvivaloverhaul.module.misc.beacon.ISOBeaconRenderer;
-import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockEntityRenderer;
-import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockFeatureClient;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.glowinglodestones.GlowingLodestonesClient;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.villager.trade.MerchantTradesReloadListener;
 import insane96mcp.insanesurvivaloverhaul.module.movement.LedgeClimbingRuneEnchanting;
 import insane96mcp.insanesurvivaloverhaul.module.movement.Sprinting;
@@ -114,11 +113,10 @@ public class InsaneSO {
             eventBus.addListener(Client::registerTooltips);
             eventBus.addListener(Client::registerMenuScreens);
             eventBus.addListener(Client::registerItemColors);
-            eventBus.addListener(GlowBlockEntityRenderer::register);
             eventBus.addListener(ISOBeaconRenderer::register);
             eventBus.addListener(ISOArrowRenderer::register);
             eventBus.addListener(Client::registerEntityRenderers);
-            eventBus.addListener(GlowBlockFeatureClient::registerGuiLayers);
+            eventBus.addListener(GlowingLodestonesClient::registerGuiLayers);
             NeoForge.EVENT_BUS.addListener(Client::onGatherSkippedAttributeTooltips);
             eventBus.addListener(ShulkerBoxesClient::registerKeyMappings);
         }

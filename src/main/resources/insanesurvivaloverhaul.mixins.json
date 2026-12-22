@@ -44,6 +44,7 @@
         "module.animals.ThrownEggMixin_AnimalProducts",
         "module.animals.TurtleBreedGoalMixin_Breeding",
         "module.animals.TurtleMixin_Scutes",
+        "module.blocks.BlockBehaviourMixin_GlowingLodestones",
         "module.blocks.CactusBlockMixin_Cacti",
         "module.blocks.DragonEggBlockMixin_DragonEggRightClickOnly",
         "module.blocks.EntityMixin_NoSneakBypass",

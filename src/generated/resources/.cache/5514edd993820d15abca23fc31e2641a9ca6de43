@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-19T10:35:47.5838083	Item Models: insanesurvivaloverhaul
+// 1.21.1	2026-12-22T15:47:10.276248	Item Models: insanesurvivaloverhaul
 4de87cd756d603f823dd5d0569307e01db018c9a assets/insanesurvivaloverhaul/models/item/apple_pie.json
 0b7b3934507ba3180fc1b13b5f466fec26172397 assets/insanesurvivaloverhaul/models/item/burnt_log.json
 92a1f1b3c5712f08d8ce52182c55d106f387a021 assets/insanesurvivaloverhaul/models/item/carrot_seeds.json
@@ -68,7 +68,7 @@ fa53924661dc1835f7caf10c53b358bc25869a52 assets/insanesurvivaloverhaul/models/it
 44c780dd055437bcd5dbb7de709485fb7b19446d assets/insanesurvivaloverhaul/models/item/explosive_barrel.json
 97ae78e112bee2325081706d3ee9b7947fa8470b assets/insanesurvivaloverhaul/models/item/firestarter.json
 da13b18428ab3a29ebc71851f621cdb02efce03f assets/insanesurvivaloverhaul/models/item/fungi_stew.json
-a919d2105fffe82a4b32f3253e6a6d362d065a8a assets/insanesurvivaloverhaul/models/item/glow_block.json
+0450ece119b616df9fbee0101ae3644afaea64b1 assets/insanesurvivaloverhaul/models/item/glow_block.json
 6eec4466799e39e47c51d7e174b76891c8db3fea assets/insanesurvivaloverhaul/models/item/golden_dagger.json
 8f8e524dd9d1a92041b0b63398c2acf3a2a9c503 assets/insanesurvivaloverhaul/models/item/golden_powered_rail.json
 bd2f94a47fe36a93f12a84e2d272683099ad077c assets/insanesurvivaloverhaul/models/item/gold_ore_rock.json

@@ -1,4 +1,9 @@
 # Upcoming
+* Removed the Glow Block, Lodestones can now glow instead
+  * Use Glow Berries on a Lodestone to make it glow: it's outlined through walls like glowing mobs, even from far away
+  * It keeps glowing when broken, a Water Bottle washes the glow off
+  * Looking at a glowing Lodestone still shows on which axes you're aligned with it
+  * Glow Blocks already in the world, or placed from the item, become glowing Lodestones
 * Early Game Shulker Boxes Data Pack
   * Shulker Boxes are now immune to fire and lava when dropped, like Netherite
 * Fixed the half absorption icon of mounts being shown on the wrong side

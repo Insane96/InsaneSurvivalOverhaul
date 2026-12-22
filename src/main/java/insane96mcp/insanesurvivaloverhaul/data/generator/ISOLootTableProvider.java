@@ -10,7 +10,7 @@ import insane96mcp.insanesurvivaloverhaul.module.items.explosivebarrel.Explosive
 import insane96mcp.insanesurvivaloverhaul.module.mining.beegoreveins.BigOreVeins;
 import insane96mcp.insanesurvivaloverhaul.module.mining.miningcharge.MiningCharge;
 import insane96mcp.insanesurvivaloverhaul.module.misc.beacon.BeaconFeature;
-import insane96mcp.insanesurvivaloverhaul.module.misc.glowblock.GlowBlockFeature;
+import insane96mcp.insanesurvivaloverhaul.module.blocks.glowinglodestones.GlowingLodestones;
 import insane96mcp.insanesurvivaloverhaul.module.mobs.spawning.Spawning;
 import insane96mcp.insanesurvivaloverhaul.module.movement.minecarts.Minecarts;
 import insane96mcp.insanesurvivaloverhaul.module.world.CyanFlower;
@@ -97,7 +97,7 @@ public class ISOLootTableProvider extends LootTableProvider {
                 BigOreVeins.COPPER_ORE_ROCK.block().get(), hasSilkTouch(),
                 applyExplosionDecay(BigOreVeins.COPPER_ORE_ROCK.block().get(), LootItem.lootTableItem(Items.RAW_COPPER))));
 
-            add(GlowBlockFeature.GLOW_BLOCK.block().get(), createSingleItemTable(GlowBlockFeature.GLOW_BLOCK.item().get()));
+            add(GlowingLodestones.GLOW_BLOCK.block().get(), createSingleItemTable(GlowingLodestones.GLOW_BLOCK.item().get()));
             add(ExplosiveBarrel.BLOCK.block().get(), createSingleItemTable(ExplosiveBarrel.BLOCK.item().get()));
             add(MiningCharge.BLOCK.block().get(), createSingleItemTable(MiningCharge.BLOCK.item().get()));
             add(BeaconFeature.BEACON.block().get(), this::createNameableBlockEntityTable);
@@ -161,7 +161,7 @@ public class ISOLootTableProvider extends LootTableProvider {
                 BigOreVeins.IRON_ORE_ROCK.block().get(),
                 BigOreVeins.GOLD_ORE_ROCK.block().get(),
                 BigOreVeins.COPPER_ORE_ROCK.block().get(),
-                GlowBlockFeature.GLOW_BLOCK.block().get(),
+                GlowingLodestones.GLOW_BLOCK.block().get(),
                 ExplosiveBarrel.BLOCK.block().get(),
                 MiningCharge.BLOCK.block().get(),
                 BeaconFeature.BEACON.block().get()
