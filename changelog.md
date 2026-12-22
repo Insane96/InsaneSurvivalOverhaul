@@ -1,4 +1,4 @@
-# Upcoming
+# 5.18.7.0
 * Removed the Glow Block, Lodestones can now glow instead
   * Use Glow Berries on a Lodestone to make it glow: it's outlined through walls like glowing mobs, even from far away
   * It keeps glowing when broken, a Water Bottle washes the glow off
