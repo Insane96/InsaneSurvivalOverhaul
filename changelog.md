@@ -1,6 +1,8 @@
 # Upcoming
 * Lowered Nether Block Hardness multiplier (1.5 -> 1.25)
 * EMI info pages can now be all hidden from the client config
+* Blocks can now be used while holding a broken item (e.g. opening chests), instead of using the item in the off hand
+* The Firestarter now breaks when it runs out of durability, instead of staying broken at 1 durability
 
 # 5.18.7.0
 * Removed the Glow Block, Lodestones can now glow instead

@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-10T12:08:52.3494846	Tags for minecraft:item mod id insanesurvivaloverhaul
+// 1.21.1	2026-12-23T11:02:54.7510077	Tags for minecraft:item mod id insanesurvivaloverhaul
 eafef6758f2e2535828471f2be608627913b243e data/experiencetweaks/tags/item/repairable_with_amethyst.json
 7dbc2ae8033f0e4cd5cde3eaf6fe9605e0a19c52 data/insanelib/tags/item/equipment/weapons/copper.json
 9aa430bfa457fc4aeb5a996bd48ddf1ce04a8b98 data/insanelib/tags/item/equipment/weapons/diamond.json
@@ -25,7 +25,7 @@ f8af2481b5977306d4c00fe98dadfd0b99c385fe data/insanesurvivaloverhaul/tags/item/f
 af378507c1fed70a416e3dd938fd3a95e9d9fe64 data/insanesurvivaloverhaul/tags/item/horse_armors.json
 56ef1cfeb0e39ed60991c36aa1fa78c763c703cd data/insanesurvivaloverhaul/tags/item/minecarts.json
 05920f06e35beb0fb6a48e28112d42f53d19511c data/insanesurvivaloverhaul/tags/item/mushrooms.json
-58f6b2b983fdc37fee51dcfcb9a3b6f15ad722ac data/insanesurvivaloverhaul/tags/item/not_unvanishable.json
+9f251caa4f51a99425850e10cb9310ddc018d873 data/insanesurvivaloverhaul/tags/item/not_unvanishable.json
 c085d2e9dbf84436d84e2cb9aea77dd9cae9cfdf data/insanesurvivaloverhaul/tags/item/no_food_stack_size_changes.json
 548833ed56d6bcdbb5ec3020a94bfba7c8d47310 data/insanesurvivaloverhaul/tags/item/ore_rocks.json
 ef541f54bc5a113c321f27489b1f0d3c872be64c data/insanesurvivaloverhaul/tags/item/rail_placement_ignore.json

@@ -23,6 +23,7 @@ import insane96mcp.insanesurvivaloverhaul.module.respawn.echopillar.EchoPillar;
 import insane96mcp.insanesurvivaloverhaul.module.sleep.tiredness.Tiredness;
 import insane96mcp.insanesurvivaloverhaul.module.world.CyanFlower;
 import insane96mcp.insanesurvivaloverhaul.module.world.Sextant;
+import insane96mcp.insanesurvivaloverhaul.module.world.coalfire.CoalFire;
 import insane96mcp.insanesurvivaloverhaul.module.world.spawners.Spawners;
 import insane96mcp.runeenchanting.data.provider.REItemTagProvider;
 import net.minecraft.core.HolderLookup;
@@ -129,6 +130,7 @@ public class ISOItemTagsProvider extends ItemTagsProvider {
                 .addOptional(ResourceLocation.parse("create:cart_assembler"));
 
         tag(UnvanishableItems.NOT_UNVANISHABLE)
+                .add(CoalFire.FIRESTARTER.get())
                 .addOptionalTag(ResourceLocation.parse("chalk:chalks"));
 
         tag(Tiredness.ENERGY_BOOST_ITEM_TAG)

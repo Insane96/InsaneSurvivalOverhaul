@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -24,6 +25,7 @@ import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
@@ -138,18 +140,16 @@ public class UnvanishableItems extends Feature {
 		}
 	}
 
+	/**
+	 * Broken items can't be used on blocks (e.g. stripping logs, carving pumpkins), but the block can still be used as with an empty hand (e.g. opening chests)
+	 */
 	@SubscribeEvent
-	public void onBlockRightClick(PlayerInteractEvent.RightClickBlock event) {
-		if (!this.isEnabled())
+	public void onUseItemOnBlock(UseItemOnBlockEvent event) {
+		if (!this.isEnabled()
+				|| !isBroken(event.getItemStack()))
 			return;
 
-		ItemStack stack = event.getItemStack();
-		if (stack.getMaxDamage() == 0)
-			return;
-		if (isBroken(stack)) {
-			event.setCanceled(true);
-			event.getEntity().displayClientMessage(Component.translatable(BROKEN_ITEM_LANG), true);
-		}
+		event.cancelWithResult(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
 	}
 
 	@SubscribeEvent
