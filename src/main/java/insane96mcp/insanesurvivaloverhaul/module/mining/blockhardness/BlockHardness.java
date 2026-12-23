@@ -27,7 +27,7 @@ public class BlockHardness extends JsonFeature {
 	public static final TagKey<Block> DEPTH_MULTIPLIER_BLACKLIST = ISOBlockTagsProvider.create("depth_multiplier_blacklist");
 
 	public static final ArrayList<DimensionHardnessMultiplier> DIMENSION_HARDNESS_MULTIPLIERS_DEFAULT = new ArrayList<>(List.of(
-			new DimensionHardnessMultiplier("minecraft:the_nether", 1.5d)
+			new DimensionHardnessMultiplier("minecraft:the_nether", 1.25d)
 	));
 	public static final SnapshotList<DimensionHardnessMultiplier> dimensionHardnessMultiplier = new SnapshotList<>();
 	public static final ResourceLocation DIMENSION_HARDNESS_SYNC_ID = InsaneSO.id("dimension_hardness");
