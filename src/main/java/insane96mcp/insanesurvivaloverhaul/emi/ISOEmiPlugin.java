@@ -5,6 +5,7 @@ import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiCraftingRecipe;
 import dev.emi.emi.api.recipe.EmiInfoRecipe;
+import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiWorldInteractionRecipe;
 import dev.emi.emi.api.stack.Comparison;
 import dev.emi.emi.api.stack.EmiIngredient;
@@ -45,6 +46,7 @@ import insane96mcp.insanesurvivaloverhaul.module.mining.ShovelsRemoveSnowLayers;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilCrafting;
 import insane96mcp.insanesurvivaloverhaul.module.mining.anvilcrafting.AnvilRecipeReloadListener;
 import insane96mcp.insanesurvivaloverhaul.module.misc.Conduit;
+import insane96mcp.insanesurvivaloverhaul.module.misc.EmiInfoPages;
 import insane96mcp.insanesurvivaloverhaul.module.misc.Packs;
 import insane96mcp.insanesurvivaloverhaul.module.misc.WetEntities;
 import insane96mcp.insanesurvivaloverhaul.module.misc.beacon.BeaconFeature;
@@ -115,9 +117,6 @@ public class ISOEmiPlugin implements EmiPlugin {
 				}
 			}
 		}
-		if (Feature.isEnabled(NameTags.class)) {
-			registry.addRecipe(createSimpleInfo(Items.NAME_TAG, "name_tag", Component.translatable("emi.info.insanesurvivaloverhaul.items.name_tags")));
-		}
 		if (Feature.isEnabled(Minecarts.class))
 			registry.removeEmiStacks(emiStack -> emiStack.getItemStack().is(Items.POWERED_RAIL));
 		if (Feature.isEnabled(CoalFire.class) && CoalFire.burntLogsChance > 0) {
@@ -128,8 +127,6 @@ public class ISOEmiPlugin implements EmiPlugin {
 					.rightInput(EmiIngredient.of(fire), false, slotWidget -> slotWidget.appendTooltip(Component.literal("Basically fire").withStyle(ChatFormatting.GREEN)))
 					.output(EmiStack.of(CoalFire.BURNT_LOG.item().get())).build());
 		}
-		if (Feature.isEnabled(NetherPortals.class) && NetherPortals.requireCryingObsidian)
-			registry.addRecipe(createSimpleInfo(EmiIngredient.of(NetherPortals.PORTAL_CORNERS), "info_portal_corners", Component.translatable("emi.info.insanesurvivaloverhaul.portal_corners")));
 		if (Feature.isEnabled(FletchingFeature.class)) {
 			registry.addCategory(EmiFletchingRecipe.CATEGORY);
 			registry.addWorkstation(EmiFletchingRecipe.CATEGORY, EmiStack.of(Items.FLETCHING_TABLE));
@@ -152,7 +149,20 @@ public class ISOEmiPlugin implements EmiPlugin {
 			registry.addRecipe(new EmiCraftingRecipe(List.of(EmiStack.of(lodestoneCompass), EmiStack.of(Items.COMPASS)), EmiStack.of(lodestoneCompass.copyWithCount(2)),
 					InsaneSO.id("/lodestone_compass_cloning"), true));
 		}
-		addInfos(registry);
+		if (Feature.isEnabled(EmiInfoPages.class))
+			addInfos(registry);
+		else
+			registry.removeRecipes(ISOEmiPlugin::isStaticInfo);
+	}
+
+	/**
+	 * Whether the recipe is one of the static info pages in {@code assets/emi/recipe/additions/insanesurvivaloverhaul_*.json}.
+	 * EMI gives them the id {@code emi:/generated/recipe/additions/<file name>}.
+	 */
+	private static boolean isStaticInfo(EmiRecipe recipe) {
+		ResourceLocation id = recipe.getId();
+		return recipe instanceof EmiInfoRecipe && id != null && id.getNamespace().equals("emi")
+				&& id.getPath().startsWith("/generated/recipe/additions/" + InsaneSO.MOD_ID + "_");
 	}
 
 	/**
@@ -160,10 +170,15 @@ public class ISOEmiPlugin implements EmiPlugin {
 	 * that list stacks computed at runtime. Each info is only added when the feature (and config option) it describes
 	 * is active. Static pages about ISO's own blocks/items are in {@code assets/emi/recipe/additions/}.
 	 * Things already explained by recipes, tooltips or advancements are left out.
+	 * Only called when {@link EmiInfoPages} is enabled.
 	 */
 	private void addInfos(EmiRegistry registry) {
 		boolean mobLootChanges = Feature.isEnabled(MiscMobsCommon.class) && MiscMobsCommon.lootChanges && !Packs.disableAllDataPacks;
 		boolean earlyShulkerBoxes = Feature.isEnabled(ShulkerBoxesCommon.class) && ShulkerBoxesCommon.earlyGameShulkerBoxes && !Packs.disableAllDataPacks;
+		if (Feature.isEnabled(NameTags.class))
+			addInfo(registry, emiIngredientOf(Items.NAME_TAG), "name_tag", "items.name_tags");
+		if (Feature.isEnabled(NetherPortals.class) && NetherPortals.requireCryingObsidian)
+			addInfo(registry, EmiIngredient.of(NetherPortals.PORTAL_CORNERS), "portal_corners", "portal_corners");
 		if (Feature.isEnabled(Crops.class))
 			addInfo(registry, emiIngredientOf(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, Crops.CARROT_SEEDS.get(), Crops.ROOTED_POTATO.get()), "crops",
 					CropsCommon.dataPack() ? "crops.wild" : "crops.seeds");
@@ -432,14 +447,6 @@ public class ISOEmiPlugin implements EmiPlugin {
 						InsaneSO.id("/repair_kit/%s/%s/%s".formatted(material, itemId.getNamespace(), itemId.getPath())), true));
 			}
 		}
-	}
-
-	public EmiInfoRecipe createSimpleInfo(Item item, String id, Component component) {
-		return new EmiInfoRecipe(List.of(emiIngredientOf(item)), List.of(component), InsaneSO.id("/" + id));
-	}
-
-	public EmiInfoRecipe createSimpleInfo(EmiIngredient emiIngredient, String id, Component component) {
-		return new EmiInfoRecipe(List.of(emiIngredient), List.of(component), InsaneSO.id("/" + id));
 	}
 
 	public static EmiIngredient emiIngredientOf(Item... item) {
