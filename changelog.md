@@ -1,3 +1,7 @@
+# Upcoming
+* Fixed Solanum Neorossii and Cyan Flower not being transparent in Flower Pots
+* Fixed the name of Solanum Neorossii (was Solanum Nerossii)
+
 # 5.18.8.0
 * Lowered Nether Block Hardness multiplier (1.5 -> 1.25)
 * EMI info pages can now be all hidden from the client config

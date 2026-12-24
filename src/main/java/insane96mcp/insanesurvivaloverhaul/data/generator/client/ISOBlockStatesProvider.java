@@ -151,6 +151,7 @@ public class ISOBlockStatesProvider extends BlockStateProvider {
                         .texture("cross", modLoc("block/" + name)));
         simpleBlock(potted,
                 models().withExistingParent("potted_" + name, mcLoc("block/flower_pot_cross"))
+                        .renderType("cutout")
                         .texture("plant", modLoc("block/" + name)));
     }
 
