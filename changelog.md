@@ -1,6 +1,7 @@
 # Upcoming
 * Fixed Solanum Neorossii and Cyan Flower not being transparent in Flower Pots
 * Fixed the name of Solanum Neorossii (was Solanum Nerossii)
+* Teleporting with an Ender Pearl now deals 1 damage (was 5)
 
 # 5.18.8.0
 * Lowered Nether Block Hardness multiplier (1.5 -> 1.25)
