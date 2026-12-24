@@ -32,6 +32,10 @@
             }
           ],
           "name": "minecraft:spruce_log"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_axe"
         }
       ],
       "rolls": 1

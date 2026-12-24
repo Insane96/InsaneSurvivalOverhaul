@@ -5,6 +5,22 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_leggings"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_boots"
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:bell"
         }
       ],

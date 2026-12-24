@@ -82,8 +82,8 @@ public class Villagers extends Feature {
     public static Boolean restockOnlyAfterSleeping = true;
     @Config(description = "If true, villagers get 1 trading experience as soon as they take a job, so they keep it (and their trades) even if they lose their job site.")
     public static Boolean lockTrades = true;
-    @Config(min = 0d, description = "Multiplier to the experience villagers need to level up.")
-    public static Double experienceToLevelUpMultiplier = 1d;
+    @Config(min = 0d, description = "Multiplier to the experience villagers need to level up. 1 is vanilla.")
+    public static Double experienceToLevelUpMultiplier = 0.6d;
     @Config(min = 0, description = "Advancements that give experience as a reward also give 1 emerald every this much experience (rounded down). 0 disables it.")
     public static Integer advancementExperiencePerEmerald = 25;
 

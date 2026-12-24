@@ -16,6 +16,14 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:map"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:brush"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spyglass"
         }
       ],
       "rolls": 1

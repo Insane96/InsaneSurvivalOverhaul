@@ -5,6 +5,18 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_sword"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_dagger"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_axe"
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:bell"
         }
       ],

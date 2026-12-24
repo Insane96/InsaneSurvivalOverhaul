@@ -61,7 +61,8 @@ import java.util.stream.Stream;
  *     <li>one Hero of the Village gift loot table per profession and effect level, from the same trades (see {@link #writeGifts}).</li>
  * </ul>
  * Every trade costs 1 emerald, with {@code reputation_discount} {@link #REPUTATION_DISCOUNT}.
- * Items that recycle into diamonds, iron, gold or copper also cost {@link #MATERIAL_PRICE_MULTIPLIER} of their recycling output, read from the recycling recipes of the {@code recycling} integrated pack.
+ * Items that recycle into diamonds, iron or gold also cost a share of their recycling output ({@link #MATERIAL_PRICE_MULTIPLIERS}), read from the recycling recipes of the {@code recycling} integrated pack.
+ * Trades with few uses per restock give more merchant experience ({@link #getXp}).
  * <p>
  * Files of trades removed from here are not deleted: delete them by hand.
  */
@@ -86,13 +87,13 @@ public class ISOVillagerTradesProvider implements DataProvider {
 
     public static final float REPUTATION_DISCOUNT = 0.2f;
     /**
-     * Share of the recycling output (at full value) asked as second cost. It's {@code Recycling.outputMultiplier}'s default, fixed so the prices don't depend on the config.
-     */
-    public static final float MATERIAL_PRICE_MULTIPLIER = 0.75f;
-    /**
      * Merchant experience per trade, by level. Vanilla's values for selling trades.
      */
     private static final int[] XP_PER_LEVEL = {1, 5, 10, 15, 30};
+    /**
+     * Merchant experience multiplier of the trades with 1 and 2 uses per restock (see {@link #getXp}).
+     */
+    private static final float SINGLE_USE_XP_MULTIPLIER = 2f, DOUBLE_USE_XP_MULTIPLIER = 1.5f;
     private static final String WANDERING_TRADER = "wandering_trader";
     /**
      * Merchant experience of wandering trader trades, as vanilla (the wandering trader has no levels).
@@ -107,6 +108,20 @@ public class ISOVillagerTradesProvider implements DataProvider {
             id(Items.IRON_NUGGET), id(Items.IRON_INGOT),
             id(Items.GOLD_NUGGET), id(Items.GOLD_INGOT),
             InsaneSO.id("copper_nugget"), id(Items.COPPER_INGOT));
+    private static final Map<ResourceLocation, ResourceLocation> INGOT_TO_NUGGET = Map.of(
+            id(Items.IRON_INGOT), id(Items.IRON_NUGGET),
+            id(Items.GOLD_INGOT), id(Items.GOLD_NUGGET),
+            id(Items.COPPER_INGOT), InsaneSO.id("copper_nugget"));
+    /**
+     * Share of the recycling output (at full value, ingots counted as nuggets) asked as second cost, by recycling material.
+     * Copper equipment costs only the emerald: villagers are only available after the Nether, when it's no longer useful.
+     * Every share is below {@code Recycling.outputMultiplier}'s default (0.75), so recycling an item bought from a villager gives back more material than paid.
+     */
+    private static final Map<ResourceLocation, Float> MATERIAL_PRICE_MULTIPLIERS = Map.of(
+            InsaneSO.id("copper_nugget"), 0f,
+            id(Items.IRON_NUGGET), 0.3f,
+            id(Items.GOLD_NUGGET), 0.3f,
+            id(Items.DIAMOND), 0.6f);
 
     private final Path packRoot;
     private final Path recyclingRecipesFolder;
@@ -575,7 +590,7 @@ public class ISOVillagerTradesProvider implements DataProvider {
         tradeSet.addProperty("trades", "#" + tagId);
         tradeSet.addProperty("amount", 1);
         this.tradeSets.put(MerchantTrades.LOCAL_FLAVOURS, tradeSet);
-        new Level(tagId.getPath(), tagId, XP_PER_LEVEL[0], null)
+        new Level(tagId.getPath(), tagId, XP_PER_LEVEL[0], true, null)
                 .buysRandom("complex_food", Items.RABBIT_STEW, COMPLEX_FOODS, 1);
     }
 
@@ -639,7 +654,7 @@ public class ISOVillagerTradesProvider implements DataProvider {
     /**
      * Hero of the Village gifts (report_villagers.md §6.17): the loot table {@code <profession>_gift_level_<n>} (see {@link Villagers#heroGiftLootTable}) gifts 1 random item
      * the profession sells up to level n, in the amount of {@link TradeBuilder#giftCount}. Trades with a second cost are excluded.
-     * When the first levels have nothing to gift (e.g. the smiths, whose level 1 sells only equipment), they get an empty loot table and their villagers gift nothing.
+     * When the first levels have nothing to gift (only trades with a second cost), they get an empty loot table and their villagers gift nothing.
      */
     private void writeGifts() {
         this.gifts.forEach((professionId, levels) -> {
@@ -714,41 +729,49 @@ public class ISOVillagerTradesProvider implements DataProvider {
     }
 
     /**
-     * The material cost of {@code quantity} items, following report_villagers.md §5.4: {@link #MATERIAL_PRICE_MULTIPLIER} of the full recycling output of the whole quantity, rounded down,
-     * in the recycling output's unit, and in ingots when it's above {@link #MAX_NUGGETS} nuggets (it must then be a whole number of ingots).
-     * Fails if the cost is below what recycling gives back for the quantity (ignoring {@code Recycling.minimumOutput}). Returns null when the cost is 0.
+     * The material cost of {@code quantity} items: the {@link #MATERIAL_PRICE_MULTIPLIERS} share of the full recycling output of the whole quantity, rounded down,
+     * in nuggets for metals (ingot outputs are counted as nuggets), and in ingots (rounded down) when it's above {@link #MAX_NUGGETS} nuggets. Returns null when the cost is 0.
      */
     private Cost materialCost(ResourceLocation item, int quantity) {
         RecyclingOutput output = this.recyclingOutputs.get(item);
         if (output == null)
             throw new IllegalStateException("No recycling recipe for " + item + ", can't compute its material cost");
-        int cost = (int) Math.floor(output.count() * quantity * MATERIAL_PRICE_MULTIPLIER);
-        int recycledBack = quantity * (int) Math.floor(output.count() * MATERIAL_PRICE_MULTIPLIER);
-        if (cost < recycledBack)
-            throw new IllegalStateException("The material cost of " + quantity + " " + item + " (" + cost + " " + output.item() + ") is below what recycling gives back (" + recycledBack + ")");
+        ResourceLocation material = output.item();
+        int count = output.count() * quantity;
+        ResourceLocation nugget = INGOT_TO_NUGGET.get(material);
+        if (nugget != null) {
+            material = nugget;
+            count *= NUGGETS_PER_INGOT;
+        }
+        Float multiplier = MATERIAL_PRICE_MULTIPLIERS.get(material);
+        if (multiplier == null)
+            throw new IllegalStateException("No material price multiplier for " + material + ", the recycling output of " + item);
+        int cost = (int) Math.floor(count * multiplier);
+        ResourceLocation ingot = NUGGET_TO_INGOT.get(material);
+        if (ingot != null && cost > MAX_NUGGETS)
+            return new Cost(ingot, cost / NUGGETS_PER_INGOT);
         if (cost == 0)
             return null;
-        ResourceLocation ingot = NUGGET_TO_INGOT.get(output.item());
-        if (ingot != null && cost > MAX_NUGGETS) {
-            if (cost % NUGGETS_PER_INGOT != 0)
-                throw new IllegalStateException("The material cost of " + quantity + " " + item + " is " + cost + " " + output.item() + ", not a whole number of ingots: pick another quantity");
-            return new Cost(ingot, cost / NUGGETS_PER_INGOT);
-        }
-        return new Cost(output.item(), cost);
+        return new Cost(material, cost);
     }
 
     /**
-     * The cost of a filled bucket: {@link #MATERIAL_PRICE_MULTIPLIER} of the empty bucket's recycling output in ingots, rounded down.
-     * Recycling the emptied bucket gives back a bit more than paid (accepted in report_villagers.md §5.4), so there's no check.
+     * The cost of a filled bucket: the material cost of the empty bucket.
      */
     private Cost bucketCost() {
-        RecyclingOutput output = this.recyclingOutputs.get(id(Items.BUCKET));
-        if (output == null)
-            throw new IllegalStateException("No recycling recipe for the bucket");
-        ResourceLocation ingot = NUGGET_TO_INGOT.get(output.item());
-        if (ingot == null)
-            return new Cost(output.item(), (int) Math.floor(output.count() * MATERIAL_PRICE_MULTIPLIER));
-        return new Cost(ingot, (int) Math.floor((float) output.count() / NUGGETS_PER_INGOT * MATERIAL_PRICE_MULTIPLIER));
+        return materialCost(id(Items.BUCKET), 1);
+    }
+
+    /**
+     * The merchant experience of a trade: {@code xp}, multiplied by {@link #SINGLE_USE_XP_MULTIPLIER} with 1 use per restock and by {@link #DOUBLE_USE_XP_MULTIPLIER} with 2 (rounded),
+     * so villagers whose trades can be used only a few times per restock (e.g. the smiths' equipment) don't take many more days to level up.
+     */
+    private static int getXp(int xp, int uses) {
+        return switch (uses) {
+            case 1 -> Math.round(xp * SINGLE_USE_XP_MULTIPLIER);
+            case 2 -> Math.round(xp * DOUBLE_USE_XP_MULTIPLIER);
+            default -> xp;
+        };
     }
 
     private static ResourceLocation id(ItemLike item) {
@@ -835,7 +858,7 @@ public class ISOVillagerTradesProvider implements DataProvider {
                 tradeSet.addProperty("remove", TradeSet.RemoveMode.ALL.getSerializedName());
                 ISOVillagerTradesProvider.this.tradeSets.put(this.id.withSuffix("/level_" + level), tradeSet);
             }
-            return new Level(this.id.getPath(), tagId, XP_PER_LEVEL[level - 1], ISOVillagerTradesProvider.this.gifts.get(this.id).get(level - 1));
+            return new Level(this.id.getPath(), tagId, XP_PER_LEVEL[level - 1], true, ISOVillagerTradesProvider.this.gifts.get(this.id).get(level - 1));
         }
     }
 
@@ -853,7 +876,7 @@ public class ISOVillagerTradesProvider implements DataProvider {
         tradeSet.addProperty("amount", amount);
         tradeSet.addProperty("remove", TradeSet.RemoveMode.ALL.getSerializedName());
         this.tradeSets.put(ResourceLocation.withDefaultNamespace(WANDERING_TRADER + "/" + pool), tradeSet);
-        return new Level(WANDERING_TRADER, tagId, WANDERING_TRADER_XP, null);
+        return new Level(WANDERING_TRADER, tagId, WANDERING_TRADER_XP, false, null);
     }
 
     /**
@@ -867,15 +890,20 @@ public class ISOVillagerTradesProvider implements DataProvider {
         private final ResourceLocation tagId;
         private final int xp;
         /**
+         * Whether trades with few uses give more experience ({@link #getXp}). False for the wandering trader, which has no levels.
+         */
+        private final boolean scaleXp;
+        /**
          * Where the giftable trades go (Hero of the Village gifts), null if this isn't a profession level
          */
         @Nullable
         private final List<GiftEntry> gifts;
 
-        private Level(String folder, ResourceLocation tagId, int xp, @Nullable List<GiftEntry> gifts) {
+        private Level(String folder, ResourceLocation tagId, int xp, boolean scaleXp, @Nullable List<GiftEntry> gifts) {
             this.folder = folder;
             this.tagId = tagId;
             this.xp = xp;
+            this.scaleXp = scaleXp;
             this.gifts = gifts;
         }
 
@@ -1042,7 +1070,7 @@ public class ISOVillagerTradesProvider implements DataProvider {
             ResourceLocation tradeId = InsaneSO.id(this.folder + "/" + name);
             if (ISOVillagerTradesProvider.this.trades.containsKey(tradeId))
                 throw new IllegalStateException("Duplicate villager trade " + tradeId);
-            ISOVillagerTradesProvider.this.trades.put(tradeId, builder.toJson(this.xp));
+            ISOVillagerTradesProvider.this.trades.put(tradeId, builder.toJson(this.scaleXp ? getXp(this.xp, builder.uses) : this.xp));
             ISOVillagerTradesProvider.this.tags.get(this.tagId).add(tradeId);
             if (this.gifts != null && builder.isGiftable())
                 this.gifts.add(new GiftEntry(builder.gives, builder.giftCount(), List.copyOf(builder.functions)));

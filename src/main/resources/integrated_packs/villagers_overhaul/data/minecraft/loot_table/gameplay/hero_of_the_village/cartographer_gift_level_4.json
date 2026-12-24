@@ -19,6 +19,14 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:brush"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spyglass"
+        },
+        {
+          "type": "minecraft:item",
           "functions": [
             {
               "count": 2,

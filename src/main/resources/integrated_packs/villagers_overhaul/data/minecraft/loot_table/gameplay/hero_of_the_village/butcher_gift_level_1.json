@@ -1,4 +1,14 @@
 {
   "type": "minecraft:gift",
-  "pools": []
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_dagger"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
 }

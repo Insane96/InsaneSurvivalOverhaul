@@ -1,7 +1,7 @@
 {
   "additional_wants": {
-    "count": 8,
-    "id": "minecraft:iron_ingot"
+    "count": 28,
+    "id": "minecraft:iron_nugget"
   },
   "gives": {
     "count": 12,

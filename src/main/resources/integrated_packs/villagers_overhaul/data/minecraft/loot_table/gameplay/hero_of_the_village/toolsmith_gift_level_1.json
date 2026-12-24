@@ -1,4 +1,22 @@
 {
   "type": "minecraft:gift",
-  "pools": []
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_pickaxe"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_shovel"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_hoe"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
 }

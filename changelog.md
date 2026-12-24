@@ -7,6 +7,13 @@
   * Trying to trade with a recovering villager now tells you it needs to sleep
 * Zombie Villagers now spawn without a profession
 * Villagers killed by Zombies now lose their profession, level and trades, so they can take a new job once cured
+* Villagers need less experience to level up (-40%)
+* Villager trades that can be used only once per restock now give twice the experience, the ones that can be used twice give 50% more
+* Lowered the material cost of villager trades
+  * Copper equipment and items now cost only the Emerald
+  * Iron and Gold costs are less than half (e.g. Iron Chestplate 54 -> 21 Iron Nuggets, Anvil 23 -> 9 Iron Ingots)
+  * Diamond costs are lower (e.g. Diamond Chestplate 6 -> 4 Diamonds)
+  * Villagers can now gift copper equipment to the Hero of the Village
 
 # 5.18.8.0
 * Lowered Nether Block Hardness multiplier (1.5 -> 1.25)

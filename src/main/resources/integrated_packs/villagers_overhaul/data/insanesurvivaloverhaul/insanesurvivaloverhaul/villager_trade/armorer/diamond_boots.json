@@ -1,6 +1,6 @@
 {
   "additional_wants": {
-    "count": 3,
+    "count": 2,
     "id": "minecraft:diamond"
   },
   "gives": {
@@ -13,5 +13,5 @@
     "count": 1,
     "id": "minecraft:emerald"
   },
-  "xp": 30
+  "xp": 60
 }

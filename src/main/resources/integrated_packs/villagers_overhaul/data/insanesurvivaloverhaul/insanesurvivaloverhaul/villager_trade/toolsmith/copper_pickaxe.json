@@ -1,8 +1,4 @@
 {
-  "additional_wants": {
-    "count": 20,
-    "id": "insanesurvivaloverhaul:copper_nugget"
-  },
   "gives": {
     "count": 1,
     "id": "insanesurvivaloverhaul:copper_pickaxe"
@@ -13,5 +9,5 @@
     "count": 1,
     "id": "minecraft:emerald"
   },
-  "xp": 1
+  "xp": 2
 }

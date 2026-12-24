@@ -1,4 +1,22 @@
 {
   "type": "minecraft:gift",
-  "pools": []
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_sword"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_dagger"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_axe"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
 }

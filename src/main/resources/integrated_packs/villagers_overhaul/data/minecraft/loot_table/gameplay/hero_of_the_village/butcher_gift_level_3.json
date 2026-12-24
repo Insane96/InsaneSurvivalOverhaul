@@ -5,6 +5,10 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "insanesurvivaloverhaul:copper_dagger"
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:chicken"
         },
         {
