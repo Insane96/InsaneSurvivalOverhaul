@@ -480,6 +480,8 @@
     "emi.info.insanesurvivaloverhaul.zombie_villager_cure": "Cures a Zombie Villager weakened by Weakness. Villagers can't breed: curing them is the only way to get new ones.",
     "emi.info.insanesurvivaloverhaul.shulker_box.fire_resistant": "Immune to fire and lava when dropped.",
     "emi.info.insanesurvivaloverhaul.shulker_box_from_pouches": "The contents of the Pouches used to craft it end up inside.",
+    "emi.info.insanesurvivaloverhaul.zombie_villager_cure.unemployed": "Zombie Villagers have no job: once cured, they can take any job.",
+    "emi.info.insanesurvivaloverhaul.zombie_villager_cure.lose_job": "Villagers killed by Zombies lose their job and trades, so they can take a new job once cured.",
     "emi.info.insanesurvivaloverhaul.zombie_villager_cure.convalescence": "Cured Villagers need time to recover before they trade or work again.",
     "emi.info.insanesurvivaloverhaul.crops.wild": "Grass and Ferns no longer drop seeds: look for wild crops instead. Wild Wheat grows in Plains, Wild Carrots in Savannas, Wild Potatoes in Deserts and Wild Beetroots in Forests. Breaking them drops their seeds and often the crop.",
     "emi.info.insanesurvivaloverhaul.sweet_berry_seeds": "Sweet Berries can't be planted: plant Sweet Berry Seeds instead. Breaking a Sweet Berry Bush drops them.",

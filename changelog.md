@@ -2,6 +2,8 @@
 * Fixed Solanum Neorossii and Cyan Flower not being transparent in Flower Pots
 * Fixed the name of Solanum Neorossii (was Solanum Nerossii)
 * Teleporting with an Ender Pearl now deals 1 damage (was 5)
+* Zombie Villagers now spawn without a profession
+* Villagers killed by Zombies now lose their profession, level and trades, so they can take a new job once cured
 
 # 5.18.8.0
 * Lowered Nether Block Hardness multiplier (1.5 -> 1.25)

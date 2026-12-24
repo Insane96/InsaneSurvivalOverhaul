@@ -356,6 +356,8 @@ public class ISOEmiPlugin implements EmiPlugin {
 					Feature.isEnabled(Pouch.class) ? "shulker_box_from_pouches" : null);
 		if (Villagers.isActive())
 			addInfo(registry, EmiIngredient.of(Villagers.CURE_ITEMS), "zombie_villager_cure", "zombie_villager_cure",
+					Villagers.unemployedZombieVillagers ? "zombie_villager_cure.unemployed" : null,
+					Villagers.zombieKillsRemoveProfession ? "zombie_villager_cure.lose_job" : null,
 					Villagers.convalescenceDuration > 0 ? "zombie_villager_cure.convalescence" : null);
 	}
 

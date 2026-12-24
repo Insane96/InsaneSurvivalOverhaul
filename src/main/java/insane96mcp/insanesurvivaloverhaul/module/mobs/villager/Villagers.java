@@ -22,6 +22,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.ZombieVillager;
@@ -46,7 +47,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import javax.annotation.Nullable;
 import java.util.List;
 
-@LoadFeature(module = ISOModules.MOBS, description = "Villagers can only be obtained by curing zombie villagers: no breeding, no nitwits, conversion to zombie villager on every difficulty, cure with the items in the `insanesurvivaloverhaul:zombie_villager_cure_items` item tag, convalescence after the cure, prices that only rise (demand and mistreatment, no discounts), emeralds from advancements that give experience. Requires the villagers overhaul data pack (VillagersCommon).")
+@LoadFeature(module = ISOModules.MOBS, description = "Villagers can only be obtained by curing zombie villagers: no breeding, no nitwits, conversion to zombie villager on every difficulty, zombie villagers without a profession, cure with the items in the `insanesurvivaloverhaul:zombie_villager_cure_items` item tag, convalescence after the cure, prices that only rise (demand and mistreatment, no discounts), emeralds from advancements that give experience. Requires the villagers overhaul data pack (VillagersCommon).")
 public class Villagers extends Feature {
     public static final TagKey<Item> CURE_ITEMS = ISOItemTagsProvider.create("zombie_villager_cure_items");
     /**
@@ -57,6 +58,10 @@ public class Villagers extends Feature {
 
     @Config(description = "If true, villagers killed by zombies always turn into zombie villagers, whatever the difficulty.")
     public static Boolean alwaysConvertZombie = true;
+    @Config(description = "If true, villagers killed by zombies lose their profession, level, trades and trading experience, so once cured they can take a new job.")
+    public static Boolean zombieKillsRemoveProfession = true;
+    @Config(description = "If true, zombie villagers spawn without a profession (vanilla picks a random one), so cured ones are unemployed and can take any job.")
+    public static Boolean unemployedZombieVillagers = true;
     @Config(min = 1, description = "Ticks it takes to cure a zombie villager. Vanilla is 3600-6000.")
     public static MinMaxConfig cureDuration = new MinMaxConfig(3600, 6000);
     @Config(description = "If true, cured nitwits become unemployed villagers that can take a job.")
@@ -193,6 +198,18 @@ public class Villagers extends Feature {
     }
 
     /**
+     * With {@link #unemployedZombieVillagers}, removes the random profession given by the zombie villager's constructor (or by the structure's NBT) when it spawns.
+     * Conversions are skipped: the villager's data is copied after finalizeSpawn, see {@link #onZombieConversion}.
+     */
+    public static void onZombieVillagerSpawn(ZombieVillager zombieVillager, MobSpawnType spawnType) {
+        if (!isActive()
+                || !unemployedZombieVillagers
+                || spawnType == MobSpawnType.CONVERSION)
+            return;
+        zombieVillager.setVillagerData(zombieVillager.getVillagerData().setProfession(VillagerProfession.NONE).setLevel(1));
+    }
+
+    /**
      * Whether the villager is still recovering from the cure. The effect stays the state even if the overhaul is disabled meanwhile.
      */
     public static boolean isConvalescent(Villager villager) {
@@ -209,6 +226,24 @@ public class Villagers extends Feature {
             return;
 
         villager.addEffect(new MobEffectInstance(CONVALESCENCE, convalescenceDuration));
+    }
+
+    /**
+     * With {@link #zombieKillsRemoveProfession}, a villager turned into a zombie villager loses the profession, level, trades and trading experience copied from it, so the cure gives an unemployed villager.
+     * Gossips are kept. Fired after vanilla copies the villager's data.
+     */
+    @SubscribeEvent
+    public void onZombieConversion(LivingConversionEvent.Post event) {
+        if (!isActive()
+                || !zombieKillsRemoveProfession
+                || !(event.getEntity() instanceof Villager)
+                || !(event.getOutcome() instanceof ZombieVillager zombieVillager)
+                || zombieVillager.level().isClientSide())
+            return;
+
+        zombieVillager.setVillagerData(zombieVillager.getVillagerData().setProfession(VillagerProfession.NONE).setLevel(1));
+        zombieVillager.setTradeOffers(null);
+        zombieVillager.setVillagerXp(0);
     }
 
     @SubscribeEvent

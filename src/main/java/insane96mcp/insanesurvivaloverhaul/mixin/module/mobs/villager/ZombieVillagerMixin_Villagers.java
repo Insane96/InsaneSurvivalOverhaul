@@ -49,4 +49,13 @@ public class ZombieVillagerMixin_Villagers {
         if (spawnType == MobSpawnType.STRUCTURE)
             Villagers.onZombieVillagerStructureSpawn((ZombieVillager) (Object) this);
     }
+
+    /**
+     * Removes the random profession of spawning zombie villagers (see {@link Villagers#onZombieVillagerSpawn}).
+     * Injected in finalizeSpawn instead of using FinalizeSpawnEvent so structure spawns are covered too; vanilla then only sets the biome type, keeping the profession.
+     */
+    @Inject(method = "finalizeSpawn", at = @At("HEAD"))
+    private void insanesurvivaloverhaul$spawnUnemployed(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
+        Villagers.onZombieVillagerSpawn((ZombieVillager) (Object) this, spawnType);
+    }
 }
