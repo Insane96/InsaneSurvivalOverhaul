@@ -358,7 +358,8 @@ public class ISOEmiPlugin implements EmiPlugin {
 			addInfo(registry, EmiIngredient.of(Villagers.CURE_ITEMS), "zombie_villager_cure", "zombie_villager_cure",
 					Villagers.unemployedZombieVillagers ? "zombie_villager_cure.unemployed" : null,
 					Villagers.zombieKillsRemoveProfession ? "zombie_villager_cure.lose_job" : null,
-					Villagers.convalescenceDuration > 0 ? "zombie_villager_cure.convalescence" : null);
+					Villagers.convalescence ? "zombie_villager_cure.convalescence" : null,
+					Villagers.restockOnlyAfterSleeping ? "zombie_villager_cure.restock_after_sleeping" : null);
 	}
 
 	/**

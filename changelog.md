@@ -2,6 +2,9 @@
 * Fixed Solanum Neorossii and Cyan Flower not being transparent in Flower Pots
 * Fixed the name of Solanum Neorossii (was Solanum Nerossii)
 * Teleporting with an Ender Pearl now deals 1 damage (was 5)
+* Villagers now restock only if they slept in a bed the night before
+* Cured villagers now recover after their first night's sleep in a bed, instead of after a day, and are no longer slowed. Removed the Convalescence effect
+  * Trying to trade with a recovering villager now tells you it needs to sleep
 * Zombie Villagers now spawn without a profession
 * Villagers killed by Zombies now lose their profession, level and trades, so they can take a new job once cured
 

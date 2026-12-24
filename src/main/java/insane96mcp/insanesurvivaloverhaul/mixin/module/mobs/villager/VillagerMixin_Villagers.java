@@ -83,22 +83,27 @@ public abstract class VillagerMixin_Villagers {
     }
 
     /**
-     * Convalescent villagers refuse to trade: they shake their head (like vanilla villagers with no trades) instead of opening the trading screen.
+     * Convalescent villagers refuse to trade: they shake their head (like vanilla villagers with no trades) instead of opening the trading screen,
+     * and the player is told that they need to sleep.
      */
     @WrapOperation(method = "mobInteract", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/npc/Villager;startTrading(Lnet/minecraft/world/entity/player/Player;)V"))
     private void insanesurvivaloverhaul$refuseTradingWhenConvalescent(Villager villager, Player player, Operation<Void> original) {
-        if (Villagers.isConvalescent(villager))
+        if (Villagers.isConvalescent(villager)) {
             this.setUnhappy();
+            Villagers.onConvalescentTradeRefused(player);
+        }
         else
             original.call(villager, player);
     }
 
     /**
-     * Convalescent villagers don't restock. Safety net for the work behaviour, which is blocked too ({@link WorkAtPoiMixin_Villagers}).
+     * Villagers don't restock when convalescent (safety net for the work behaviour, which is blocked too, {@link WorkAtPoiMixin_Villagers})
+     * or when they didn't sleep in the last day (see {@link Villagers#canRestock}).
+     * Cancelling at the head also skips the daily reset, whose demand catch-up would reset the uses of the offers like a restock.
      */
     @Inject(method = "shouldRestock", at = @At("HEAD"), cancellable = true)
-    private void insanesurvivaloverhaul$noRestockWhenConvalescent(CallbackInfoReturnable<Boolean> cir) {
-        if (Villagers.isConvalescent((Villager) (Object) this))
+    private void insanesurvivaloverhaul$restockConditions(CallbackInfoReturnable<Boolean> cir) {
+        if (!Villagers.canRestock((Villager) (Object) this))
             cir.setReturnValue(false);
     }
 
@@ -109,6 +114,14 @@ public abstract class VillagerMixin_Villagers {
     private void insanesurvivaloverhaul$onlyNegativeReputationPrices(Player player, CallbackInfo ci) {
         if (Villagers.updateSpecialPrices((Villager) (Object) this, player))
             ci.cancel();
+    }
+
+    /**
+     * Villagers waking up in a bed during the day are no longer convalescent (see {@link Villagers#onVillagerWakeUp}).
+     */
+    @Inject(method = "stopSleeping", at = @At("TAIL"))
+    private void insanesurvivaloverhaul$endConvalescence(CallbackInfo ci) {
+        Villagers.onVillagerWakeUp((Villager) (Object) this);
     }
 
     /**

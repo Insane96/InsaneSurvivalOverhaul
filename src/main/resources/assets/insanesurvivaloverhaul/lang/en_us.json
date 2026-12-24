@@ -96,6 +96,7 @@
     "insanesurvivaloverhaul.crystal_heart.use": "You gained back 1 heart",
     "insanesurvivaloverhaul.crystal_heart.max_health": "You can't gain more health",
     "insanesurvivaloverhaul.rail_placement.too_far": "The end of the line is too far",
+    "insanesurvivaloverhaul.villager.convalescent": "This Villager is still recovering: it needs a night's sleep in a bed",
     "advancements.insanesurvivaloverhaul.crystal_heart.title": "Bring back the Heart",
     "advancements.insanesurvivaloverhaul.crystal_heart.description": "Craft a Crystal Heart to increase your max health.",
 
@@ -253,8 +254,6 @@
 
     "effect.insanesurvivaloverhaul.tired": "Tired",
     "effect.insanesurvivaloverhaul.tired.description": "Obtained when haven't slept in a while. Slightly reduces movement, mining and attack speed.",
-    "effect.insanesurvivaloverhaul.convalescence": "Convalescence",
-    "effect.insanesurvivaloverhaul.convalescence.description": "Recovering after being cured from zombification. Doesn't trade nor work, and moves slower.",
     "filled_map.insanesurvivaloverhaul.ancient_city": "Ancient City Map",
     "filled_map.insanesurvivaloverhaul.desert_pyramid": "Desert Pyramid Map",
     "filled_map.insanesurvivaloverhaul.igloo": "Igloo Map",
@@ -482,7 +481,8 @@
     "emi.info.insanesurvivaloverhaul.shulker_box_from_pouches": "The contents of the Pouches used to craft it end up inside.",
     "emi.info.insanesurvivaloverhaul.zombie_villager_cure.unemployed": "Zombie Villagers have no job: once cured, they can take any job.",
     "emi.info.insanesurvivaloverhaul.zombie_villager_cure.lose_job": "Villagers killed by Zombies lose their job and trades, so they can take a new job once cured.",
-    "emi.info.insanesurvivaloverhaul.zombie_villager_cure.convalescence": "Cured Villagers need time to recover before they trade or work again.",
+    "emi.info.insanesurvivaloverhaul.zombie_villager_cure.convalescence": "Cured Villagers need a night's sleep in a bed to recover before they trade or work again.",
+    "emi.info.insanesurvivaloverhaul.zombie_villager_cure.restock_after_sleeping": "Villagers restock their trades only if they slept in a bed the night before.",
     "emi.info.insanesurvivaloverhaul.crops.wild": "Grass and Ferns no longer drop seeds: look for wild crops instead. Wild Wheat grows in Plains, Wild Carrots in Savannas, Wild Potatoes in Deserts and Wild Beetroots in Forests. Breaking them drops their seeds and often the crop.",
     "emi.info.insanesurvivaloverhaul.sweet_berry_seeds": "Sweet Berries can't be planted: plant Sweet Berry Seeds instead. Breaking a Sweet Berry Bush drops them.",
     "emi.info.insanesurvivaloverhaul.sweet_berry_seeds.trades": "Master Farmers and Wandering Traders sell them.",
