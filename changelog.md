@@ -1,4 +1,4 @@
-# Upcoming
+# 5.18.9.0
 * Fixed Solanum Neorossii and Cyan Flower not being transparent in Flower Pots
 * Fixed the name of Solanum Neorossii (was Solanum Nerossii)
 * Teleporting with an Ender Pearl now deals 1 damage (was 5)
