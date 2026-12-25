@@ -1,3 +1,7 @@
+# Upcoming
+* Copper equipment sockets are now set by Rune Enchanting, which now requires 1.6.13.0 or newer
+* Fixed Copper equipment not getting Rune Enchanting's Copper sockets when another mod (e.g. Vanilla Backport) adds the vanilla Copper equipment
+
 # 5.18.9.0
 * Fixed Solanum Neorossii and Cyan Flower not being transparent in Flower Pots
 * Fixed the name of Solanum Neorossii (was Solanum Nerossii)

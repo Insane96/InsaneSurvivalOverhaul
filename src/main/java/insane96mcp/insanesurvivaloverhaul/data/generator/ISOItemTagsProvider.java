@@ -76,7 +76,10 @@ public class ISOItemTagsProvider extends ItemTagsProvider {
         //InsaneLib's material equipment tags (e.g. used by Rune Enchanting's per-material sockets)
         tag(ILTags.Items.EQUIPMENT_WEAPONS_WOODEN).add(DaggerEquipment.WOODEN_DAGGER.get());
         tag(ILTags.Items.EQUIPMENT_WEAPONS_STONE).add(DaggerEquipment.STONE_DAGGER.get());
-        tag(ILTags.Items.EQUIPMENT_WEAPONS_COPPER).add(DaggerEquipment.COPPER_DAGGER.get());
+        tag(ILTags.Items.EQUIPMENT_WEAPONS_COPPER).add(CopperEquipment.SWORD.get(), DaggerEquipment.COPPER_DAGGER.get());
+        //InsaneLib lists the minecraft: copper ids, which only alias to ISO's items when no other mod (e.g. Vanilla Backport) registers them
+        tag(ILTags.Items.EQUIPMENT_TOOLS_COPPER).add(CopperEquipment.PICKAXE.get(), CopperEquipment.AXE.get(), CopperEquipment.SHOVEL.get(), CopperEquipment.HOE.get());
+        tag(ILTags.Items.EQUIPMENT_ARMOR_COPPER).add(CopperEquipment.HELMET.get(), CopperEquipment.CHESTPLATE.get(), CopperEquipment.LEGGINGS.get(), CopperEquipment.BOOTS.get());
         tag(ILTags.Items.EQUIPMENT_WEAPONS_IRON).add(DaggerEquipment.IRON_DAGGER.get());
         tag(ILTags.Items.EQUIPMENT_WEAPONS_GOLDEN).add(DaggerEquipment.GOLDEN_DAGGER.get());
         tag(ILTags.Items.EQUIPMENT_WEAPONS_DIAMOND).add(DaggerEquipment.DIAMOND_DAGGER.get());

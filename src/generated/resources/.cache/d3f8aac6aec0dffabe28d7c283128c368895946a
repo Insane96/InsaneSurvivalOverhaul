@@ -1,6 +1,8 @@
-// 1.21.1	2026-12-23T11:02:54.7510077	Tags for minecraft:item mod id insanesurvivaloverhaul
+// 1.21.1	2026-12-25T10:57:43.7291501	Tags for minecraft:item mod id insanesurvivaloverhaul
 eafef6758f2e2535828471f2be608627913b243e data/experiencetweaks/tags/item/repairable_with_amethyst.json
-7dbc2ae8033f0e4cd5cde3eaf6fe9605e0a19c52 data/insanelib/tags/item/equipment/weapons/copper.json
+ccd323b7096bbb920e167cf39f3da5cad4f5fe03 data/insanelib/tags/item/equipment/armor/copper.json
+d80fe6175a30bcd6c9e64ff6c2a104d9749fda62 data/insanelib/tags/item/equipment/tools/copper.json
+5e5a03b6689c60ae7faf715ff56a52f7b863b72a data/insanelib/tags/item/equipment/weapons/copper.json
 9aa430bfa457fc4aeb5a996bd48ddf1ce04a8b98 data/insanelib/tags/item/equipment/weapons/diamond.json
 8873ace011038d7b7d3916c849ee7d5c5362fad4 data/insanelib/tags/item/equipment/weapons/golden.json
 cc134355e628b37d04523c012ecbfe686ed542fb data/insanelib/tags/item/equipment/weapons/iron.json
