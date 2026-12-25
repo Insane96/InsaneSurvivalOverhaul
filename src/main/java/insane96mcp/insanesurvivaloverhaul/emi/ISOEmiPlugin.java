@@ -80,6 +80,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -110,6 +111,7 @@ public class ISOEmiPlugin implements EmiPlugin {
 			registry.addWorkstation(EmiIsoAnvilRecipe.CATEGORY, EmiStack.of(Items.ANVIL));
 			registry.addWorkstation(EmiIsoAnvilRecipe.CATEGORY, EmiStack.of(Items.CHIPPED_ANVIL));
 			registry.addWorkstation(EmiIsoAnvilRecipe.CATEGORY, EmiStack.of(Items.DAMAGED_ANVIL));
+			registry.addRecipeHandler(MenuType.ANVIL, new AnvilRecipeHandler());
 
 			if (AnvilRecipeReloadListener.RECIPES != null) {
 				for (var recipe : AnvilRecipeReloadListener.RECIPES) {

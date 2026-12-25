@@ -22,9 +22,16 @@ public class AnvilCrafting extends Feature {
 	@Config(description = "If true, enchanted items can be used to craft in the anvil. If false, only non-enchanted items can be used in an anvil. If Rune Enchanting is installed, runed items count as enchanted.")
 	public static Boolean allowEnchantedItems = false;
 
+	/**
+	 * Whether the stack can be used as the left input of an anvil recipe (enchanted or runed items only if {@link #allowEnchantedItems})
+	 */
+	public static boolean canBeUsedAsLeft(ItemStack left) {
+		return allowEnchantedItems || !(left.isEnchanted() || (ModList.get().isLoaded(ModIds.RUNE_ENCHANTING) && RuneEnchantingIntegration.hasRunes(left)));
+	}
+
 	@Nullable
 	private static AnvilRecipe findRecipe(ItemStack left, ItemStack right) {
-		if (!allowEnchantedItems && (left.isEnchanted() || (ModList.get().isLoaded(ModIds.RUNE_ENCHANTING) && RuneEnchantingIntegration.hasRunes(left))))
+		if (!canBeUsedAsLeft(left))
 			return null;
 		for (AnvilRecipe anvilRecipe : AnvilRecipeReloadListener.RECIPES) {
 			if (anvilRecipe.leftIngredient.test(left) && anvilRecipe.rightIngredient.testAtLeast(right))
