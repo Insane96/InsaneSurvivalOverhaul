@@ -1,4 +1,4 @@
-# Upcoming
+# 5.18.10.0
 * EMI can now fill the Anvil with the ingredients of anvil recipes ("+" button), and shows the craftable ones in the Craftables sidebar while the Anvil is open
 * Copper equipment sockets are now set by Rune Enchanting, which now requires 1.6.13.0 or newer
 * Fixed Copper equipment not getting Rune Enchanting's Copper sockets when another mod (e.g. Vanilla Backport) adds the vanilla Copper equipment
