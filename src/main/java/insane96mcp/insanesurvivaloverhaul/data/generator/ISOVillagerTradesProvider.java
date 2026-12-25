@@ -119,9 +119,9 @@ public class ISOVillagerTradesProvider implements DataProvider {
      */
     private static final Map<ResourceLocation, Float> MATERIAL_PRICE_MULTIPLIERS = Map.of(
             InsaneSO.id("copper_nugget"), 0f,
-            id(Items.IRON_NUGGET), 0.3f,
-            id(Items.GOLD_NUGGET), 0.3f,
-            id(Items.DIAMOND), 0.6f);
+            id(Items.IRON_NUGGET), 0.25f,
+            id(Items.GOLD_NUGGET), 0.25f,
+            id(Items.DIAMOND), 0.5f);
 
     private final Path packRoot;
     private final Path recyclingRecipesFolder;

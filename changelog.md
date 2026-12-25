@@ -2,6 +2,9 @@
 * EMI can now fill the Anvil with the ingredients of anvil recipes ("+" button), and shows the craftable ones in the Craftables sidebar while the Anvil is open
 * Copper equipment sockets are now set by Rune Enchanting, which now requires 1.6.13.0 or newer
 * Fixed Copper equipment not getting Rune Enchanting's Copper sockets when another mod (e.g. Vanilla Backport) adds the vanilla Copper equipment
+* Further lowered the material cost of villager trades
+  * Iron and Gold costs are lower (e.g. Iron Chestplate 21 -> 18 Iron Nuggets, Anvil 9 -> 7 Iron Ingots)
+  * Diamond costs are lower (e.g. Diamond Leggings 4 -> 3 Diamonds)
 
 # 5.18.9.0
 * Fixed Solanum Neorossii and Cyan Flower not being transparent in Flower Pots
