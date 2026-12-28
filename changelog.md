@@ -8,6 +8,7 @@
   * Golden tools, Dagger and Shield are now forged from Flint ones instead of Wooden ones
   * Added the Flint Repair Kit, crafted from a single Flint
 * Reworked the early game advancements
+* A Balanced Diet no longer requires eating Golden Apples, Enchanted Golden Apples and Golden Carrots (Food Changes data pack)
 * Fixed Copper equipment and Copper Nugget recipes not being unlocked in the recipe book
 
 # 5.18.10.0
