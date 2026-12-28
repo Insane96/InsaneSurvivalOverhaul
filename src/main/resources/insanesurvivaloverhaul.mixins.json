@@ -107,6 +107,7 @@
         "module.item.enchantedrestrictions.ShapedRecipeMixin_EnchantedItemsRestrictions",
         "module.item.enchantedrestrictions.ShapelessRecipeMixin_EnchantedItemsRestrictions",
         "module.item.enchantedrestrictions.StackedContentsMixin_EnchantedItemsRestrictions",
+        "module.item.unvanishable.GlidingStateMixin_UnvanishableItems",
         "module.item.unvanishable.ItemMixin_UnvanishableItems",
         "module.item.unvanishable.WolfMixin_UnvanishableItems",
         "module.mining.OreVeinifierMixin_MaterialsAndOres",

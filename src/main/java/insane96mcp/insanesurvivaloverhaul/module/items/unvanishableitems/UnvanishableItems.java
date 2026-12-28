@@ -28,6 +28,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import org.jetbrains.annotations.Nullable;
 
 @LoadFeature(module = ISOModules.ITEMS, description = "Items no longer break, will sit at one durability and can't be used. Items in the item tag `insanesurvivaloverhaul:not_unvanishable` are not affected and items in the item tag `insanesurvivaloverhaul:unvanishable` are always unvanishable.")
 public class UnvanishableItems extends Feature {
@@ -220,13 +221,30 @@ public class UnvanishableItems extends Feature {
 		if (event.getAmount() >= stack.getMaxDamage() - stack.getDamageValue() - 1) {
 			event.getStack().setDamageValue(event.getStack().getMaxDamage() - 1);
 			event.setAmount(0);
-			EquipmentSlot equipmentSlot = player.getEquipmentSlotForItem(stack);
-			if (stack.getItem() instanceof Equipable) {
+			EquipmentSlot equipmentSlot = getSlotHolding(player, stack);
+			if (equipmentSlot == null)
+				equipmentSlot = player.getEquipmentSlotForItem(stack);
+			//Only broken equipment worn in its own slot (armor, Elytra, Shields in the offhand) is unequipped, never the main hand or the other hand's item
+			else if (stack.getItem() instanceof Equipable
+					&& equipmentSlot != EquipmentSlot.MAINHAND
+					&& equipmentSlot == player.getEquipmentSlotForItem(stack)) {
 				player.setItemSlot(equipmentSlot, ItemStack.EMPTY);
 				if (!player.addItem(stack))
 					player.drop(stack, true);
 			}
 			player.onEquippedItemBroken(stack.getItem(), equipmentSlot);
 		}
+	}
+
+	/**
+	 * Returns the equipment slot that holds this exact stack, or null if the stack is not equipped (e.g. it's in the inventory)
+	 */
+	@Nullable
+	private static EquipmentSlot getSlotHolding(Player player, ItemStack stack) {
+		for (EquipmentSlot slot : EquipmentSlot.values()) {
+			if (player.getItemBySlot(slot) == stack)
+				return slot;
+		}
+		return null;
 	}
 }
