@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -60,7 +61,7 @@ public class FirestarterItem extends FlintAndSteelItem {
         if (blockstate.is(Blocks.TNT)) {
             Blocks.TNT.onCaughtFire(blockstate, level, blockpos, blockHitResult.getDirection(), player);
             level.setBlock(blockpos, Blocks.AIR.defaultBlockState(), 11);
-            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
+            breakOnUse(stack, player);
             return stack;
         }
         BlockState blockstate2 = blockstate.getToolModifiedState(new UseOnContext(player, player.getUsedItemHand(), blockHitResult), ItemAbilities.FIRESTARTER_LIGHT, false);
@@ -73,16 +74,29 @@ public class FirestarterItem extends FlintAndSteelItem {
                 level.gameEvent(player, GameEvent.BLOCK_PLACE, blockpos);
                 if (player instanceof ServerPlayer serverPlayer) {
                     CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayer, blockpos1, stack);
-                    stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
+                    breakOnUse(stack, player);
                 }
             }
         } else {
             level.playSound(player, blockpos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
             level.setBlock(blockpos, blockstate2, 11);
             level.gameEvent(player, GameEvent.BLOCK_CHANGE, blockpos);
-            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
+            breakOnUse(stack, player);
         }
         return stack;
+    }
+
+    /**
+     * Breaks the firestarter after a successful use, like a damageable item reaching 0 durability (break sound and particles, item broken stat). Not consumed by players with infinite materials.
+     */
+    private static void breakOnUse(ItemStack stack, Player player) {
+        if (player.hasInfiniteMaterials())
+            return;
+        if (!player.level().isClientSide()) {
+            player.onEquippedItemBroken(stack.getItem(), LivingEntity.getSlotForHand(player.getUsedItemHand()));
+            player.awardStat(Stats.ITEM_BROKEN.get(stack.getItem()));
+        }
+        stack.shrink(1);
     }
 
     @Override

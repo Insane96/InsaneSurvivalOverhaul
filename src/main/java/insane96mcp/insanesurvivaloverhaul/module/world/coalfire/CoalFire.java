@@ -52,19 +52,12 @@ public class CoalFire extends Feature {
             .strength(1.0F)
             .sound(SoundType.WOOD)));
 
-    public static final DeferredHolder<Item, FirestarterItem> FIRESTARTER = ISORegistries.ITEMS.register("firestarter", () -> new FirestarterItem(new Item.Properties().stacksTo(1).durability(11)));
+    public static final DeferredHolder<Item, FirestarterItem> FIRESTARTER = ISORegistries.ITEMS.register("firestarter", () -> new FirestarterItem(new Item.Properties().stacksTo(1)));
 
     public static final GameRules.Key<GameRules.IntegerValue> RULE_FIRESPEEDMULTIPLIER = GameRules.register("insanesurvivaloverhaul:fire_speed_multiplier", GameRules.Category.UPDATES, GameRulesIntegerValueAccessor.invokeCreate(4, 1, 128, (server, value) -> {}));
 
     @Config(min = 0d, max = 1d, description = "Chance for logs to yield burnt logs when burnt")
     public static Double burntLogsChance = 0.8d;
-
-    @Config(description = "If true, two flints (on per hand) can start a fire")
-    public static Boolean twoFlintFireStarter$enabled = true;
-    @Config(min = 0d, max = 1d, description = "Chance to ignite a block when using two flints")
-    public static Double twoFlintFireStarter$igniteChance = 0.4d;
-    @Config(min = 0d, max = 1d, description = "Chance for the flint to break when using two flints")
-    public static Double twoFlintFireStarter$breakChance = 0.3d;
 
     @Config(description = "If true, campfires must be lit")
     public static Boolean unlitCampfires = true;
@@ -90,70 +83,6 @@ public class CoalFire extends Feature {
                 && event.getState().is(BlockTags.LOGS_THAT_BURN)) {
             FallingBlockEntity.fall((Level) event.getLevel(), event.getPos(), BURNT_LOG.block().get().defaultBlockState());
         }
-    }
-
-    @SubscribeEvent
-    public void onBlockRightClicked(PlayerInteractEvent.RightClickBlock event) {
-        if (!this.isEnabled()
-                || !twoFlintFireStarter$enabled
-                || event.getHand() != InteractionHand.MAIN_HAND
-                || !event.getItemStack().is(Items.FLINT)
-                || !event.getEntity().getOffhandItem().is(Items.FLINT)
-                || event.getEntity().getCooldowns().isOnCooldown(Items.FLINT)
-                || event.getLevel().isClientSide
-                || !event.getEntity().mayUseItemAt(event.getPos(), event.getHitVec().getDirection(), event.getItemStack()))
-            return;
-
-        double ignite = event.getEntity().getRandom().nextDouble();
-
-        event.getEntity().swing(event.getHand(), true);
-        event.setCanceled(true);
-        event.getEntity().getCooldowns().addCooldown(event.getItemStack().getItem(), 15);
-
-        if (ignite < twoFlintFireStarter$igniteChance) {
-            UseOnContext context = new UseOnContext(event.getEntity(), event.getHand(), new BlockHitResult(event.getHitVec().getLocation(), event.getHitVec().getDirection(), event.getPos(), event.getHitVec().isInside()));
-            Player player = context.getPlayer();
-            Level level = context.getLevel();
-            BlockPos blockpos = context.getClickedPos();
-            BlockState blockstate = level.getBlockState(blockpos);
-            BlockState blockstate2 = blockstate.getToolModifiedState(context, ItemAbilities.FIRESTARTER_LIGHT, false);
-            if (blockstate2 == null && blockstate.hasProperty(BlockStateProperties.LIT) && !blockstate.getValue(BlockStateProperties.LIT)) {
-                blockstate2 = blockstate.setValue(BlockStateProperties.LIT, true);
-            }
-            if (blockstate2 == null) {
-                BlockPos blockpos1 = blockpos.relative(context.getClickedFace());
-                if (BaseFireBlock.canBePlacedAt(level, blockpos1, context.getHorizontalDirection())
-                        && player.mayUseItemAt(blockpos1, context.getClickedFace(), context.getItemInHand())) {
-                    level.playSound(null, blockpos1, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
-                    level.setBlock(blockpos1, BaseFireBlock.getState(level, blockpos1), 11);
-                    level.gameEvent(player, GameEvent.BLOCK_PLACE, blockpos);
-                }
-            } else {
-                level.playSound(null, blockpos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
-                level.setBlock(blockpos, blockstate2, 11);
-                level.gameEvent(player, GameEvent.BLOCK_CHANGE, blockpos);
-            }
-        }
-        //On fail, play a high-pitched sound
-        else {
-            event.getLevel().playSound(null, event.getPos(), SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, event.getLevel().getRandom().nextFloat() * 0.4F + 1.5F);
-        }
-
-        if (!event.getEntity().isCreative()) {
-            tryBreakFlint(event.getEntity(), event.getHand(), event.getItemStack());
-            tryBreakFlint(event.getEntity(), InteractionHand.OFF_HAND, event.getEntity().getOffhandItem());
-        }
-    }
-
-    private static void tryBreakFlint(Player player, InteractionHand hand, ItemStack stack) {
-        if (player.getRandom().nextDouble() >= twoFlintFireStarter$breakChance)
-            return;
-        ItemStack original = stack.copy();
-        stack.shrink(1);
-        player.onEquippedItemBroken(original.getItem(), LivingEntity.getSlotForHand(hand));
-        //Only fire the destroy event when the whole stack is gone
-        if (stack.isEmpty())
-            EventHooks.onPlayerDestroyItem(player, original, hand);
     }
 
     public static class BurntLogBlock extends RotatedPillarBlock implements Fallable {

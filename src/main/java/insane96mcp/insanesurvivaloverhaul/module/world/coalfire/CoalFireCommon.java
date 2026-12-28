@@ -18,12 +18,13 @@ public class CoalFireCommon extends Feature {
 			* Removes the Charcoal recipe from smelting
 			* Makes Coal Ore require an Iron Pickaxe or better to mine
 			* Replaces Flint and Steel in the overworld with firestarter
-			* Changes flint and steel recipe to require blaze powder""")
-    public static Boolean noCharcoalSmeltingAndIronCoal = true;
+			* Changes flint and steel recipe to require blaze powder
+			* Campfires drop themselves""")
+    public static Boolean dataPack = true;
 
     @Override
     public void init(Module module, boolean enabledByDefault, boolean canBeDisabled) {
         super.init(module, enabledByDefault, canBeDisabled);
-        InsaneSO.addServerPack("coal_fire", "Insane's Survival Overhaul No Charcoal Smelting and Iron Coal", () -> this.isEnabled() && !Packs.disableAllDataPacks && noCharcoalSmeltingAndIronCoal);
+        InsaneSO.addServerPack("coal_fire", "Insane's Survival Overhaul Coal Fire Data Pack", () -> this.isEnabled() && !Packs.disableAllDataPacks && dataPack);
     }
 }
