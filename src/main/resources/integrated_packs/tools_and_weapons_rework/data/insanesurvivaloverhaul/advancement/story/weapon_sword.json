@@ -14,7 +14,7 @@
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "minecraft:story/upgrade_tools",
+    "parent": "minecraft:story/mine_stone",
     "criteria": {
         "sword": {
             "trigger": "minecraft:inventory_changed",

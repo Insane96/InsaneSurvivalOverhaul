@@ -6,13 +6,23 @@ import insane96mcp.insanelib.core.feature.LoadFeature;
 import insane96mcp.insanelib.core.feature.Module;
 import insane96mcp.insanelib.core.feature.config.Config;
 import insane96mcp.insanesurvivaloverhaul.InsaneSO;
+import insane96mcp.insanesurvivaloverhaul.data.criterion.MinedBlocksTrigger;
 import insane96mcp.insanesurvivaloverhaul.module.ISOModules;
 import insane96mcp.insanesurvivaloverhaul.module.misc.Packs;
+import insane96mcp.insanesurvivaloverhaul.setup.ISORegistries;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
+
+import java.util.function.Supplier;
 
 @ConfigType(ModConfig.Type.COMMON)
 @LoadFeature(module = ISOModules.MINING, description = "Data packs for materials and ores.")
 public class MaterialsAndOresCommon extends Feature {
+	//Used by the ore advancements of the Ore Generation Overhaul data pack
+	public static final Supplier<MinedBlocksTrigger> MINED_BLOCKS = ISORegistries.registerTrigger("mined_blocks", MinedBlocksTrigger::new);
+
 	@Config(description = """
 			Enables a data pack with the following changes:
 			* Ores are no longer discarded if exposed to air. This applies to: coal, diamonds, gold and lapis (to incentivize cave mining instead of strip mining)
@@ -42,6 +52,18 @@ public class MaterialsAndOresCommon extends Feature {
 		InsaneSO.addServerPack("farmable_iron", "Insane's Survival Overhaul Farmable Iron", () -> this.isEnabled() && !Packs.disableAllDataPacks && farmableIronDataPack);
 		InsaneSO.addServerPack("ore_smelting", "Insane's Survival Overhaul Ore Smelting", () -> this.isEnabled() && !Packs.disableAllDataPacks && oreSmelting);
 		InsaneSO.addServerPack("ore_generation", "Insane's Survival Overhaul Ore Generation Overhaul", MaterialsAndOresCommon::oreGenerationDataPack);
+	}
+
+	/**
+	 * Block drops are handled right after the "Mined" statistic is awarded, and only if the block was harvested
+	 */
+	@SubscribeEvent
+	public void onBlockDrops(BlockDropsEvent event) {
+		if (!this.isEnabled()
+				|| !(event.getBreaker() instanceof ServerPlayer player))
+			return;
+
+		MINED_BLOCKS.get().trigger(player, event.getState());
 	}
 
 	/**

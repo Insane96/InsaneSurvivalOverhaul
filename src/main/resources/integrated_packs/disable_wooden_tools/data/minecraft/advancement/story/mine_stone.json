@@ -14,7 +14,7 @@
         "announce_to_chat": true,
         "hidden": false
     },
-    "parent": "insanesurvivaloverhaul:story/flint",
+    "parent": "minecraft:story/root",
     "criteria": {
         "flint_tools": {
             "trigger": "minecraft:inventory_changed",

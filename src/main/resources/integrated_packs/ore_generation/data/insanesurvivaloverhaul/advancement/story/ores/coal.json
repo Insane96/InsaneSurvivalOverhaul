@@ -12,21 +12,15 @@
         "frame": "task",
         "show_toast": true,
         "announce_to_chat": true,
-        "hidden": false
+        "hidden": true
     },
-    "parent": "minecraft:story/mine_stone",
+    "parent": "minecraft:story/iron_tools",
     "criteria": {
         "coal": {
-            "trigger": "minecraft:inventory_changed",
+            "trigger": "insanesurvivaloverhaul:mined_blocks",
             "conditions": {
-                "items": [
-                    {
-                        "items": "minecraft:coal",
-                        "count": {
-                            "min": 64
-                        }
-                    }
-                ]
+                "blocks": "#c:ores/coal",
+                "count": 32
             }
         }
     },

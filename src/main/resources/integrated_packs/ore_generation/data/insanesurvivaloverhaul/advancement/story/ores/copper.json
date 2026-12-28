@@ -12,21 +12,15 @@
         "frame": "task",
         "show_toast": true,
         "announce_to_chat": true,
-        "hidden": false
+        "hidden": true
     },
     "parent": "minecraft:story/mine_stone",
     "criteria": {
         "copper": {
-            "trigger": "minecraft:inventory_changed",
+            "trigger": "insanesurvivaloverhaul:mined_blocks",
             "conditions": {
-                "items": [
-                    {
-                        "items": "minecraft:raw_copper",
-                        "count": {
-                            "min": 64
-                        }
-                    }
-                ]
+                "blocks": "#c:ores/copper",
+                "count": 32
             }
         }
     },

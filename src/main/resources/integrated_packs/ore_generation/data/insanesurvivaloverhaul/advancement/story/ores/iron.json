@@ -12,21 +12,15 @@
         "frame": "task",
         "show_toast": true,
         "announce_to_chat": true,
-        "hidden": false
+        "hidden": true
     },
-    "parent": "minecraft:story/smelt_iron",
+    "parent": "insanesurvivaloverhaul:story/copper_tools",
     "criteria": {
         "iron": {
-            "trigger": "minecraft:inventory_changed",
+            "trigger": "insanesurvivaloverhaul:mined_blocks",
             "conditions": {
-                "items": [
-                    {
-                        "items": "minecraft:raw_iron",
-                        "count": {
-                            "min": 64
-                        }
-                    }
-                ]
+                "blocks": "#c:ores/iron",
+                "count": 32
             }
         }
     },

@@ -5,9 +5,9 @@
   * Campfires and Soul Campfires now drop themselves when broken, instead of Charcoal or Soul Soil
 * Added Flint tools, Dagger and Shield (with Shields+), with the same stats as Wooden ones
   * Wooden tools, Dagger and Shield can no longer be crafted, Flint ones replace them in chests and on mobs
-  * New "Sharp Rocks" advancement (obtain Flint), "In the Beginning" is now "Flintknapper" (obtain a Flint tool)
   * Golden tools, Dagger and Shield are now forged from Flint ones instead of Wooden ones
   * Added the Flint Repair Kit, crafted from a single Flint
+* Reworked the early game advancements
 * Fixed Copper equipment and Copper Nugget recipes not being unlocked in the recipe book
 
 # 5.18.10.0

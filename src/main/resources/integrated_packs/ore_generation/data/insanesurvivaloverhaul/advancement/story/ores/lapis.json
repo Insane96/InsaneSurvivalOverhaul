@@ -12,21 +12,15 @@
         "frame": "task",
         "show_toast": true,
         "announce_to_chat": true,
-        "hidden": false
+        "hidden": true
     },
-    "parent": "minecraft:story/iron_tools",
+    "parent": "insanesurvivaloverhaul:story/copper_tools",
     "criteria": {
         "lapis": {
-            "trigger": "minecraft:inventory_changed",
+            "trigger": "insanesurvivaloverhaul:mined_blocks",
             "conditions": {
-                "items": [
-                    {
-                        "items": "minecraft:lapis_lazuli",
-                        "count": {
-                            "min": 64
-                        }
-                    }
-                ]
+                "blocks": "#c:ores/lapis",
+                "count": 32
             }
         }
     },
