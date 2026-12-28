@@ -1,5 +1,5 @@
 {
-	"left_ingredient": "minecraft:wooden_shovel",
+	"left_ingredient": "insanesurvivaloverhaul:flint_shovel",
 	"right_ingredient": {
 		"id": "minecraft:gold_ingot",
 		"count": 1

@@ -1,5 +1,5 @@
 {
-	"left_ingredient": "minecraft:wooden_hoe",
+	"left_ingredient": "insanesurvivaloverhaul:flint_hoe",
 	"right_ingredient": {
 		"id": "minecraft:gold_ingot",
 		"count": 2

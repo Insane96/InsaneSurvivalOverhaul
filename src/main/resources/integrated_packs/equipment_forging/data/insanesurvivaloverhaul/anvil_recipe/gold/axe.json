@@ -1,5 +1,5 @@
 {
-	"left_ingredient": "minecraft:wooden_axe",
+	"left_ingredient": "insanesurvivaloverhaul:flint_axe",
 	"right_ingredient": {
 		"id": "minecraft:gold_ingot",
 		"count": 3

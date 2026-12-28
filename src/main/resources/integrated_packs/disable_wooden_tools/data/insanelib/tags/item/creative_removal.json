@@ -1,0 +1,14 @@
+{
+    "values": [
+        "minecraft:wooden_pickaxe",
+        "minecraft:wooden_axe",
+        "minecraft:wooden_shovel",
+        "minecraft:wooden_sword",
+        "minecraft:wooden_hoe",
+        "insanesurvivaloverhaul:wooden_dagger",
+        {
+            "id": "shieldsplus:wooden_shield",
+            "required": false
+        }
+    ]
+}

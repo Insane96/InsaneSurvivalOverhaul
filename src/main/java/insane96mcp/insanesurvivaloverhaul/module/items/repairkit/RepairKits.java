@@ -64,6 +64,8 @@ public class RepairKits extends Feature {
             RepairKitMaterial.of("copper_ingot", Items.FLINT, Tags.Items.INGOTS_COPPER, Tags.Items.INGOTS_COPPER, 13723717),
             RepairKitMaterial.of("chain", Items.AMETHYST_SHARD, Items.CHAIN, 10395294),
             RepairKitMaterial.of("planks", Items.FLINT, ItemTags.PLANKS, ItemTags.PLANKS, 12096607),
+            //Flint is both the binder and the material, so this kit is crafted from a single Flint
+            RepairKitMaterial.of("flint", Items.FLINT, Items.FLINT, 0x565656),
             //Disabled by the Disable Stone Tools pack
             RepairKitMaterial.of("stone", Items.FLINT, ItemTags.STONE_TOOL_MATERIALS, ItemTags.STONE_TOOL_MATERIALS, 0x8A8A8A),
             RepairKitMaterial.of("leather", Items.FLINT, Items.LEATHER, 0xA06540),

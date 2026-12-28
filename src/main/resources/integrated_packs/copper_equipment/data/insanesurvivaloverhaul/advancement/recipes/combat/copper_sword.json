@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:copper_equipment/sword"
+        "recipe": "insanesurvivaloverhaul:copper_equipment/sword"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:copper_equipment/sword"
+      "insanesurvivaloverhaul:copper_equipment/sword"
     ]
   },
   "sends_telemetry_event": false

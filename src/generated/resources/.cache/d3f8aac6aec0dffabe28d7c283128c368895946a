@@ -1,14 +1,16 @@
-// 1.21.1	2026-12-25T10:57:43.7291501	Tags for minecraft:item mod id insanesurvivaloverhaul
+// 1.21.1	2026-12-28T11:45:42.3010453	Tags for minecraft:item mod id insanesurvivaloverhaul
 eafef6758f2e2535828471f2be608627913b243e data/experiencetweaks/tags/item/repairable_with_amethyst.json
 ccd323b7096bbb920e167cf39f3da5cad4f5fe03 data/insanelib/tags/item/equipment/armor/copper.json
 d80fe6175a30bcd6c9e64ff6c2a104d9749fda62 data/insanelib/tags/item/equipment/tools/copper.json
+7e1f3c3fb126e74cf22ecc9ad86dfe6d6ece655e data/insanelib/tags/item/equipment/tools/wooden.json
 5e5a03b6689c60ae7faf715ff56a52f7b863b72a data/insanelib/tags/item/equipment/weapons/copper.json
 9aa430bfa457fc4aeb5a996bd48ddf1ce04a8b98 data/insanelib/tags/item/equipment/weapons/diamond.json
 8873ace011038d7b7d3916c849ee7d5c5362fad4 data/insanelib/tags/item/equipment/weapons/golden.json
 cc134355e628b37d04523c012ecbfe686ed542fb data/insanelib/tags/item/equipment/weapons/iron.json
 1634bb2a998be002d916cbb7997fa9ea0bb2992b data/insanelib/tags/item/equipment/weapons/netherite.json
 fb233f5387b387e8f231cd2bcad26a538ade8a9b data/insanelib/tags/item/equipment/weapons/stone.json
-93f30edb9f18f76c3e8eb97d30cf9c74a623c226 data/insanelib/tags/item/equipment/weapons/wooden.json
+4ff66db604c62f320081ca28e5feb00d59a46e3d data/insanelib/tags/item/equipment/weapons/wooden.json
+af882784be01d2d638d22e5e1a365b8061a23f41 data/insanelib/tags/item/equipment/wooden.json
 6c819db7033f1b53aba70574bfc5dd88d4076475 data/insanelib/tags/item/has_tooltip.json
 a36b18e9a3641bc6b08f99ba1b4bf0f3cc554d45 data/insanesurvivaloverhaul/tags/item/chicken_food_items.json
 ba9125aa546790a0582445879c658b228dbb763c data/insanesurvivaloverhaul/tags/item/combat/attack_sounds/axe.json
@@ -17,7 +19,7 @@ bdb4053d28def340c591bb6cd77b677cfe510db6 data/insanesurvivaloverhaul/tags/item/c
 aeabafca98d6ae16593ea4a6d2db5775e7c8dcca data/insanesurvivaloverhaul/tags/item/combat/attack_sounds/sword.json
 b934a338986462a64332586d5d100de6c232aa15 data/insanesurvivaloverhaul/tags/item/complex_foods.json
 1d06a2ee122e3edcd98600fe98e131c26392d4bf data/insanesurvivaloverhaul/tags/item/coral_blocks.json
-da53fa4f7b47eeabbffbf165c6da17e2ddf4cb02 data/insanesurvivaloverhaul/tags/item/daggers.json
+54d9aac6ea6133146b1a88251aee97793b9ebf07 data/insanesurvivaloverhaul/tags/item/daggers.json
 2b25e503a245198165b5f80ed0e325dddcb23959 data/insanesurvivaloverhaul/tags/item/drinking_foods.json
 35669d9a1745444aaa7f92f4bc601069ea42ae6e data/insanesurvivaloverhaul/tags/item/dyed_terracotta.json
 3c136ad71b9cc1a962b06ab779e09369ea8e25a9 data/insanesurvivaloverhaul/tags/item/echo_pillar_catalyst.json
@@ -43,10 +45,10 @@ cd5800ed49fc5b0c8ea29ea2ef55dc7b98f3808b data/insanesurvivaloverhaul/tags/item/z
 af12d9d618ae94f1aa7ae30844372aa4587417a2 data/itemblockinfohud/tags/item/biome.json
 260a18a9fb4f37dcf8a1abdf71ba30de159ad1a3 data/itemblockinfohud/tags/item/searchable_containers.json
 92378dd4456942cf63f6914b781e08d5a5ad2952 data/minecraft/tags/item/arrows.json
-aa78a9c190fd626f2cb08a2f04dbb0ed3ba97155 data/minecraft/tags/item/axes.json
+6aaed9cb76da9515b845cff436191042191a8694 data/minecraft/tags/item/axes.json
 c95919a27e2f4a9b5d363df28d15a2cdb0a8dc10 data/minecraft/tags/item/chest_armor.json
 21ac80d4248a36f6f1e5a773780983d58464cf0d data/minecraft/tags/item/enchantable/bow.json
-2942868ab60fdbc429d21f3c11908149995a2ba8 data/minecraft/tags/item/enchantable/durability.json
+36d6d6d2189a1cbb68f34211e10a87a37e5c2d20 data/minecraft/tags/item/enchantable/durability.json
 f8727141baa128e5f26d52777c3b703bac31ee24 data/minecraft/tags/item/enchantable/fire_aspect.json
 f8727141baa128e5f26d52777c3b703bac31ee24 data/minecraft/tags/item/enchantable/sharp_weapon.json
 f8727141baa128e5f26d52777c3b703bac31ee24 data/minecraft/tags/item/enchantable/sword.json
@@ -54,12 +56,13 @@ f8727141baa128e5f26d52777c3b703bac31ee24 data/minecraft/tags/item/enchantable/we
 a13f9b819773737709da6158672b74d01bd060bb data/minecraft/tags/item/flowers.json
 79fbd92e305933ea202ee13ba46591c19a270de0 data/minecraft/tags/item/foot_armor.json
 5d85bdfac3e802c7c5c2d2ab22269a571104f231 data/minecraft/tags/item/head_armor.json
-2f2b1b2f37b5d28e6d87bebcc5792fb46a8b5787 data/minecraft/tags/item/hoes.json
+e0937eb0bf02e2078139162b8d91a3c9425e65f8 data/minecraft/tags/item/hoes.json
 921c7461faa2d019247312530348af61b978a1ab data/minecraft/tags/item/leg_armor.json
-2d827b69e1cbd8257b87bce6cbe48fbf417919f7 data/minecraft/tags/item/pickaxes.json
-e25a46b3b2eabaf5b7b3ffa959cd21f37f4b32c3 data/minecraft/tags/item/shovels.json
-bea30ba6bd0c7ca53e79f94febfeacd660cd8fc7 data/minecraft/tags/item/swords.json
+bd3e3856ab0d3ae9663905b24e4e7a0d2573f031 data/minecraft/tags/item/pickaxes.json
+07289b79d5191d4ad6609ffb100169aff996834d data/minecraft/tags/item/shovels.json
+445cd773aa06f9465d75d9e7b36e450fcdc85a39 data/minecraft/tags/item/swords.json
 21ac80d4248a36f6f1e5a773780983d58464cf0d data/runeenchanting/tags/item/ranged_weapons.json
 21ac80d4248a36f6f1e5a773780983d58464cf0d data/runeenchanting/tags/item/rune_applicable_to/luck.json
 21ac80d4248a36f6f1e5a773780983d58464cf0d data/runeenchanting/tags/item/rune_applicable_to/telekinesis.json
 f8727141baa128e5f26d52777c3b703bac31ee24 data/runeenchanting/tags/item/weapons.json
+af882784be01d2d638d22e5e1a365b8061a23f41 data/shieldsplus/tags/item/enchantable/shields.json

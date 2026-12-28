@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:copper_equipment/shovel"
+        "recipe": "insanesurvivaloverhaul:copper_equipment/shovel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:copper_equipment/shovel"
+      "insanesurvivaloverhaul:copper_equipment/shovel"
     ]
   },
   "sends_telemetry_event": false

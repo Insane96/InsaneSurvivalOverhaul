@@ -1,6 +1,7 @@
 {
     "values": [
         "minecraft:wooden_hoe",
+        "insanesurvivaloverhaul:flint_hoe",
         "insanesurvivaloverhaul:copper_hoe",
         "minecraft:iron_hoe"
     ]

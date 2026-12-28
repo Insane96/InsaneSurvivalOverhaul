@@ -1,0 +1,21 @@
+{
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "f": {
+            "item": "minecraft:flint"
+          },
+          "s": {
+            "item": "minecraft:stick"
+          }
+        },
+        "pattern": [
+          "ff",
+          " s",
+          " s"
+        ],
+        "result": {
+          "id": "insanesurvivaloverhaul:flint_hoe"
+        },
+        "show_notification": true
+      }

@@ -5,7 +5,7 @@
 			"modid": "shieldsplus"
 		}
 	],
-	"left_ingredient": "shieldsplus:wooden_shield",
+	"left_ingredient": "insanesurvivaloverhaul:flint_shield",
 	"right_ingredient": {
 		"id": "minecraft:gold_ingot",
 		"count": 4

@@ -1,0 +1,11 @@
+{
+    "replace": false,
+    "entries": [
+        "insanesurvivaloverhaul:replace_wooden_pickaxe_with_flint",
+        "insanesurvivaloverhaul:replace_wooden_axe_with_flint",
+        "insanesurvivaloverhaul:replace_wooden_shovel_with_flint",
+        "insanesurvivaloverhaul:replace_wooden_sword_with_flint",
+        "insanesurvivaloverhaul:replace_wooden_hoe_with_flint",
+        "insanesurvivaloverhaul:replace_wooden_dagger_with_flint"
+    ]
+}

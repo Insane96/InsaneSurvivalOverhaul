@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:copper_equipment/nugget"
+        "recipe": "insanesurvivaloverhaul:copper_equipment/nugget"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:copper_equipment/nugget"
+      "insanesurvivaloverhaul:copper_equipment/nugget"
     ]
   },
   "sends_telemetry_event": false

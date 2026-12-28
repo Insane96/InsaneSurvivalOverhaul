@@ -170,6 +170,13 @@ public class ISORecipeProvider extends RecipeProvider {
                 .define('S', Items.STICK)
                 .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
                 .save(daggerOutput);
+        new ShapedRecipeBuilder(RecipeCategory.COMBAT, DaggerEquipment.FLINT_DAGGER.get(), 1)
+                .pattern("I ")
+                .pattern(" S")
+                .define('I', Items.FLINT)
+                .define('S', Items.STICK)
+                .unlockedBy("has_flint", has(Items.FLINT))
+                .save(daggerOutput);
         netheriteSmithing(daggerOutput, DaggerEquipment.DIAMOND_DAGGER.get(), RecipeCategory.COMBAT, DaggerEquipment.NETHERITE_DAGGER.get());
 
         RecipeOutput repairKitOutput = recipeOutput.withConditions(new FeatureEnabledCondition("Repair Kits"));
@@ -240,14 +247,16 @@ public class ISORecipeProvider extends RecipeProvider {
     }
 
     /**
-     * A repair kit is crafted from a binder (amethyst shard for metals, flint for copper and non-metals) plus its target material; the resulting stack carries
+     * A repair kit is crafted from a binder (amethyst shard for metals, flint for copper and non-metals) plus its target material (only the material if it's the binder itself); the resulting stack carries
      * the material's id in its {@link ISORegistries#REPAIR_KIT_MATERIAL} component and a tint color in its
      * {@link ISORegistries#REPAIR_KIT_COLOR} component.
      */
     private static void repairKit(RecipeOutput recipeOutput, String materialName, ItemLike binder, ItemLike ingredient, ObjTag<Item> material, int color, @Nullable Double materialRatio, @Nullable Double maxRepair) {
-        new ShapelessRecipeBuilder(RecipeCategory.TOOLS, RepairKits.of(material, color, materialRatio, maxRepair))
-                .requires(binder)
-                .requires(ingredient)
+        ShapelessRecipeBuilder builder = new ShapelessRecipeBuilder(RecipeCategory.TOOLS, RepairKits.of(material, color, materialRatio, maxRepair));
+        //When the material is the binder itself (e.g. Flint) the kit is crafted from that single item
+        if (binder.asItem() != ingredient.asItem())
+            builder.requires(binder);
+        builder.requires(ingredient)
                 .unlockedBy("has_" + materialName, has(ingredient))
                 .save(recipeOutput, InsaneSO.id("repair_kit/from_" + materialName));
     }

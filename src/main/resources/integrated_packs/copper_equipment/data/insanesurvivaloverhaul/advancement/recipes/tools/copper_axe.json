@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:copper_equipment/axe"
+        "recipe": "insanesurvivaloverhaul:copper_equipment/axe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:copper_equipment/axe"
+      "insanesurvivaloverhaul:copper_equipment/axe"
     ]
   },
   "sends_telemetry_event": false

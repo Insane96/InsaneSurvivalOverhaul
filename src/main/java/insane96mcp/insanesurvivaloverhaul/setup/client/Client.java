@@ -12,6 +12,9 @@ import insane96mcp.insanesurvivaloverhaul.module.farming.bonemeal.BoneMeal;
 import insane96mcp.insanesurvivaloverhaul.module.farming.crops.Crops;
 import insane96mcp.insanesurvivaloverhaul.module.hungerhealth.fooddrinks.FoodDrinks;
 import insane96mcp.insanesurvivaloverhaul.module.items.CopperEquipment;
+import insane96mcp.insanesurvivaloverhaul.module.items.flintequipment.FlintEquipment;
+import insane96mcp.insanesurvivaloverhaul.module.items.flintequipment.FlintShieldIntegration;
+import insane96mcp.insanesurvivaloverhaul.setup.ModIds;
 import insane96mcp.insanesurvivaloverhaul.module.items.dagger.DaggerEquipment;
 import insane96mcp.insanesurvivaloverhaul.module.items.explosivebarrel.ExplosiveBarrel;
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.ClientPouchTooltip;
@@ -48,6 +51,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.common.util.AttributeUtil;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
 import java.util.ArrayList;
@@ -79,6 +83,12 @@ public class Client {
                 addAfter(event, Items.WOODEN_HOE, CopperEquipment.AXE);
                 addAfter(event, Items.WOODEN_HOE, CopperEquipment.PICKAXE);
                 addAfter(event, Items.WOODEN_HOE, CopperEquipment.SHOVEL);
+            }
+            if (Feature.isEnabled(FlintEquipment.class)) {
+                addAfter(event, Items.WOODEN_HOE, FlintEquipment.HOE);
+                addAfter(event, Items.WOODEN_HOE, FlintEquipment.AXE);
+                addAfter(event, Items.WOODEN_HOE, FlintEquipment.PICKAXE);
+                addAfter(event, Items.WOODEN_HOE, FlintEquipment.SHOVEL);
             }
             if (Feature.isEnabled(CoalFire.class)) {
                 addBefore(event, Items.FLINT_AND_STEEL, CoalFire.FIRESTARTER);
@@ -126,6 +136,12 @@ public class Client {
                 addAfter(event, Items.LEATHER_BOOTS, CopperEquipment.CHESTPLATE);
                 addAfter(event, Items.LEATHER_BOOTS, CopperEquipment.HELMET);
             }
+            if (Feature.isEnabled(FlintEquipment.class)) {
+                addAfter(event, Items.WOODEN_SWORD, FlintEquipment.SWORD);
+                addAfter(event, Items.WOODEN_AXE, FlintEquipment.AXE);
+                if (ModList.get().isLoaded(ModIds.SHIELDS_PLUS))
+                    FlintShieldIntegration.addToCreativeTab(event);
+            }
             if (Feature.isEnabled(DaggerEquipment.class)) {
                 addAfter(event, Items.NETHERITE_SWORD, DaggerEquipment.WOODEN_DAGGER);
                 addAfter(event, DaggerEquipment.WOODEN_DAGGER.get(), DaggerEquipment.STONE_DAGGER);
@@ -134,6 +150,7 @@ public class Client {
                 addAfter(event, DaggerEquipment.GOLDEN_DAGGER.get(), DaggerEquipment.DIAMOND_DAGGER);
                 addAfter(event, DaggerEquipment.DIAMOND_DAGGER.get(), DaggerEquipment.NETHERITE_DAGGER);
                 addAfter(event, DaggerEquipment.STONE_DAGGER.get(), DaggerEquipment.COPPER_DAGGER);
+                addAfter(event, DaggerEquipment.WOODEN_DAGGER.get(), DaggerEquipment.FLINT_DAGGER);
             }
             if (Feature.isEnabled(Bows.class)) {
                 addAfter(event, Items.BOW, Bows.SHORTBOW);

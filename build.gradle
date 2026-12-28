@@ -102,6 +102,7 @@ dependencies {
     implementation "maven.modrinth:jade:15.10.6+neoforge"
     implementation "maven.modrinth:puzzles-lib:21.1.60"
     implementation "maven.modrinth:universal-bone-meal:v21.1.0-1.21.1-NeoForge"
+    implementation "maven.modrinth:shieldsplus:2.5.0.0"
 
     compileOnly "maven.modrinth:quark:4.1-489"
     compileOnly "maven.modrinth:zeta:1.1-41"

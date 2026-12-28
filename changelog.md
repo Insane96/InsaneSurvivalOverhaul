@@ -1,8 +1,14 @@
 # Upcoming
-* Simplified early game
+* Simplified early game coal and fire
   * The Firestarter is now made with 2 Flint (no more Iron Ingot) and breaks after a single use
   * Removed lighting fires with a Flint in each hand, craft a Firestarter instead
   * Campfires and Soul Campfires now drop themselves when broken, instead of Charcoal or Soul Soil
+* Added Flint tools, Dagger and Shield (with Shields+), with the same stats as Wooden ones
+  * Wooden tools, Dagger and Shield can no longer be crafted, Flint ones replace them in chests and on mobs
+  * New "Sharp Rocks" advancement (obtain Flint), "In the Beginning" is now "Flintknapper" (obtain a Flint tool)
+  * Golden tools, Dagger and Shield are now forged from Flint ones instead of Wooden ones
+  * Added the Flint Repair Kit, crafted from a single Flint
+* Fixed Copper equipment and Copper Nugget recipes not being unlocked in the recipe book
 
 # 5.18.10.0
 * EMI can now fill the Anvil with the ingredients of anvil recipes ("+" button), and shows the craftable ones in the Craftables sidebar while the Anvil is open

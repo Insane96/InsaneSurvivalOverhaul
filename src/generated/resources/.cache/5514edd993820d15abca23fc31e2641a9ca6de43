@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-22T15:47:10.276248	Item Models: insanesurvivaloverhaul
+// 1.21.1	2026-12-28T11:45:42.3120434	Item Models: insanesurvivaloverhaul
 4de87cd756d603f823dd5d0569307e01db018c9a assets/insanesurvivaloverhaul/models/item/apple_pie.json
 0b7b3934507ba3180fc1b13b5f466fec26172397 assets/insanesurvivaloverhaul/models/item/burnt_log.json
 92a1f1b3c5712f08d8ce52182c55d106f387a021 assets/insanesurvivaloverhaul/models/item/carrot_seeds.json
@@ -67,6 +67,13 @@ dce9fb69a2ca18fb4c0ed42073d50830ef5c0f45 assets/insanesurvivaloverhaul/models/it
 fa53924661dc1835f7caf10c53b358bc25869a52 assets/insanesurvivaloverhaul/models/item/explosive_arrow.json
 44c780dd055437bcd5dbb7de709485fb7b19446d assets/insanesurvivaloverhaul/models/item/explosive_barrel.json
 97ae78e112bee2325081706d3ee9b7947fa8470b assets/insanesurvivaloverhaul/models/item/firestarter.json
+8821128b5964d2ce53ea91b49c0a2cacf81b76bd assets/insanesurvivaloverhaul/models/item/flint_axe.json
+d70eaf3a5d04079cd2f41168b3e917c74a2d7579 assets/insanesurvivaloverhaul/models/item/flint_dagger.json
+36a6ff92edd1a0a686e66ba1b57932db11e58aed assets/insanesurvivaloverhaul/models/item/flint_hoe.json
+bf95ca232e2fc0d01f37c72b60870eb9535dce4c assets/insanesurvivaloverhaul/models/item/flint_pickaxe.json
+313300a16ea7cc01a54c0ec8099ea9bf05edd0ac assets/insanesurvivaloverhaul/models/item/flint_shield.json
+45eac8bc9075554473a8c95192a5ee94999cf2f8 assets/insanesurvivaloverhaul/models/item/flint_shovel.json
+8e9b5aec03d9b7f1871f17df4c7e69d7a696264f assets/insanesurvivaloverhaul/models/item/flint_sword.json
 da13b18428ab3a29ebc71851f621cdb02efce03f assets/insanesurvivaloverhaul/models/item/fungi_stew.json
 0450ece119b616df9fbee0101ae3644afaea64b1 assets/insanesurvivaloverhaul/models/item/glow_block.json
 6eec4466799e39e47c51d7e174b76891c8db3fea assets/insanesurvivaloverhaul/models/item/golden_dagger.json

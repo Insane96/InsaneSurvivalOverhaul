@@ -1,6 +1,10 @@
 {
   "values": [
     "#insanesurvivaloverhaul:daggers",
-    "insanesurvivaloverhaul:shortbow"
+    "insanesurvivaloverhaul:shortbow",
+    {
+      "id": "insanesurvivaloverhaul:flint_shield",
+      "required": false
+    }
   ]
 }

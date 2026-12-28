@@ -9,6 +9,7 @@ import insane96mcp.insanesurvivaloverhaul.module.combat.fletching.FletchingFeatu
 import insane96mcp.insanesurvivaloverhaul.module.farming.crops.Crops;
 import insane96mcp.insanesurvivaloverhaul.module.hungerhealth.fooddrinks.FoodDrinks;
 import insane96mcp.insanesurvivaloverhaul.module.items.CopperEquipment;
+import insane96mcp.insanesurvivaloverhaul.module.items.flintequipment.FlintEquipment;
 import insane96mcp.insanesurvivaloverhaul.module.items.WorldImmuneItems;
 import insane96mcp.insanesurvivaloverhaul.module.items.dagger.DaggerEquipment;
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
@@ -58,11 +59,11 @@ public class ISOItemTagsProvider extends ItemTagsProvider {
         //Vanilla
         tag(ItemTags.FLOWERS)
                 .add(CyanFlower.FLOWER.item().get());
-        tag(ItemTags.PICKAXES).add(CopperEquipment.PICKAXE.get());
-        tag(ItemTags.AXES).add(CopperEquipment.AXE.get());
-        tag(ItemTags.SHOVELS).add(CopperEquipment.SHOVEL.get());
-        tag(ItemTags.SWORDS).add(CopperEquipment.SWORD.get());
-        tag(ItemTags.HOES).add(CopperEquipment.HOE.get());
+        tag(ItemTags.PICKAXES).add(CopperEquipment.PICKAXE.get(), FlintEquipment.PICKAXE.get());
+        tag(ItemTags.AXES).add(CopperEquipment.AXE.get(), FlintEquipment.AXE.get());
+        tag(ItemTags.SHOVELS).add(CopperEquipment.SHOVEL.get(), FlintEquipment.SHOVEL.get());
+        tag(ItemTags.SWORDS).add(CopperEquipment.SWORD.get(), FlintEquipment.SWORD.get());
+        tag(ItemTags.HOES).add(CopperEquipment.HOE.get(), FlintEquipment.HOE.get());
 
         tag(ItemTags.HEAD_ARMOR).add(CopperEquipment.HELMET.get());
         tag(ItemTags.CHEST_ARMOR).add(CopperEquipment.CHESTPLATE.get());
@@ -70,11 +71,15 @@ public class ISOItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.FOOT_ARMOR).add(CopperEquipment.BOOTS.get());
 
         tag(DAGGERS)
-                .add(DaggerEquipment.WOODEN_DAGGER.get(), DaggerEquipment.STONE_DAGGER.get(), DaggerEquipment.IRON_DAGGER.get(), DaggerEquipment.GOLDEN_DAGGER.get(), DaggerEquipment.DIAMOND_DAGGER.get(), DaggerEquipment.NETHERITE_DAGGER.get(), DaggerEquipment.COPPER_DAGGER.get());
+                .add(DaggerEquipment.WOODEN_DAGGER.get(), DaggerEquipment.STONE_DAGGER.get(), DaggerEquipment.IRON_DAGGER.get(), DaggerEquipment.GOLDEN_DAGGER.get(), DaggerEquipment.DIAMOND_DAGGER.get(), DaggerEquipment.NETHERITE_DAGGER.get(), DaggerEquipment.COPPER_DAGGER.get(), DaggerEquipment.FLINT_DAGGER.get());
         tag(ItemTags.WEAPON_ENCHANTABLE).addTag(DAGGERS);
         tag(ItemTags.SHARP_WEAPON_ENCHANTABLE).addTag(DAGGERS);
         //InsaneLib's material equipment tags (e.g. used by Rune Enchanting's per-material sockets)
         tag(ILTags.Items.EQUIPMENT_WEAPONS_WOODEN).add(DaggerEquipment.WOODEN_DAGGER.get());
+        //Flint equipment is 1:1 with wooden equipment, so it's in the wooden tags (e.g. same Rune Enchanting sockets)
+        tag(ILTags.Items.EQUIPMENT_WEAPONS_WOODEN).add(FlintEquipment.SWORD.get(), DaggerEquipment.FLINT_DAGGER.get());
+        tag(ILTags.Items.EQUIPMENT_TOOLS_WOODEN).add(FlintEquipment.PICKAXE.get(), FlintEquipment.AXE.get(), FlintEquipment.SHOVEL.get(), FlintEquipment.HOE.get());
+        tag(ILTags.Items.EQUIPMENT_WOODEN).addOptional(FlintEquipment.SHIELD_ID);
         tag(ILTags.Items.EQUIPMENT_WEAPONS_STONE).add(DaggerEquipment.STONE_DAGGER.get());
         tag(ILTags.Items.EQUIPMENT_WEAPONS_COPPER).add(CopperEquipment.SWORD.get(), DaggerEquipment.COPPER_DAGGER.get());
         //InsaneLib lists the minecraft: copper ids, which only alias to ISO's items when no other mod (e.g. Vanilla Backport) registers them
@@ -204,6 +209,12 @@ public class ISOItemTagsProvider extends ItemTagsProvider {
         //The Amethyst Repair pack's tag is an explicit list of metal equipment, so the metal daggers must be added here.
         tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("experiencetweaks", "repairable_with_amethyst")))
                 .add(DaggerEquipment.COPPER_DAGGER.get(), DaggerEquipment.IRON_DAGGER.get(), DaggerEquipment.GOLDEN_DAGGER.get(), DaggerEquipment.DIAMOND_DAGGER.get(), DaggerEquipment.NETHERITE_DAGGER.get());
+
+        //Shields+ integration (the Flint Shield is registered only if the mod is installed)
+        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("shieldsplus", "enchantable/shields")))
+                .addOptional(FlintEquipment.SHIELD_ID);
+        tag(ItemTags.DURABILITY_ENCHANTABLE)
+                .addOptional(FlintEquipment.SHIELD_ID);
 
         //Item & Block Info Hud integration (only relevant if the mod is installed, harmless otherwise)
         tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("itemblockinfohud", "biome")))

@@ -1,0 +1,6 @@
+{
+    "type": "insanelib:replace_loot",
+    "conditions": [],
+    "item_to_replace": "insanesurvivaloverhaul:wooden_dagger",
+    "new_item": "insanesurvivaloverhaul:flint_dagger"
+}

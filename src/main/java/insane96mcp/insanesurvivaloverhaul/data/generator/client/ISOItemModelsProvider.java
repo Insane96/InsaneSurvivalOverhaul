@@ -8,6 +8,7 @@ import insane96mcp.insanesurvivaloverhaul.module.farming.bonemeal.BoneMeal;
 import insane96mcp.insanesurvivaloverhaul.module.farming.crops.Crops;
 import insane96mcp.insanesurvivaloverhaul.module.hungerhealth.fooddrinks.FoodDrinks;
 import insane96mcp.insanesurvivaloverhaul.module.items.CopperEquipment;
+import insane96mcp.insanesurvivaloverhaul.module.items.flintequipment.FlintEquipment;
 import insane96mcp.insanesurvivaloverhaul.module.items.dagger.DaggerEquipment;
 import insane96mcp.insanesurvivaloverhaul.module.items.explosivebarrel.ExplosiveBarrel;
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
@@ -76,6 +77,13 @@ public class ISOItemModelsProvider extends ItemModelProvider {
 
         basicItem(CopperEquipment.NUGGET.get());
 
+        handHeld(FlintEquipment.AXE.get());
+        handHeld(FlintEquipment.PICKAXE.get());
+        handHeld(FlintEquipment.SHOVEL.get());
+        handHeld(FlintEquipment.HOE.get());
+        handHeld(FlintEquipment.SWORD.get());
+        shield(FlintEquipment.SHIELD_ID);
+
         daggerParent();
         dagger(DaggerEquipment.WOODEN_DAGGER.get());
         dagger(DaggerEquipment.STONE_DAGGER.get());
@@ -84,6 +92,7 @@ public class ISOItemModelsProvider extends ItemModelProvider {
         dagger(DaggerEquipment.DIAMOND_DAGGER.get());
         dagger(DaggerEquipment.NETHERITE_DAGGER.get());
         dagger(DaggerEquipment.COPPER_DAGGER.get());
+        dagger(DaggerEquipment.FLINT_DAGGER.get());
 
         basicItem(UnfairOneShot.HALF_HEART_TEXTURE.get());
 

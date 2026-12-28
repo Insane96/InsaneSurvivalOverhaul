@@ -40,6 +40,7 @@ import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKitRepair
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKits;
 import insane96mcp.insanesurvivaloverhaul.module.items.shulkerboxes.ShulkerBoxesCommon;
 import insane96mcp.insanesurvivaloverhaul.module.items.stonetoolsgone.StoneToolsGoneCommon;
+import insane96mcp.insanesurvivaloverhaul.module.items.woodentoolsgone.WoodenToolsGoneCommon;
 import insane96mcp.insanesurvivaloverhaul.module.mining.BreakSlabHalves;
 import insane96mcp.insanesurvivaloverhaul.module.mining.MaterialsAndOresCommon;
 import insane96mcp.insanesurvivaloverhaul.module.mining.ShovelsRemoveSnowLayers;
@@ -231,7 +232,9 @@ public class ISOEmiPlugin implements EmiPlugin {
 			addInfo(registry, EmiIngredient.of(List.of(EmiIngredient.of(ISOItemTagsProvider.WOODEN_HAND_EQUIPMENT), EmiIngredient.of(EcologicWood.WOODEN_SHIELD))), "wooden_equipment", "wooden_equipment");
 		boolean oreGeneration = MaterialsAndOresCommon.oreGenerationDataPack();
 		addInfo(registry, emiIngredientOf(Items.COPPER_ORE, Items.DEEPSLATE_COPPER_ORE), "copper_ore",
-				Feature.isEnabled(StoneToolsGoneCommon.class) && StoneToolsGoneCommon.dataPack && !Packs.disableAllDataPacks ? "copper_ore" : null,
+				Feature.isEnabled(StoneToolsGoneCommon.class) && StoneToolsGoneCommon.dataPack && !Packs.disableAllDataPacks
+						? (WoodenToolsGoneCommon.isDataPackEnabled() ? "copper_ore.flint" : "copper_ore")
+						: null,
 				oreGeneration ? "copper_ore.bigger_veins" : null);
 		if (oreGeneration) {
 			addInfo(registry, emiIngredientOf(Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE), "iron_ore", "iron_ore.bigger_veins");

@@ -1,0 +1,9 @@
+{
+  "item_to_repair": "insanesurvivaloverhaul:flint_dagger",
+  "repair": [
+    {
+      "repair_material": "minecraft:flint",
+      "amount": 0.75
+    }
+  ]
+}

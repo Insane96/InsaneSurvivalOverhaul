@@ -1,0 +1,6 @@
+{
+  "parent": "insanesurvivaloverhaul:item/dagger",
+  "textures": {
+    "layer0": "insanesurvivaloverhaul:item/flint_dagger"
+  }
+}

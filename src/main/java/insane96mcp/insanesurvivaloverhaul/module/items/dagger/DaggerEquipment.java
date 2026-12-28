@@ -4,6 +4,7 @@ import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
 import insane96mcp.insanesurvivaloverhaul.module.ISOModules;
 import insane96mcp.insanesurvivaloverhaul.module.items.CopperEquipment;
+import insane96mcp.insanesurvivaloverhaul.module.items.flintequipment.FlintEquipment;
 import insane96mcp.insanesurvivaloverhaul.setup.ISORegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tiers;
@@ -35,5 +36,8 @@ public class DaggerEquipment extends Feature {
 	);
 	public static final DeferredHolder<Item, DaggerItem> COPPER_DAGGER = ISORegistries.ITEMS.register(
 			"copper_dagger", () -> new DaggerItem(CopperEquipment.ITEM_TIER, new Item.Properties().attributes(DaggerItem.createDaggerAttributes(CopperEquipment.ITEM_TIER, ATTACK_SPEED, ENTITY_REACH)))
+	);
+	public static final DeferredHolder<Item, DaggerItem> FLINT_DAGGER = ISORegistries.ITEMS.register(
+			"flint_dagger", () -> new DaggerItem(FlintEquipment.ITEM_TIER, new Item.Properties().attributes(DaggerItem.createDaggerAttributes(FlintEquipment.ITEM_TIER, ATTACK_SPEED, ENTITY_REACH)))
 	);
 }

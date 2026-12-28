@@ -1,6 +1,7 @@
 {
     "replace": false,
     "values": [
-        "insanesurvivaloverhaul:wooden_dagger"
+        "insanesurvivaloverhaul:wooden_dagger",
+        "insanesurvivaloverhaul:flint_dagger"
     ]
 }

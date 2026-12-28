@@ -2,6 +2,7 @@
     "type": "emi:info",
     "stacks": [
         "item:insanesurvivaloverhaul:wooden_dagger",
+        "item:insanesurvivaloverhaul:flint_dagger",
         "item:insanesurvivaloverhaul:stone_dagger",
         "item:insanesurvivaloverhaul:copper_dagger",
         "item:insanesurvivaloverhaul:iron_dagger",

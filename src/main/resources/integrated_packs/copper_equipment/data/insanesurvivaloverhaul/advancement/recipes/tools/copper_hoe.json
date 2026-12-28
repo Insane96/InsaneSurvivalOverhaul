@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:copper_equipment/hoe"
+        "recipe": "insanesurvivaloverhaul:copper_equipment/hoe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:copper_equipment/hoe"
+      "insanesurvivaloverhaul:copper_equipment/hoe"
     ]
   },
   "sends_telemetry_event": false

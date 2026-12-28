@@ -1,0 +1,42 @@
+{
+    "display": {
+        "icon": {
+            "id": "insanesurvivaloverhaul:flint_pickaxe"
+        },
+        "title": {
+            "translate": "advancements.insanesurvivaloverhaul.flint_tools.title"
+        },
+        "description": {
+            "translate": "advancements.insanesurvivaloverhaul.flint_tools.description"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "parent": "insanesurvivaloverhaul:story/flint",
+    "criteria": {
+        "flint_tools": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": [
+                            "insanesurvivaloverhaul:flint_pickaxe",
+                            "insanesurvivaloverhaul:flint_axe",
+                            "insanesurvivaloverhaul:flint_shovel",
+                            "insanesurvivaloverhaul:flint_hoe",
+                            "insanesurvivaloverhaul:flint_sword"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "requirements": [
+        [
+            "flint_tools"
+        ]
+    ],
+    "sends_telemetry_event": true
+}
