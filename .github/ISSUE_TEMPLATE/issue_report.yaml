@@ -10,20 +10,22 @@ body:
         * **[Pinned Issues](/Insane96/InsaneSurvivalOverhaul/issues)**: Some commonly reported issues are pinned
         * **[The Search Bar](/Insane96/InsaneSurvivalOverhaul/issues)**: See already reported issues.
         
-        Please fill in the following template to report your issue. ISO is shorthand for Insane's Survival Overhaul.
+        Please fill in the following template to report your issue with Insane's Survival Overhaul.
 
   - type: markdown
     attributes:
       value: "## Versions"
 
-  - type: input
+  - type: dropdown
     id: minecraft-version
     attributes:
-      label: Minecraft Version
-      placeholder: "E.g.: 1.20.1"
-      description: "'Latest' is not a valid answer, write an exact version number"
+      label: "Minecraft Version"
+      options:
+        - '1.20.1'
+        - '1.21.1'
     validations:
       required: true
+
   - type: dropdown
     id: modloader
     attributes:
@@ -31,9 +33,9 @@ body:
       options:
         - 'Forge'
         - 'NeoForge'
-        - 'Fabric'
     validations:
       required: true
+
   - type: dropdown
     id: plugins
     attributes:
@@ -43,14 +45,16 @@ body:
         - 'Yes'
     validations:
       required: true
+
   - type: input
-    id: forge-version
+    id: modloader-version
     attributes:
       label: "Modloader Version"
       placeholder: "E.g.: 43.4.0"
       description: "'Latest' is not a valid answer, write an exact version number"
     validations:
       required: true
+
   - type: input
     id: lib-version
     attributes:
@@ -59,14 +63,14 @@ body:
       description: "'Latest' is not a valid answer, write an exact version number"
     validations:
       required: true
+
   - type: input
     id: mod-version
     attributes:
-      label: "ISO Version"
+      label: "Insane's Survival Overhaul Version"
       description: "'Latest' is not a valid answer, write an exact version number"
     validations:
       required: true
-
 
   - type: markdown
     attributes:
@@ -75,15 +79,15 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: Describe your issue
+      label: "Describe your issue"
     validations:
       required: true
 
   - type: input
     id: crash-report
     attributes:
-      label: Logs / Crash Report
-      description: Paste a link to the crash report, if present. Attaching latest.log and debug.log will also help. Use https://mclo.gs
+      label: "Logs / Crash Report"
+      description: "Paste a link to the crash report, if present. Attaching latest.log and debug.log will also help. Use https://mclo.gs"
     validations:
       required: true
 
@@ -92,10 +96,10 @@ body:
       value: "## Minimal Mods"
 
   - type: dropdown
-    id: just-iso
+    id: minimal-mods
     attributes:
-      label: "Reproduce the issue with just ISO"
-      description: "Test by removing all other mods besides ISO and required dependencies."
+      label: "Reproduce the issue with just Insane's Survival Overhaul or the smallest number of mods needed"
+      description: "Test by removing all other mods besides Insane's Survival Overhaul and required dependencies. If the issue doesn't happen, add back only the mods needed to make it happen."
       options:
         - 'I have not tried'
         - 'No'
@@ -106,7 +110,7 @@ body:
   - type: dropdown
     id: performance-enhancers
     attributes:
-      label: "Performance Enchancers"
+      label: "Performance Enhancers"
       description: "Test without Performance enhancers. If the mod works properly without them, report the issue to the relative performance enhancer."
       multiple: true
       options:
@@ -134,9 +138,8 @@ body:
   - type: textarea
     id: other-mods
     attributes:
-      label: Other mods
-      description: If you cannot reproduce with just ISO, list the smallest number of mods needed to reproduce this issue.
-
+      label: "Other mods"
+      description: "If you cannot reproduce with just Insane's Survival Overhaul, list the smallest number of mods needed to reproduce this issue."
 
   - type: markdown
     attributes:
