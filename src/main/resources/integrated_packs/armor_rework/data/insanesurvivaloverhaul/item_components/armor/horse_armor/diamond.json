@@ -3,6 +3,7 @@
     "priority": 1,
     "components": {
         "minecraft:max_damage": 528,
+        "minecraft:damage": 0,
         "minecraft:max_stack_size": 1,
         "minecraft:attribute_modifiers": {
             "modifiers": [

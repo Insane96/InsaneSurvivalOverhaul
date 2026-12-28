@@ -10,6 +10,7 @@
 * Reworked the early game advancements
 * A Balanced Diet no longer requires eating Golden Apples, Enchanted Golden Apples and Golden Carrots (Food Changes data pack)
 * Fixed Copper equipment and Copper Nugget recipes not being unlocked in the recipe book
+* Fixed Horse Armor not losing durability and not fitting in the Grindstone (e.g. to remove its Runes)
 
 # 5.18.10.0
 * EMI can now fill the Anvil with the ingredients of anvil recipes ("+" button), and shows the craftable ones in the Craftables sidebar while the Anvil is open
