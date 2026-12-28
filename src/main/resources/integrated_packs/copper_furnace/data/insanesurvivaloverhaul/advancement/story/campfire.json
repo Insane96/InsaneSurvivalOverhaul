@@ -14,7 +14,7 @@
 		"announce_to_chat": true,
 		"hidden": false
 	},
-	"parent": "insanesurvivaloverhaul:story/two_flints",
+	"parent": "insanesurvivaloverhaul:story/charcoal",
 	"criteria": {
 		"campfire": {
 			"trigger": "minecraft:inventory_changed",

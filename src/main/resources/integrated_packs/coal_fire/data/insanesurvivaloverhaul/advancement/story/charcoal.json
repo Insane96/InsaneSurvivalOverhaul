@@ -1,7 +1,7 @@
 {
 	"display": {
 		"icon": {
-			"id": "minecraft:charcoal"
+			"id": "insanesurvivaloverhaul:firestarter"
 		},
 		"title": {
 			"translate": "advancements.insanesurvivaloverhaul.charcoal.title"
@@ -14,7 +14,7 @@
 		"announce_to_chat": true,
 		"hidden": false
 	},
-	"parent": "insanesurvivaloverhaul:story/firestarter",
+	"parent": "minecraft:story/mine_stone",
 	"criteria": {
 		"charcoal": {
 			"trigger": "minecraft:inventory_changed",

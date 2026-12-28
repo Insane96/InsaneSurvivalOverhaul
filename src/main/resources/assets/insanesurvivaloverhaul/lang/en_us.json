@@ -311,12 +311,8 @@
 
     "insanesurvivaloverhaul:world_module": "World",
 
-    "advancements.insanesurvivaloverhaul.two_flints.title": "Spark of Genius",
-    "advancements.insanesurvivaloverhaul.two_flints.description": "Two Flint are all you need to craft a Firestarter. Burn a tree down to get Charcoal.",
-    "advancements.insanesurvivaloverhaul.charcoal.title": "Improvise and Ignite",
+    "advancements.insanesurvivaloverhaul.charcoal.title": "Spark of Genius",
     "advancements.insanesurvivaloverhaul.charcoal.description": "Coal can only be obtained with an Iron pickaxe or higher. Obtain Charcoal by burning logs, a Firestarter seems to do the job.",
-    "advancements.insanesurvivaloverhaul.firestarter.title": "Starting Fires",
-    "advancements.insanesurvivaloverhaul.firestarter.description": "Craft a Firestarter to create fire. It breaks after a single use.",
     "advancements.insanesurvivaloverhaul.campfire.title": "Early Game Furnace",
     "advancements.insanesurvivaloverhaul.campfire.description": "Furnaces require Copper now. Burn a tree to get Charcoal and craft a Campfire to smelt some basic materials in the meantime.",
     "advancements.insanesurvivaloverhaul.torch.title": "Shed Some Light",
