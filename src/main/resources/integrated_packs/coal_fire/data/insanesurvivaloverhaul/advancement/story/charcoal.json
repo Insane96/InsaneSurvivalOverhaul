@@ -14,7 +14,7 @@
 		"announce_to_chat": true,
 		"hidden": false
 	},
-	"parent": "minecraft:story/mine_stone",
+	"parent": "insanesurvivaloverhaul:story/firestarter",
 	"criteria": {
 		"charcoal": {
 			"trigger": "minecraft:inventory_changed",
