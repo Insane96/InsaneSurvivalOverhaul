@@ -1,4 +1,4 @@
-# Upcoming
+# 5.19.1.0
 * Holding a Lodestone Compass now shows on which axes you are aligned with its Lodestone, from any distance
 * Glowing Lodestones are now disabled by default
   * Old Glow Blocks still become Lodestones
