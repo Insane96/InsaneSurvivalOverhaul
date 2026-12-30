@@ -47,7 +47,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-@LoadFeature(module = ISOModules.BLOCKS, description = "Using Glow Berries on a Lodestone makes it glow, visible through walls even from far away. It keeps glowing when broken, a Water Bottle washes the glow off. Looking at a glowing Lodestone shows on which axes you are aligned with it.")
+@LoadFeature(module = ISOModules.BLOCKS, enabledByDefault = false, description = "Using Glow Berries on a Lodestone makes it glow, visible through walls even from far away. It keeps glowing when broken, a Water Bottle washes the glow off. Looking at a glowing Lodestone shows on which axes you are aligned with it.")
 public class GlowingLodestones extends Feature {
     /**
      * The old Glow Block: no longer craftable, kept so that the ones in old worlds and the ones placed from the item
@@ -133,8 +133,10 @@ public class GlowingLodestones extends Feature {
                     setGlowing(level, pos, false);
             }
         }
+        // Done even if the feature is disabled, as the old Glow Blocks aren't Lodestones (e.g. for compasses). While disabled
+        // the glow does nothing, but it's kept in case the feature is enabled again.
         Set<BlockPos> toConvert = GLOW_BLOCKS_TO_CONVERT.remove(level);
-        if (toConvert == null || !this.isEnabled())
+        if (toConvert == null)
             return;
         for (BlockPos pos : toConvert) {
             if (!level.isLoaded(pos) || !level.getBlockState(pos).is(GLOW_BLOCK.block().get()))

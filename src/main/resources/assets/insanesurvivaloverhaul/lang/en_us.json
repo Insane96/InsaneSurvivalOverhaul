@@ -517,6 +517,7 @@
     "emi.info.insanesurvivaloverhaul.solanum_neorossii": "Dropped by Wild Potatoes, which grow in Deserts. Can be placed in a Flower Pot.",
     "emi.info.insanesurvivaloverhaul.glowing_lodestones": "Use Glow Berries on a Lodestone to make it glow: it can be seen through walls, even from far away. It keeps glowing when broken, a Water Bottle washes the glow off.",
     "emi.info.insanesurvivaloverhaul.glowing_lodestones.alignment": "While you look at a glowing Lodestone, the top right of the screen tells on which axes (X, Y, Z) you are lined up with it, or \"Not aligned\". Useful, for example, to dig a tunnel straight to it.",
+    "emi.info.insanesurvivaloverhaul.lodestone_compass_alignment": "While you hold a Lodestone Compass, the top right of the screen tells on which axes (X, Y, Z) you are lined up with its Lodestone, or \"Not aligned\", even from far away. Useful, for example, to dig a tunnel straight to it.",
     "tag.item.insanesurvivaloverhaul.firework_star_shape": "Firework Star Shapes",
     "tag.item.insanesurvivaloverhaul.firework_star_trail": "Firework Star Trails",
     "tag.item.insanesurvivaloverhaul.firework_star_twinkle": "Firework Star Twinkles",

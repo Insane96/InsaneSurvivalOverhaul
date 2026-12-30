@@ -1,3 +1,8 @@
+# Upcoming
+* Holding a Lodestone Compass now shows on which axes you are aligned with its Lodestone, from any distance
+* Glowing Lodestones are now disabled by default
+  * Old Glow Blocks still become Lodestones
+
 # 5.19.0.0
 * Simplified early game coal and fire
   * The Firestarter is now made with 2 Flint (no more Iron Ingot) and breaks after a single use

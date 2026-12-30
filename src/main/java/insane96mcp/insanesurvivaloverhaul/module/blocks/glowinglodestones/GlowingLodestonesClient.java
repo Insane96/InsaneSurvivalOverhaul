@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import insane96mcp.insanelib.core.feature.ConfigType;
 import insane96mcp.insanelib.core.feature.Feature;
 import insane96mcp.insanelib.core.feature.LoadFeature;
-import insane96mcp.insanesurvivaloverhaul.InsaneSO;
 import insane96mcp.insanesurvivaloverhaul.module.ISOModules;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -15,8 +14,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
@@ -27,9 +24,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
+import javax.annotation.Nullable;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -38,7 +35,6 @@ import java.util.Set;
 public class GlowingLodestonesClient extends Feature {
     // Orange-yellow, like Glow Berries
     private static final int RED = 255, GREEN = 175, BLUE = 40;
-    private static final int TEXT_COLOR = FastColor.ARGB32.color(255, RED, GREEN, BLUE);
 
     // Glowing Lodestones rendered (i.e. loaded and in the view frustum, regardless of occlusion) this frame.
     // Read by the GUI layer to tell whether the player is looking at one, even through walls.
@@ -93,30 +89,14 @@ public class GlowingLodestonesClient extends Feature {
             event.getLevelRenderer().requestOutlineEffect();
     }
 
-    public static void registerGuiLayers(RegisterGuiLayersEvent event) {
-        event.registerAboveAll(InsaneSO.id("glowing_lodestone_alignment"), (guiGraphics, deltaTracker) -> {
-            Minecraft mc = Minecraft.getInstance();
-            Player player = mc.player;
-            if (player == null || mc.options.hideGui || !Feature.isEnabled(GlowingLodestones.class))
-                return;
-
-            BlockPos target = getLookedAtGlowingLodestone(player, deltaTracker.getGameTimeDeltaPartialTick(true));
-            if (target == null)
-                return;
-
-            Component message = getAlignmentMessage(player, target);
-            int width = mc.font.width(message);
-            guiGraphics.drawString(mc.font, message, guiGraphics.guiWidth() - width - 4, 4, TEXT_COLOR);
-        });
-    }
-
     /**
      * The glowing Lodestone closest to the crosshair (smallest angle between the view vector and the direction
      * to its center), among those within {@link GlowingLodestones#lookAngle} degrees or whose AABB the view
      * ray crosses directly (so close blocks still count when looking at their edges). Works through walls
-     * since it's not a real clip against level collision. Null if none.
+     * since it's not a real clip against level collision. Null if none or if the feature is disabled.
      */
-    private static BlockPos getLookedAtGlowingLodestone(Player player, float partialTick) {
+    @Nullable
+    public static BlockPos getLookedAtGlowingLodestone(Player player, float partialTick) {
         if (VISIBLE_THIS_FRAME.isEmpty())
             return null;
 
@@ -137,25 +117,5 @@ public class GlowingLodestonesClient extends Feature {
             }
         }
         return closest;
-    }
-
-    /**
-     * Which of the player's eye X/Y/Z coordinates match the target block's (e.g. "XZ" when standing
-     * directly above/below it), or "not aligned" if none match.
-     */
-    private static Component getAlignmentMessage(Player player, BlockPos target) {
-        BlockPos eyePos = BlockPos.containing(player.getEyePosition());
-
-        StringBuilder axes = new StringBuilder();
-        if (eyePos.getX() == target.getX())
-            axes.append("X");
-        if (eyePos.getY() == target.getY())
-            axes.append("Y");
-        if (eyePos.getZ() == target.getZ())
-            axes.append("Z");
-
-        return axes.isEmpty()
-                ? Component.translatable("hud_info.glow_block_not_aligned")
-                : Component.translatable("hud_info.glow_block_aligned", axes.toString());
     }
 }

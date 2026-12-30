@@ -34,6 +34,7 @@ import insane96mcp.insanesurvivaloverhaul.module.farming.crops.CropsCommon;
 import insane96mcp.insanesurvivaloverhaul.module.farming.hoes.Hoes;
 import insane96mcp.insanesurvivaloverhaul.module.hungerhealth.fooddrinks.FoodDrinks;
 import insane96mcp.insanesurvivaloverhaul.module.items.*;
+import insane96mcp.insanesurvivaloverhaul.module.items.lodestonecompassalignment.LodestoneCompassAlignment;
 import insane96mcp.insanesurvivaloverhaul.module.items.lodestonecompasscloning.LodestoneCompassCloning;
 import insane96mcp.insanesurvivaloverhaul.module.items.pouch.Pouch;
 import insane96mcp.insanesurvivaloverhaul.module.items.repairkit.RepairKitRepairRecipe;
@@ -342,6 +343,12 @@ public class ISOEmiPlugin implements EmiPlugin {
 		if (Feature.isEnabled(GlowingLodestones.class))
 			addInfo(registry, emiIngredientOf(Items.LODESTONE, GlowingLodestones.GLOW_BLOCK.item().get()), "glowing_lodestones",
 					"glowing_lodestones", "glowing_lodestones.alignment");
+		if (Feature.isEnabled(LodestoneCompassAlignment.class)) {
+			// The tracked position is irrelevant, it's just to show a Lodestone Compass
+			ItemStack lodestoneCompass = new ItemStack(Items.COMPASS);
+			lodestoneCompass.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO)), true));
+			addInfo(registry, EmiStack.of(lodestoneCompass), "lodestone_compass_alignment", "lodestone_compass_alignment");
+		}
 		if (Feature.isEnabled(Cacti.class))
 			addInfo(registry, emiIngredientOf(Items.CACTUS), "cactus",
 					Cacti.stable ? "cactus" : null,
