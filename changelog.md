@@ -1,3 +1,7 @@
+# Upcoming
+* Fixed mobs equipped by Mobs Properties Randomness (e.g. with Enhanced AI's data pack) still spawning with Wooden tools instead of Flint ones
+* Fixed Enhanced AI's miners sometimes spawning with a Stone Pickaxe instead of a Copper one
+
 # 5.19.1.0
 * Holding a Lodestone Compass now shows on which axes you are aligned with its Lodestone, from any distance
 * Glowing Lodestones are now disabled by default

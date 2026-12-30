@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -69,7 +70,8 @@ public class StoneToolsGone extends Feature {
         }
     }
 
-    @SubscribeEvent
+    //Lowest priority to run after what equips mobs when they join the level (e.g. Enhanced AI's miners and Mobs Properties Randomness)
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onEntityJoinLevel(EntityJoinLevelEvent event) {
         if (!this.isEnabled()
                 || !(event.getEntity() instanceof LivingEntity livingEntity))
