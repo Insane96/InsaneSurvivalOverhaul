@@ -1,4 +1,4 @@
-# Upcoming
+# 5.19.1.1
 * Fixed mobs equipped by Mobs Properties Randomness (e.g. with Enhanced AI's data pack) still spawning with Wooden tools instead of Flint ones
 * Fixed Enhanced AI's miners sometimes spawning with a Stone Pickaxe instead of a Copper one
 
