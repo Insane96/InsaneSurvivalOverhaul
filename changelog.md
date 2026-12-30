@@ -1,4 +1,4 @@
-# Upcoming
+# 5.19.0.0
 * Simplified early game coal and fire
   * The Firestarter is now made with 2 Flint (no more Iron Ingot) and breaks after a single use
   * Removed lighting fires with a Flint in each hand, craft a Firestarter instead
