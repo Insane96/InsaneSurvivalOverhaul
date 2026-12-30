@@ -1,6 +1,5 @@
 package insane96mcp.insanesurvivaloverhaul.module.blocks.glowinglodestones;
 
-import insane96mcp.insanelib.core.feature.Feature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -19,7 +18,8 @@ public class GlowBlockEntity extends BlockEntity {
     @Override
     public void onLoad() {
         super.onLoad();
-        if (this.level instanceof ServerLevel serverLevel && Feature.isEnabled(GlowingLodestones.class))
+        // Even if the feature is disabled, see GlowingLodestones#onLevelTick
+        if (this.level instanceof ServerLevel serverLevel)
             GlowingLodestones.queueGlowBlockConversion(serverLevel, this.worldPosition);
     }
 }
