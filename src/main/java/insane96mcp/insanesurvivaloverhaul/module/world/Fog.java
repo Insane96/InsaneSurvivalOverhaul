@@ -95,11 +95,20 @@ public class Fog extends Feature {
             return;
 
         Entity entity = event.getCamera().getEntity();
-        if (entity.getEyeInFluidType().isAir() && entity.level().dimension() == Level.NETHER) {
+        if (event.getCamera().getFluidInCamera() == FogType.NONE && entity.getEyeInFluidType().isAir() && entity.level().dimension() == Level.NETHER) {
             float renderDistance = Minecraft.getInstance().gameRenderer.getRenderDistance();
-            event.setNearPlaneDistance((float) (renderDistance * netherFogRatio / 10f));
-            event.setFarPlaneDistance((float) (renderDistance * netherFogRatio));
+            float farPlaneDistance = (float) (renderDistance * netherFogRatio);
+            //Keep the fog of Blindness and Darkness when closer. Comparing the distance keeps it smooth when the effects fade in and out
+            if (hasFogEffect(entity) && event.getFarPlaneDistance() < farPlaneDistance)
+                return;
+            event.setNearPlaneDistance(farPlaneDistance / 10f);
+            event.setFarPlaneDistance(farPlaneDistance);
             event.setCanceled(true);
         }
+    }
+
+    private static boolean hasFogEffect(Entity entity) {
+        return entity instanceof LivingEntity livingEntity
+                && (livingEntity.hasEffect(MobEffects.BLINDNESS) || livingEntity.hasEffect(MobEffects.DARKNESS));
     }
 }
