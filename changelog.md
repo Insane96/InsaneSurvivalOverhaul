@@ -1,4 +1,4 @@
-# Upcoming
+# 5.19.1.2
 * Fixed Blindness and Darkness not reducing visibility in the Nether
 
 # 5.19.1.1
